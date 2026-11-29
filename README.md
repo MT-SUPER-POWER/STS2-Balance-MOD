@@ -113,6 +113,8 @@
 | **人工合成 [Synthesis]** | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 攻击 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 2 费，造成 14 / 20 伤害，下一张能力牌 0 费 | 从机器人卡池中**完全移除** |
 | **碎片整理 [Defragment]** | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 能力 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 金卡（稀有），1 费；获得 1（升级 2）点集中 | 稀有度降为 <img src="Assets/rarity/uncommon.png" width="18" height="18" valign="middle" title="罕见 (Uncommon)"> **罕见**，让集中流基础地基更易获取（CARD-DEFRAGMENT-01） |
 | **同步 [Synchronize]** | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 技能 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 罕见，1 费；按充能球种类加临时集中 | 从机器人卡池中**完全移除** |
+| **哇 啾 叽 [Wah Cho Ki]** | 愚者 (Fool) | 攻击 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | **2 费**，造成 8/10 伤害、8/10 格挡、抽 1/2 张牌 | 费用回调为 **1 费**，其余数值与效果保持原版 |
+| **哇 交响乐 [Wah Symphony]** | 愚者 (Fool) | 攻击 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 仅统计含“啾”或“叽”的牌增加伤害 | 回调为统计含**“哇”“啾”“叽”**的所有牌，并恢复对应旋律提示 |
 
 ### 一代卡牌回归
 

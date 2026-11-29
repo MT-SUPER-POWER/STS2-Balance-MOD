@@ -1,4 +1,5 @@
 {
+  "WAH_SYMPHONY.description": "Infliggi {CalculatedDamage:diff()} di danno a TUTTI i nemici.\nInfliggi {ExtraDamage:diff()} di danno extra per TUTTE le tue carte che contengono le diciture \"Wah\", \"Cho\" o \"Ki\".",
   "STS2_BALANCEMOD_DEATH_REAP.title": "Mietitura Mortale",
   "STS2_BALANCEMOD_DEATH_REAP.description": "Infliggi {Damage:diff()} danni a tutti i nemici. Recuperi PV pari al [gold]danno non bloccato[/gold].",
   "STS2_BALANCEMOD_POWER_THOUGHT.title": "Resistenza",

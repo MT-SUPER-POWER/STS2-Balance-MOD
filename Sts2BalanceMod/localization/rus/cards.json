@@ -1,4 +1,5 @@
 {
+  "WAH_SYMPHONY.description": "Наносит {CalculatedDamage:diff()} урона ВСЕМ врагам.\nНаносит на {ExtraDamage:diff()} урона больше за КАЖДУЮ вашу карту с «Ва», «Чу» или «Ки».",
   "STS2_BALANCEMOD_DEATH_REAP.title": "Жатва смерти",
   "STS2_BALANCEMOD_DEATH_REAP.description": "Наносит {Damage:diff()} урона всем врагам. Восстанавливает ОЗ в размере [gold]незаблокированного урона[/gold].",
   "STS2_BALANCEMOD_POWER_THOUGHT.title": "Сжав зубы",

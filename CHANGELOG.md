@@ -6,17 +6,19 @@
 
 已完成的所有改动见 [README.md](README.md#调整内容)；未完成的待办项见 [docs/balance-changes.md](docs/balance-changes.md)。
 
-## [Unreleased]
+## v0.5.6
 
 ### Changed
 
-- 更新故障机器人「裂变」的卡图（CARD-FISSION-01）。
+- 卡牌（愚者）：哇 啾 叽 [Wah Cho Ki] 费用回调至 **1 费**，其余效果与数值保持 v0.114 原版（CARD-WAH-CHO-KI-01 / `C41`）。
+- 卡牌（愚者）：哇 交响乐 [Wah Symphony] 回调为计入所有含“哇”“啾”“叽”的卡牌，并恢复“哇”旋律悬停提示与四语本地化描述（CARD-WAH-SYMPHONY-01 / `C42`）。
 
 ## v0.5.5
 
 ### Changed
 
 - 更新故障机器人「递归」卡图，采用二代造型、四重正面头像和青白回响特效。
+- 更新故障机器人「裂变」的卡图（CARD-FISSION-01）。
 - 本地化：依据知识库人物称呼规范统一 `Pointy`（点点）与 `Bear`（熊）的中文翻译，更新「点点的双刺」「熊的皮甲」、红面具强盗「点点」及「红面具大人之墓」事件文本。
 
 ### Fixed
