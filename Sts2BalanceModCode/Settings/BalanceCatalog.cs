@@ -57,6 +57,8 @@ internal static class BalanceCatalog
     new("C38", "新增卡牌", "故障机器人", "瞄准靶心", "卡牌及锁定 Debuff 与充能球增伤索敌"),
     new("C39", "新增卡牌", "故障机器人", "递归", "卡牌及充能球激发后重新生成"),
     new("C40", "原版卡牌调整", "铁甲战士", "被遗忘的仪式", "升级取消消耗（不再增加能量）"),
+    new("C41", "原版卡牌调整", "愚者", "哇 啾 叽", "费用回调为 1，其余数值与效果保持原版"),
+    new("C42", "原版卡牌调整", "愚者", "哇 交响乐", "伤害加成重新计入含“哇”的卡牌，并恢复对应提示"),
 
     new("R01", "先古之民调整", "奥罗波斯", "沙堡", "自选升级 3 张，再随机升级 3 张"),
     new("R02", "原版普通遗物调整", "", "坚固钳子", "保留格挡改为 15"),
@@ -177,6 +179,7 @@ internal static class BalanceCatalog
     "故障机器人" => "STS2BALANCEMOD.settings.subgroup.defect",
     "死灵缚者" => "STS2BALANCEMOD.settings.subgroup.necrobinder",
     "储君" => "STS2BALANCEMOD.settings.subgroup.regent",
+    "愚者" => "STS2BALANCEMOD.settings.subgroup.fool",
     "其他" => "STS2BALANCEMOD.settings.subgroup.other",
     "探克斯" => "STS2BALANCEMOD.settings.subgroup.tanx",
     "达尔夫" => "STS2BALANCEMOD.settings.subgroup.darf",

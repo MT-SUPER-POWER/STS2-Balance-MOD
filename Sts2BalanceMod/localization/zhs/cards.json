@@ -1,4 +1,5 @@
 {
+  "WAH_SYMPHONY.description": "对所有敌人造成{CalculatedDamage:diff()}点伤害。\n你的每一张有“哇”、“啾”或“叽”的牌，使造成的伤害增加{ExtraDamage:diff()}点。",
   "STS2_BALANCEMOD_SORCERY_STRIKE.title": "巫术打击",
   "STS2_BALANCEMOD_SORCERY_STRIKE.description": "造成 {Damage:diff()} 点伤害。\n抽 1 张牌。\n施加 1 层[gold]巫术易伤[/gold]。",
   "STS2_BALANCEMOD_SORCERY_DEFEND.title": "巫术防御",

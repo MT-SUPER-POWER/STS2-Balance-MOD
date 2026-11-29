@@ -1,4 +1,5 @@
 {
+  "WAH_SYMPHONY.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDeals {ExtraDamage:diff()} additional damage for ALL your cards containing “Wah”, “Cho”, or “Ki”.",
   "STS2_BALANCEMOD_SORCERY_STRIKE.title": "Sorcery Strike",
   "STS2_BALANCEMOD_SORCERY_STRIKE.description": "Deal {Damage:diff()} damage.\nDraw 1 card.\nApply 1 [gold]Sorcery Vulnerable[/gold].",
   "STS2_BALANCEMOD_SORCERY_DEFEND.title": "Sorcery Defend",
