@@ -1,0 +1,90 @@
+name: "Bug 反馈 / Bug Report"
+description: "反馈报错、闪退、联机异常或效果不符合预期（请附带 godot.log） / Report crashes, desyncs, or bugs (please attach godot.log)"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！请务必附带游戏日志文件 **`godot.log`** 以便我们快速定位修复：
+
+        - **Windows**：`%AppData%\SlayTheSpire2\logs\godot.log`（按 `Win + R` 或在文件资源管理器地址栏输入 `%AppData%\SlayTheSpire2\logs` 回车即可打开）
+        - **macOS**：`~/Library/Application Support/SlayTheSpire2/logs/godot.log`
+        - **Linux**：`~/.local/share/SlayTheSpire2/logs/godot.log`
+
+        Thanks for reporting! Please attach your **`godot.log`** file so we can diagnose and fix the issue quickly.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "影响模块 / Affected Area"
+      description: "请选择最贴近本次问题的模块 / Select the module most relevant to this issue"
+      options:
+        - "卡牌 / Cards"
+        - "遗物 / Relics"
+        - "事件与遭遇 / Events & Encounters"
+        - "怪物与 Boss / Monsters & Bosses"
+        - "能力与机制 / Powers & Mechanics"
+        - "Mod 设置 / Mod Settings"
+        - "多人联机 / Multiplayer"
+        - "本地化与显示 / Localization & UI"
+        - "其他 / Other"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "游玩模式 / Game Mode"
+      options:
+        - "单人 / Singleplayer"
+        - "多人联机 / Multiplayer"
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: "游戏版本 & Mod 版本 / Game & Mod Versions"
+      description: "请填写游戏版本（如 v0.114.0）、Mod 版本（如 v0.5.6）与 RitsuLib 版本 / Include game, mod, and RitsuLib versions"
+      placeholder: "例如 / e.g.: STS2 v0.114.0 | Sts2BalanceMod v0.5.6 | RitsuLib x.x.x"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "问题描述与复现步骤 / Description & Steps to Reproduce"
+      description: "请描述实际发生的异常行为、预期行为，以及如何复现 / Describe what happened, expected behavior, and reproduction steps"
+      placeholder: |
+        1. 触发场景（涉及的卡牌 / 遗物 / 事件）：
+        2. 复现步骤：
+        3. 实际表现与预期表现：
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "游戏日志 / Game Log (godot.log)"
+      description: "请直接将 godot.log 拖拽到下方输入框作为附件上传，或粘贴末尾报错堆栈 / Drag and drop godot.log here, or paste the error stack trace"
+      placeholder: "在此拖拽上传 godot.log 文件，或粘贴报错堆栈 / Drop godot.log here or paste stack trace..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: other_mods
+    attributes:
+      label: "其他已启用的 Mod / Other Enabled Mods"
+      description: "如有启用其他 Mod，请列出以排查兼容性冲突（可选） / List any other enabled mods to help check for conflicts (optional)"
+      placeholder: "例如 / e.g.: None / ModA, ModB"
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "提交前确认 / Pre-submission Checklist"
+      options:
+        - label: "我已确认安装并启用了与当前游戏版本兼容的 RitsuLib / I have confirmed a compatible RitsuLib version is installed and enabled"
+          required: true
+        - label: "我已上传 godot.log 文件或已在上方说明无法提供日志的原因 / I have attached godot.log or explained why it cannot be provided"
+          required: true

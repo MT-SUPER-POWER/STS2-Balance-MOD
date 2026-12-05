@@ -1,0 +1,44 @@
+name: "平衡性与新内容建议 / Balance & Feature Suggestion"
+description: "提出数值调整、一代回归内容或体验优化建议 / Suggest balance tweaks, STS1 returning content, or QoL improvements"
+title: "[Suggestion]: "
+labels: ["enhancement", "balance"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: "建议类别 / Category"
+      options:
+        - "卡牌平衡调整 / Card Balance"
+        - "遗物平衡调整 / Relic Balance"
+        - "事件与遭遇 / Events & Encounters"
+        - "怪物与 Boss / Monsters & Bosses"
+        - "一代回归内容 / STS1 Returning Content"
+        - "体验优化与设置 / QoL & Mod Settings"
+        - "其他 / Other"
+    validations:
+      required: true
+
+  - type: input
+    id: target
+    attributes:
+      label: "涉及对象 / Target Card, Relic, Event, or Mechanic"
+      placeholder: "例如 / e.g.: 耗尽 (Consume) / 星盘 (Astrolabe)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "建议调整方案 / Proposed Change"
+      description: "请说明目前表现与期望改动后的数值或机制 / Describe current behavior and your proposed numbers or mechanics"
+      placeholder: |
+        - 目前表现 / Current:
+        - 期望改动 / Proposed:
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: "调整理由与游戏背景 / Rationale & Context"
+      description: "请说明为什么需要这项改动或它如何改善游玩体验（可选） / Explain why this change helps balance or gameplay (optional)"

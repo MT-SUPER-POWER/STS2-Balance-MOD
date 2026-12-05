@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "完整改动清单与文档 / Full Documentation & Changelog"
+    url: "https://github.com/MT-SUPER-POWER/STS2-Balance-MOD#readme"
+    about: "查阅所有卡牌、遗物、事件调整与版本更新日志 / View all card, relic, event changes and changelogs"
+  - name: "Steam 创意工坊页面 / Steam Workshop Page"
+    url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3776706758"
+    about: "订阅 Mod 或查看前置依赖 RitsuLib / Subscribe to the mod or check required RitsuLib dependency"

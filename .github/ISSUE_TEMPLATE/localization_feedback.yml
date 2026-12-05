@@ -1,0 +1,36 @@
+name: "本地化与文本纠错 / Localization Feedback"
+description: "反馈错别字、翻译不准确、术语不统一或排版问题 / Report typos, mistranslations, terminology, or formatting issues"
+title: "[L10n]: "
+labels: ["localization"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: "语言 / Language"
+      options:
+        - "简体中文 (zhs)"
+        - "English (eng)"
+        - "Italiano (ita)"
+        - "Русский (rus)"
+    validations:
+      required: true
+
+  - type: input
+    id: target
+    attributes:
+      label: "出现位置 / Location"
+      description: "请填写卡牌、遗物、事件、能力名称或设置页面条目 / Specify the card, relic, event, power, or settings item"
+      placeholder: "例如 / e.g.: 耗尽 (Consume) / Mod 设置 R30"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "文本问题与修改建议 / Issue Details & Suggested Text"
+      description: "请提供当前文本、问题说明与建议改法（如方便可附上截图） / Include current text, what looks wrong, and suggested text"
+      placeholder: |
+        - 当前文本 / Current text:
+        - 修改建议 / Suggested text:
+    validations:
+      required: true
