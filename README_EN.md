@@ -220,6 +220,7 @@ This Mod is integrated into RitsuLib's Mod Settings UI. Settings are persisted a
 | <img src="Assets/relics/toasty_mittens.png" width="22" height="22" valign="middle"> **Toasty Mittens** | <img src="Assets/profile/tezcatara.png" width="22" height="22" title="Tezcatara"> | Auto-exhausts 1 draw card at turn start for +1 Str | Allows selecting 1 hand card to exhaust (**provides Skip option**), granting +1 Str upon success |
 | <img src="Assets/relics/signet_ring.png" width="22" height="22" valign="middle"> **Signet Ring** | <img src="Assets/profile/nonupeipe.png" width="22" height="22" title="Nonupeipe"> | Gain 888 Gold | Reverted to gain **999 Gold** |
 | <img src="Assets/relics/beautiful_bracelet.png" width="22" height="22" valign="middle"> **Beautiful Bracelet** | <img src="Assets/profile/nonupeipe.png" width="22" height="22" title="Nonupeipe"> | Enchants 4 random cards with Swift 2 | Allows player to **choose 4 cards** to enchant with Swift 2 |
+| <img src="Assets/relics/astrolabe.png" width="22" height="22" valign="middle"> **Astrolabe** | <img src="Assets/profile/darv.png" width="22" height="22" title="Darv"> | Finishes and saves immediately after transforming and upgrading 3 cards | Opens the transformed cards screen and **awaits confirmation** before finishing and saving, allowing S/L |
 
 ---
 

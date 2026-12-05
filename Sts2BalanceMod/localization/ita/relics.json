@@ -88,5 +88,6 @@
   "STS2_BALANCEMOD_POINTYS_TWIN_BLADES.flavor": "\"Prendi questo! E quello!\" — Pointy",
   "STS2_BALANCEMOD_BEARS_PELT.title": "Pelliccia dell'Orso",
   "STS2_BALANCEMOD_BEARS_PELT.description": "Quando lo raccogli, ottieni [gold]{MaxHp}[/gold] PS massimi. All'inizio del turno 1 di ogni combattimento, ottieni [gold]{Block}[/gold] [gold]Blocco[/gold] e applica [gold]{WeakPower}[/gold] carica di [gold]Debolezza[/gold] a TUTTI i nemici.",
-  "STS2_BALANCEMOD_BEARS_PELT.flavor": "Una pesante pelliccia d'orso barbarica che un tempo proteggeva la banda di Maschera Rossa da innumerevoli colpi mortali."
+  "STS2_BALANCEMOD_BEARS_PELT.flavor": "Una pesante pelliccia d'orso barbarica che un tempo proteggeva la banda di Maschera Rossa da innumerevoli colpi mortali.",
+  "ASTROLABE.infoText": "Queste carte sono state trasformate e potenziate."
 }

@@ -188,6 +188,8 @@
   "STS2BALANCEMOD.settings.change.R28.desc": "Реликвия только для Дефекта; +1 слот сферы каждые 2 хода",
   "STS2BALANCEMOD.settings.change.R29.label": "Откат «Изумительного шарфа»",
   "STS2BALANCEMOD.settings.change.R29.desc": "Каждая 5-я сыгранная карта стоит 0 (в оригинале ослаблено до 6-й)",
+  "STS2BALANCEMOD.settings.change.R30.label": "Подтверждение Астролябии",
+  "STS2BALANCEMOD.settings.change.R30.desc": "Ждёт подтверждения после преобразования и улучшения карт перед завершением и сохранением",
   "STS2BALANCEMOD.settings.change.E01.label": "Снижение цен в «Паучьей медитации»",
   "STS2BALANCEMOD.settings.change.E01.desc": "Удаление карт за 100 / 200 золота и условия входа",
   "STS2BALANCEMOD.settings.change.E02.label": "Кнопка «Уйти» в «Грозе жуков»",

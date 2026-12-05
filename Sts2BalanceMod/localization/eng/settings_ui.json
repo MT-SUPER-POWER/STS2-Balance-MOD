@@ -188,6 +188,8 @@
   "STS2BALANCEMOD.settings.change.R28.desc": "Defect-exclusive relic; +1 Orb slot every 2 turns",
   "STS2BALANCEMOD.settings.change.R29.label": "Brilliant Scarf Revert",
   "STS2BALANCEMOD.settings.change.R29.desc": "Every 5th card played costs 0 (vanilla nerfed to 6th)",
+  "STS2BALANCEMOD.settings.change.R30.label": "Astrolabe Confirmation Flow",
+  "STS2BALANCEMOD.settings.change.R30.desc": "Wait for confirmation after transforming and upgrading cards before finishing and saving",
   "STS2BALANCEMOD.settings.change.E01.label": "Zen Weaver Price Reduction",
   "STS2BALANCEMOD.settings.change.E01.desc": "Card removal costs 100 / 200 Gold and entry requirements",
   "STS2BALANCEMOD.settings.change.E02.label": "Bugslayer Leave Option",

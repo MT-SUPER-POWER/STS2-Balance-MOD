@@ -120,7 +120,8 @@ internal static class BalanceLocalizationPatch
     ["TREASURE_ROOM"] = "G02", ["ZEN_WEAVER"] = "E01", ["BIASED_COGNITION_POWER"] = "C18", ["INFESTED_PRISM"] = "M02",
     ["STS2_BALANCE_MOD_EVENT_SPIRALING_WHIRLPOOL_OBSERVE"] = "E17",
     ["STS2_BALANCE_MOD_ENCHANTMENT_ECHO_ENCHANTMENT"] = "E17",
-    ["WAH_SYMPHONY"] = "C42"
+    ["WAH_SYMPHONY"] = "C42",
+    ["ASTROLABE"] = "R30"
   };
 
   internal static void ValidateBindings(IReadOnlyDictionary<string, BalanceChange> catalog)

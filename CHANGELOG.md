@@ -6,6 +6,12 @@
 
 已完成的所有改动见 [README.md](README.md#调整内容)；未完成的待办项见 [docs/balance-changes.md](docs/balance-changes.md)。
 
+## [Unreleased]
+
+### Changed
+
+- 遗物（达尔夫）：先古遗物「星盘」[Astrolabe] 变牌并升级后弹出展示界面并异步等待玩家确认，确认前不结束流程且不存盘，与潘多拉的魔盒（`R11`）一致，并新增独立设置开关 `R30`（RELIC-ASTROLABE-01）。
+
 ## v0.5.6
 
 ### Changed

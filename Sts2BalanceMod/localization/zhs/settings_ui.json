@@ -188,6 +188,8 @@
   "STS2BALANCEMOD.settings.change.R28.desc": "故障机器人专属遗物，每 2 回合 +1 充能球栏位",
   "STS2BALANCEMOD.settings.change.R29.label": "艳丽围巾回退",
   "STS2BALANCEMOD.settings.change.R29.desc": "每打出的第 5 张牌耗能为 0（官方削弱为第 6 张）",
+  "STS2BALANCEMOD.settings.change.R30.label": "星盘确认流程",
+  "STS2BALANCEMOD.settings.change.R30.desc": "变牌升级后等待确认再结束流程与存盘",
   "STS2BALANCEMOD.settings.change.E01.label": "禅意织者降价",
   "STS2BALANCEMOD.settings.change.E01.desc": "删牌 100 / 200 金币及进入条件",
   "STS2BALANCEMOD.settings.change.E02.label": "除虫者离开选项",

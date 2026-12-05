@@ -88,5 +88,6 @@
   "STS2_BALANCEMOD_POINTYS_TWIN_BLADES.flavor": "«Получай! И ещё!» — Колючка",
   "STS2_BALANCEMOD_BEARS_PELT.title": "Шкура Медведя",
   "STS2_BALANCEMOD_BEARS_PELT.description": "При получении даёт [gold]{MaxHp}[/gold] к макс. ОЗ. В начале 1-го хода каждого боя даёт [gold]{Block}[/gold] [gold]Защиты[/gold] и накладывает [gold]{WeakPower}[/gold] [gold]Слабости[/gold] на ВСЕХ врагов.",
-  "STS2_BALANCEMOD_BEARS_PELT.flavor": "Тяжёлая варварская медвежья шкура, защищавшая банду Красной Маски от множества смертельных ударов."
+  "STS2_BALANCEMOD_BEARS_PELT.flavor": "Тяжёлая варварская медвежья шкура, защищавшая банду Красной Маски от множества смертельных ударов.",
+  "ASTROLABE.infoText": "Эти карты были преобразованы и улучшены."
 }

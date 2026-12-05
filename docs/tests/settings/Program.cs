@@ -60,7 +60,7 @@ choices["E11"] = true;
 Check(BalanceCatalog.Effective(choices, "R04"), "either mask event restores dependency");
 foreach (var c in BalanceCatalog.All.Where(c => c.Group == "新增普通遗物")) choices[c.Id] = false;
 Check(new[] { "R19", "R20", "R21" }.All(id => choices[id]), "ordinary relic bulk action excludes ancients");
-Check(BalanceCatalog.All.Count(c => c.Group == "先古之民调整") == 13, "ancient grouping");
+Check(BalanceCatalog.All.Count(c => c.Group == "先古之民调整") == 14, "ancient grouping");
 choices["C13"] = true; choices["C16"] = false;
 Check(BalanceCatalog.Effective(choices, "C13") && !BalanceCatalog.Effective(choices, "C16"), "removed vanilla and new replacement remain independent");
 var wire = BalanceCatalog.All.Where(c => c.AffectsGameplay).ToDictionary(c => c.Id, c => BalanceCatalog.Effective(active, c.Id));

@@ -55,7 +55,7 @@ public static class PandorasBoxPatch
     }
   }
 
-  private static async Task ShowAndAwaitConfirmAsync(List<CardPileAddResult> list, LocString infoText)
+  internal static async Task ShowAndAwaitConfirmAsync(List<CardPileAddResult> list, LocString infoText)
   {
     if (NSimpleCardsViewScreen.ShowScreen(list, infoText) is not NSimpleCardsViewScreen screen)
     {

@@ -188,6 +188,8 @@
   "STS2BALANCEMOD.settings.change.R28.desc": "Reliquia esclusiva di Defect; +1 slot Sfera ogni 2 turni",
   "STS2BALANCEMOD.settings.change.R29.label": "Ripristino Sciarpa Brillante",
   "STS2BALANCEMOD.settings.change.R29.desc": "Ogni 5ª carta giocata costa 0 (originale nerfato alla 6ª)",
+  "STS2BALANCEMOD.settings.change.R30.label": "Conferma Astrolabio",
+  "STS2BALANCEMOD.settings.change.R30.desc": "Attende la conferma dopo aver trasformato e potenziato le carte prima di concludere e salvare",
   "STS2BALANCEMOD.settings.change.E01.label": "Riduzione prezzo Tessitore zen",
   "STS2BALANCEMOD.settings.change.E01.desc": "Rimozione carte a 100 / 200 Oro e requisiti di ingresso",
   "STS2BALANCEMOD.settings.change.E02.label": "Opzione Lascia in Ammazzainsetti",

@@ -88,5 +88,6 @@
   "STS2_BALANCEMOD_POINTYS_TWIN_BLADES.flavor": "\"Take this! And that!\" — Pointy",
   "STS2_BALANCEMOD_BEARS_PELT.title": "Bear's Pelt",
   "STS2_BALANCEMOD_BEARS_PELT.description": "Upon pickup, gain [gold]{MaxHp}[/gold] Max HP. At the start of turn 1 of each combat, gain [gold]{Block}[/gold] [gold]Block[/gold] and apply [gold]{WeakPower}[/gold] [gold]Weak[/gold] to ALL enemies.",
-  "STS2_BALANCEMOD_BEARS_PELT.flavor": "A heavy barbaric bear pelt that once shielded the Red Mask Bandits from countless fatal blows."
+  "STS2_BALANCEMOD_BEARS_PELT.flavor": "A heavy barbaric bear pelt that once shielded the Red Mask Bandits from countless fatal blows.",
+  "ASTROLABE.infoText": "These cards were transformed and upgraded."
 }
