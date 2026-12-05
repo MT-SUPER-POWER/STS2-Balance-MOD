@@ -21,3 +21,18 @@
 [url=https://github.com/MT-SUPER-POWER/STS2-Balance-MOD]https://github.com/MT-SUPER-POWER/STS2-Balance-MOD[/url]
 
 也可以直接在游戏主界面的【Mod 设置】中查阅每项调整的详细说明。
+
+[hr][/hr]
+[h2]问题反馈与日志提交[/h2]
+
+游玩过程中如遇到报错、卡死或效果异常，欢迎前往 GitHub 提交 Issue 并附上日志文件 [b]godot.log[/b]，便于我们快速定位修复：
+
+[b]日志文件所在路径[/b]：
+• [b]Windows[/b]：%AppData%\SlayTheSpire2\logs\godot.log（按 Win + R 或在文件资源管理器地址栏输入 %AppData%\SlayTheSpire2\logs 回车即可打开）
+• [b]macOS[/b]：~/Library/Application Support/SlayTheSpire2/logs/godot.log
+• [b]Linux[/b]：~/.local/share/SlayTheSpire2/logs/godot.log
+
+[b]如何在 GitHub 提交日志 Issue[/b]：
+• 打开提交页面：[url=https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/issues/new]GitHub Issues (新建问题)[/url]
+• 填写标题并简要描述：触发场景（涉及的卡牌/遗物/事件、单人或联机）、复现步骤，以及当前游戏版本与 Mod 版本。
+• 将上述路径中的 [b]godot.log[/b] 文件直接拖拽到 Issue 输入框作为附件上传（或截取末尾的报错堆栈贴入），点击 [b]Create[/b] 提交即可。

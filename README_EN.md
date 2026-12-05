@@ -114,7 +114,7 @@ This Mod is integrated into RitsuLib's Mod Settings UI. Settings are persisted a
 | **Concentrate** | <img src="Assets/profile/silent.png" width="22" height="22" title="Silent"> | Skill | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="Uncommon"> | 0 | Discard **3 / 2** cards. Gain 2 Energy. |
 | **Eviscerate** | <img src="Assets/profile/silent.png" width="22" height="22" title="Silent"> | Attack | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="Uncommon"> | 3 | Costs 1 less for each card discarded this turn. Deal **7 / 9** damage 3 times. |
 | **Electrodynamics** | <img src="Assets/profile/defect.png" width="22" height="22" title="Defect"> | Power | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | 2 | Channel **2 / 3** Lightning. Lightning Orbs now hit ALL enemies. |
-| **Consume** | <img src="Assets/profile/defect.png" width="22" height="22" title="Defect"> | Skill | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | 2 | Lose 1 Orb slot. Gain **1 / 2** Focus. (CARD-CONSUME-01) |
+| **Consume** | <img src="Assets/profile/defect.png" width="22" height="22" title="Defect"> | Skill | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | 2 | Lose 1 Orb slot. Gain **2 / 3** Focus. (CARD-CONSUME-01) |
 | **Fission** [Card art](Sts2BalanceMod/images/card_portraits/big/Fission.png) | <img src="Assets/profile/defect.png" width="22" height="22" title="Defect"> | Skill | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | 0 | Exhaust. Remove (Upgraded: Evoke) all Orbs. For each Orb removed/evoked, gain 1 Energy and draw 1 card. (CARD-FISSION-01) |
 | **Bullseye** | <img src="Assets/profile/defect.png" width="22" height="22" title="Defect"> | Attack | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="Uncommon"> | 1 | Deal **8 / 11** damage. Apply **2 / 3** Lock-On. (CARD-BULLSEYE-01) |
 | **Recursion** | <img src="Assets/profile/defect.png" width="22" height="22" title="Defect"> | Skill | <img src="Assets/rarity/common.png" width="22" height="22" title="Common"> | **1 / 0** | Evoke your rightmost Orb. Channel the Orb that was just Evoked. (CARD-RECURSION-01) |
@@ -221,6 +221,24 @@ This Mod is integrated into RitsuLib's Mod Settings UI. Settings are persisted a
 | <img src="Assets/relics/signet_ring.png" width="22" height="22" valign="middle"> **Signet Ring** | <img src="Assets/profile/nonupeipe.png" width="22" height="22" title="Nonupeipe"> | Gain 888 Gold | Reverted to gain **999 Gold** |
 | <img src="Assets/relics/beautiful_bracelet.png" width="22" height="22" valign="middle"> **Beautiful Bracelet** | <img src="Assets/profile/nonupeipe.png" width="22" height="22" title="Nonupeipe"> | Enchants 4 random cards with Swift 2 | Allows player to **choose 4 cards** to enchant with Swift 2 |
 | <img src="Assets/relics/astrolabe.png" width="22" height="22" valign="middle"> **Astrolabe** | <img src="Assets/profile/darv.png" width="22" height="22" title="Darv"> | Finishes and saves immediately after transforming and upgrading 3 cards | Opens the transformed cards screen and **awaits confirmation** before finishing and saving, allowing S/L |
+
+---
+
+## Bug Reports & Log Submission
+
+If you encounter any crashes, softlocks, or unexpected behavior, please open an issue on [GitHub Issues](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/issues/new) and attach your `godot.log` file:
+
+### Log File Location
+
+- **Windows**: `%AppData%/SlayTheSpire2/logs/godot.log` (press `Win + R` or paste `%AppData%\SlayTheSpire2\logs` into File Explorer's address bar and hit Enter)
+- **macOS**: `~/Library/Application Support/SlayTheSpire2/logs/godot.log`
+- **Linux**: `~/.local/share/SlayTheSpire2/logs/godot.log`
+
+### How to Submit a Log Issue
+
+1. Open the **[New GitHub Issue](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/issues/new)** page.
+2. Enter a clear title and describe what happened (related cards / relics / events, singleplayer or multiplayer, reproduction steps, and your game / Mod versions).
+3. Drag and drop `godot.log` from the path above directly into the Issue description box (or paste the error stack trace from the end of the file), then click **Create**.
 
 ---
 

@@ -126,7 +126,7 @@
 | **全神贯注 [Concentrate]** | <img src="Assets/profile/silent.png" width="22" height="22" title="静默猎手 (Silent)"> | 技能 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 0 | 丢弃 **3 / 2** 张牌，获得 2 点能量。 |
 | **内脏切除 [Eviscerate]** | <img src="Assets/profile/silent.png" width="22" height="22" title="静默猎手 (Silent)"> | 攻击 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 3 | 本回合每丢弃 1 张牌耗能 -1 点。造成 **7 / 9** 点伤害 3 次。 |
 | **电动力学 [Electrodynamics]** | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 能力 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 2 | 召唤 **2 / 3** 个闪电球，且闪电球改为攻击所有敌人。 |
-| **耗尽 [Consume]** | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 技能 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 2 | 失去 1 个充能球栏位，获得 **1 / 2** 点集中。（CARD-CONSUME-01） |
+| **耗尽 [Consume]** | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 技能 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 2 | 失去 1 个充能球栏位，获得 **2 / 3** 点集中。（CARD-CONSUME-01） |
 | **裂变 [Fission]** [卡图](Sts2BalanceMod/images/card_portraits/big/Fission.png) | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 技能 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 0 | 消耗。移除（升级：激发）所有充能球。每移除/激发一个充能球，获得 1 点能量并抽 1 张牌。（CARD-FISSION-01） |
 | **瞄准靶心 [Bullseye]** | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 攻击 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 1 | 造成 **8 / 11** 点伤害。给予 **2 / 3** 层【跟踪锁定】。（CARD-BULLSEYE-01） |
 | **递归 [Recursion]** [卡图](Sts2BalanceMod/images/card_portraits/big/Recursion.png) | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 技能 | <img src="Assets/rarity/common.png" width="22" height="22" title="普通 (Common)"> | **1 / 0** | 激发你最右侧的充能球。然后生成一个刚才被激发的充能球。（CARD-RECURSION-01） |
@@ -241,6 +241,24 @@
 | <img src="Assets/relics/pandoras_box.png" width="22" height="22" valign="middle"> **潘多拉的魔盒 [Pandora's Box]** | <img src="Assets/profile/darv.png" width="22" height="22" title="达尔夫 (Darv)"> | 拾起后瞬间变换打击防御并立即落盘存盘，无法 SL 重选 | 变牌展示界面增加异步确认环节。在玩家点击确认前不结束流程且不存盘，允许通过 SL（保存并退出）重新选择其他遗物 |
 | <img src="Assets/relics/astrolabe.png" width="22" height="22" valign="middle"> **星盘 [Astrolabe]** | <img src="Assets/profile/darv.png" width="22" height="22" title="达尔夫 (Darv)"> | 选牌变化并升级后立即结束流程并落盘存盘，无法等待确认或 SL 重选 | 变牌升级后弹出展示界面并异步等待确认。在玩家点击确认前不结束流程且不存盘，支持等待确认或 SL 重新选择 |
 | <img src="Assets/relics/royal_stamp.png" width="22" height="22" valign="middle"> **王室印章 [Royal Stamp]** | <img src="Assets/profile/merchant.png" width="22" height="22" title="商人 (Merchant)"> | 拾起时只能从牌组中选择一张攻击牌或技能牌附魔【王室认证】（固有+保留） | 放宽附魔类型约束，**能力牌**亦可被附魔【王室认证】 |
+
+---
+
+## 问题反馈与日志提交
+
+游玩过程中如遇到报错、卡死或效果异常，欢迎前往 [GitHub Issues](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/issues/new) 提交问题并附上日志文件 `godot.log`：
+
+### 日志文件路径
+
+- **Windows**：`%AppData%/SlayTheSpire2/logs/godot.log`（按 `Win + R` 或在资源管理器地址栏输入 `%AppData%\SlayTheSpire2\logs` 回车即可打开）
+- **macOS**：`~/Library/Application Support/SlayTheSpire2/logs/godot.log`
+- **Linux**：`~/.local/share/SlayTheSpire2/logs/godot.log`
+
+### 提交日志 Issue 步骤
+
+1. 打开 **[新建 GitHub Issue](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/issues/new)** 页面。
+2. 填写标题并说明触发场景（涉及的卡牌 / 遗物 / 事件、单人或联机）、复现步骤，以及当前游戏版本与 Mod 版本。
+3. 将上述路径中的 `godot.log` 文件直接拖拽至 Issue 输入框作为附件上传（或粘贴末尾报错堆栈），点击 **Create** 提交。
 
 ---
 

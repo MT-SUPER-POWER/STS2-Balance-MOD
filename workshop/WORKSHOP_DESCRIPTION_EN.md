@@ -21,3 +21,18 @@ Due to the extensive number of changes and ongoing balance updates, please visit
 [url=https://github.com/MT-SUPER-POWER/STS2-Balance-MOD]https://github.com/MT-SUPER-POWER/STS2-Balance-MOD[/url]
 
 You can also view the detailed descriptions of each tweak directly within the in-game [Mod Settings] menu.
+
+[hr][/hr]
+[h2]Bug Reports & Log Submission[/h2]
+
+If you encounter any crashes, softlocks, or unexpected behavior, please open an Issue on GitHub and attach your [b]godot.log[/b] file so we can diagnose and fix it quickly:
+
+[b]Log File Location[/b]:
+• [b]Windows[/b]: %AppData%\SlayTheSpire2\logs\godot.log (press Win + R or paste %AppData%\SlayTheSpire2\logs into File Explorer's address bar and hit Enter)
+• [b]macOS[/b]: ~/Library/Application Support/SlayTheSpire2/logs/godot.log
+• [b]Linux[/b]: ~/.local/share/SlayTheSpire2/logs/godot.log
+
+[b]How to Submit a Log Issue on GitHub[/b]:
+• Open the issue form: [url=https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/issues/new]GitHub Issues (New Issue)[/url]
+• Provide a short title and describe what happened (related cards/relics/events, singleplayer or multiplayer, reproduction steps, and your game / Mod versions).
+• Drag and drop your [b]godot.log[/b] file directly into the Issue description box to attach it (or paste the error stack trace from the end of the file), then click [b]Create[/b] to submit.
