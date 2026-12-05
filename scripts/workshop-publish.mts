@@ -3,11 +3,32 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import type { PublishPlan, WorkshopUpdate } from "./workshop-steam.mts";
+
+type WorkshopLanguage = "schinese" | "english";
+type PublishMode = "content" | "metadata" | "full";
+
+interface WorkshopConfig {
+  title?: string;
+  title_en?: string;
+  description?: string;
+  description_en?: string;
+  visibility?: string;
+  tags?: string[];
+  minBranch?: string;
+  maxBranch?: string;
+  changeNote?: string;
+}
+
+interface ModManifest {
+  id: string;
+  version: string;
+}
 
 const appId = 2868840;
 const defaultWorkspace = fileURLToPath(new URL("../workshop", import.meta.url));
-const languages = ["schinese", "english"];
-const visibilityValues = new Map([
+const languages: readonly WorkshopLanguage[] = ["schinese", "english"];
+const visibilityValues = new Map<string, number>([
   ["public", 0],
   ["friends_only", 1],
   ["private", 2],
@@ -26,16 +47,37 @@ const help = `Usage: pnpm workshop:publish [options]
   -h, --help               Show this help
 `;
 
-async function readText(filename, fallback) {
+async function readText(filename: string): Promise<string>;
+async function readText(
+  filename: string,
+  fallback: null,
+): Promise<string | null>;
+async function readText(filename: string, fallback: string): Promise<string>;
+async function readText(
+  filename: string,
+  fallback?: string | null,
+): Promise<string | null> {
   try {
     return (await readFile(filename, "utf8")).replace(/^\uFEFF/, "");
-  } catch (error) {
-    if (error.code === "ENOENT" && fallback !== undefined) return fallback;
+  } catch (error: unknown) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === "ENOENT" &&
+      fallback !== undefined
+    ) {
+      return fallback;
+    }
     throw error;
   }
 }
 
-function checkedText(value, name, maxBytes = Infinity) {
+function checkedText(
+  value: unknown,
+  name: string,
+  maxBytes = Infinity,
+): string {
   if (typeof value !== "string" || value.includes("\0")) {
     throw new Error(`${name} must be text without NUL characters.`);
   }
@@ -46,9 +88,13 @@ function checkedText(value, name, maxBytes = Infinity) {
   return value;
 }
 
-async function readMetadata(workspace, config, selectedLanguage) {
+async function readMetadata(
+  workspace: string,
+  config: WorkshopConfig,
+  selectedLanguage?: WorkshopLanguage,
+): Promise<WorkshopUpdate[]> {
   const options = selectedLanguage ? [selectedLanguage] : languages;
-  const updates = [];
+  const updates: WorkshopUpdate[] = [];
   for (const language of options) {
     const english = language === "english";
     const title =
@@ -76,14 +122,15 @@ async function readMetadata(workspace, config, selectedLanguage) {
     });
   }
 
-  const shared = updates.at(-1);
+  const shared = updates.at(-1)!;
   if (config.visibility !== undefined) {
-    if (!visibilityValues.has(config.visibility)) {
+    const visibility = visibilityValues.get(config.visibility);
+    if (visibility === undefined) {
       throw new Error(
         "visibility must be public, friends_only, private or unlisted.",
       );
     }
-    shared.visibility = visibilityValues.get(config.visibility);
+    shared.visibility = visibility;
   }
   if (config.tags !== undefined) {
     if (!Array.isArray(config.tags)) throw new Error("tags must be an array.");
@@ -100,8 +147,15 @@ async function readMetadata(workspace, config, selectedLanguage) {
   let preview;
   try {
     preview = await stat(previewPath);
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+  } catch (error: unknown) {
+    if (
+      typeof error !== "object" ||
+      error === null ||
+      !("code" in error) ||
+      error.code !== "ENOENT"
+    ) {
+      throw error;
+    }
   }
   if (preview) {
     if (!preview.isFile() || preview.size < 16 || preview.size >= 1024 * 1024) {
@@ -114,7 +168,11 @@ async function readMetadata(workspace, config, selectedLanguage) {
   return updates;
 }
 
-async function makePlan(workspace, mode, selectedLanguage) {
+async function makePlan(
+  workspace: string,
+  mode: PublishMode,
+  selectedLanguage?: WorkshopLanguage,
+): Promise<PublishPlan> {
   const idPath = path.join(workspace, "mod_id.txt");
   const idText = (await readText(idPath)).trim();
   const itemId = /^[0-9]{1,20}$/.test(idText) ? BigInt(idText) : 0n;
@@ -124,21 +182,22 @@ async function makePlan(workspace, mode, selectedLanguage) {
 
   const configPath = path.join(workspace, "workshop.json");
   const configText = await readText(configPath);
-  let config;
+  let config: WorkshopConfig;
   try {
-    config = JSON.parse(configText);
-  } catch (error) {
-    throw new Error(`Invalid JSON in ${configPath}: ${error.message}`);
+    config = JSON.parse(configText) as WorkshopConfig;
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Invalid JSON in ${configPath}: ${message}`);
   }
   if (!config || typeof config !== "object" || Array.isArray(config)) {
     throw new Error(`Expected an object in ${configPath}.`);
   }
 
-  const updates =
+  const updates: WorkshopUpdate[] =
     mode === "content"
       ? [{}]
       : await readMetadata(workspace, config, selectedLanguage);
-  const finalUpdate = updates.at(-1);
+  const finalUpdate = updates.at(-1)!;
   if (mode !== "metadata") {
     const contentPath = path.join(workspace, "content");
     const entries = await readdir(contentPath, {
@@ -159,10 +218,10 @@ async function makePlan(workspace, mode, selectedLanguage) {
       const manifestName = "Sts2BalanceMod.json";
       const manifest = JSON.parse(
         await readText(path.join(contentPath, manifestName)),
-      );
+      ) as ModManifest;
       const source = JSON.parse(
         await readText(path.join(workspace, "..", manifestName)),
-      );
+      ) as ModManifest;
       if (manifest.id !== source.id || manifest.version !== source.version) {
         throw new Error(
           `Workshop manifest is ${manifest.id} ${manifest.version}; expected ${source.id} ${source.version}. Rebuild and stage the complete release bundle.`,
@@ -175,7 +234,10 @@ async function makePlan(workspace, mode, selectedLanguage) {
   return { appId, itemId, updates };
 }
 
-function printPreview({ itemId, updates }, mode) {
+function printPreview(
+  { itemId, updates }: PublishPlan,
+  mode: PublishMode,
+): void {
   console.log(
     `Workshop item: https://steamcommunity.com/sharedfiles/filedetails/?id=${itemId}`,
   );
@@ -184,7 +246,7 @@ function printPreview({ itemId, updates }, mode) {
     if (update.language) {
       console.log(`\n${update.language} title: ${update.title}`);
       console.log(
-        `Description (${Buffer.byteLength(update.description)} UTF-8 bytes):\n${update.description}`,
+        `Description (${Buffer.byteLength(update.description ?? "")} UTF-8 bytes):\n${update.description ?? ""}`,
       );
     }
     if (update.contentPath) console.log(`\nContent: ${update.contentPath}`);
@@ -201,7 +263,7 @@ function printPreview({ itemId, updates }, mode) {
     if (update.visibility !== undefined) {
       const name = [...visibilityValues].find(
         ([, value]) => value === update.visibility,
-      )[0];
+      )?.[0];
       console.log(`Visibility: ${name}`);
     }
     if (update.changeNote !== undefined)
@@ -209,7 +271,7 @@ function printPreview({ itemId, updates }, mode) {
   }
 }
 
-async function main() {
+async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
       workspace: { type: "string", short: "w" },
@@ -236,28 +298,29 @@ async function main() {
   }
   if (values["dry-run"] && values.publish)
     throw new Error("Choose either --dry-run or --publish.");
-  const mode = values["meta-only"]
+  const mode: PublishMode = values["meta-only"]
     ? "metadata"
     : values.full
       ? "full"
       : "content";
   if (
     values.lang !== undefined &&
-    (mode === "content" || !languages.includes(values.lang))
+    (mode === "content" || !languages.includes(values.lang as WorkshopLanguage))
   ) {
     throw new Error(
       "--lang must be schinese or english and requires --meta-only or --full.",
     );
   }
+  const selectedLanguage = values.lang as WorkshopLanguage | undefined;
 
   const workspace = path.resolve(values.workspace ?? defaultWorkspace);
-  const plan = await makePlan(workspace, mode, values.lang);
+  const plan = await makePlan(workspace, mode, selectedLanguage);
   printPreview(plan, mode);
   if (!values.publish) {
     console.log("\nDry run complete. Use --publish to submit this update.");
     return;
   }
-  const { publishUpdates } = await import("./workshop-steam.mjs");
+  const { publishUpdates } = await import("./workshop-steam.mts");
   await publishUpdates(plan);
   console.log(
     `Workshop item updated: https://steamcommunity.com/sharedfiles/filedetails/?id=${plan.itemId}`,
@@ -266,7 +329,8 @@ async function main() {
 
 try {
   await main();
-} catch (error) {
-  console.error(`[Workshop] ${error.message}`);
+} catch (error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(`[Workshop] ${message}`);
   process.exitCode = 1;
 }

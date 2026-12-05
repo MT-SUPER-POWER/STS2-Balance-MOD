@@ -14,8 +14,8 @@ A two-phase, approval-gated workflow for publishing and updating **STS2 Balance 
    - 运行动态同步脚本生成 `workshop/tmp/preview.json` 与更新 `workshop/workshop.json`。
    - 向用户呈现完整的发布与文案预览，**停止并等待用户确认**。
 2. **Phase 2: Build & Upload (打包上传与 Git 提交)**：
-   - 用户明确确认后，检查游戏进程关闭状态，执行 `dotnet publish` Release 编译构建与文件打包。
-   - 默认执行日常代码包秒传（`WorkshopPublisher -c`，不覆盖已在 Steam 网页排版好的主页文案）。
+   - 用户明确确认后，检查游戏进程关闭状态，执行 `pnpm workshop:stage`（自动完成 Release 构建并同步产物至 `workshop/content/`）。
+   - 默认执行日常代码包秒传（`pnpm workshop:publish --publish`，不覆盖已在 Steam 网页排版好的主页文案）。
    - 提交并推送版本与工坊配置文件。
 
 ---
@@ -35,7 +35,7 @@ A two-phase, approval-gated workflow for publishing and updating **STS2 Balance 
     - `workshop/mod_id.txt` — 创意工坊 Item ID（`3776706758`）
     - `workshop/.gdignore` — Godot 资源扫描忽略标识
   - **被 `.gitignore` 忽略（不提交）**：
-    - `workshop/content/` — 打包编译产物（dll / pck / json 等发布文件，由 WorkshopPublisher 上传）
+    - `workshop/content/` — 打包编译产物（dll / pck / json 等发布文件，由 `pnpm workshop:stage` 生成并由 `pnpm workshop:publish` 上传）
     - `workshop/tmp/` — 临时预览文件（`preview.json`）
 
 ---
@@ -107,34 +107,29 @@ uv run sync-workshop
 
 在收到用户明确确认后，依次执行：
 
-### Step 4: Build Release Bundle
+### Step 4: Build & Stage Release Bundle
 
 ```powershell
-dotnet publish -c Release
+pnpm workshop:stage
 ```
 
-产物输出在 `dist/Sts2BalanceMod/` 目录。
-若报错文件被占用，请提醒用户确认游戏是否已彻底关闭。
+脚本会自动运行 `dotnet publish -c Release`（产物输出在 `dist/Sts2BalanceMod/`），校验清单版本与三件套完整性，并清空重建 `workshop/content/`。
+若报错文件被占用，请提醒用户确认游戏是否已彻底关闭。确认 `workshop/image.png`（封面图 < 1MB）与 `workshop/mod_id.txt`（`3776706758`）存在。
 
-### Step 5: Package Content
-
-```powershell
-Copy-Item -Path "dist\Sts2BalanceMod\*" -Destination "workshop\content" -Force
-```
-
-确认 `workshop/image.png`（封面图 < 1MB）与 `workshop/mod_id.txt`（`3776706758`）存在。
-
-### Step 6: Execute Steam Upload
+### Step 5: Execute Steam Upload
 
 ```powershell
 # 默认秒传模式（强烈推荐：仅上传代码资源包和更新 changeNote 版本链接，不破坏已排好的网页主页文案）
-dotnet run --project tools/WorkshopPublisher -c Release -- -c
+pnpm workshop:publish --publish
 
-# 可选：完整双语发布（仅当用户明确要求通过 API 同步覆写工坊网页中英文文案时使用）
-# dotnet run --project tools/WorkshopPublisher -c Release
+# 可选：完整双语发布（仅当用户明确要求同步覆写工坊网页中英文文案时使用）
+# pnpm workshop:publish --full --publish
+
+# 可选：仅更新中英文标题/描述等元数据（不上传内容包）
+# pnpm workshop:publish --meta-only --publish
 ```
 
-### Step 7: Git Commit & Handoff
+### Step 6: Git Commit & Handoff
 
 提交版本与工坊元数据变动记录：
 

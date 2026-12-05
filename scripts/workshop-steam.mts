@@ -1,8 +1,89 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
+export interface WorkshopUpdate {
+  language?: "schinese" | "english";
+  title?: string;
+  description?: string;
+  contentPath?: string;
+  contentVersion?: string;
+  gameBranches?: [string, string];
+  previewPath?: string;
+  tags?: string[];
+  visibility?: number;
+  changeNote?: string;
+}
+
+export interface PublishPlan {
+  appId: number;
+  itemId: bigint;
+  updates: WorkshopUpdate[];
+}
+
+interface SubmitResult {
+  result: number;
+  needsAgreement: boolean;
+  itemId: bigint | number | string;
+}
+
+type KoffiModule = (typeof import("koffi"))["default"];
+
+interface SteamworksApi {
+  init: (errorMessage: Buffer) => number;
+  shutdown: () => void;
+  runCallbacks: () => void;
+  getUgc: () => unknown;
+  getUtils: () => unknown;
+  getAppId: (utils: unknown) => number;
+  startUpdate: (ugc: unknown, appId: number, itemId: bigint) => bigint | number;
+  setContent: (ugc: unknown, handle: bigint, contentPath: string) => boolean;
+  setRequiredGameVersions: (
+    ugc: unknown,
+    handle: bigint,
+    minBranch: string,
+    maxBranch: string,
+  ) => boolean;
+  setLanguage: (ugc: unknown, handle: bigint, language: string) => boolean;
+  setTitle: (ugc: unknown, handle: bigint, title: string) => boolean;
+  setDescription: (
+    ugc: unknown,
+    handle: bigint,
+    description: string,
+  ) => boolean;
+  setPreview: (ugc: unknown, handle: bigint, previewPath: string) => boolean;
+  setTags: (
+    ugc: unknown,
+    handle: bigint,
+    tagList: { strings: string[]; count: number },
+    allowAdminTags: boolean,
+  ) => boolean;
+  setVisibility: (ugc: unknown, handle: bigint, visibility: number) => boolean;
+  submitUpdate: (
+    ugc: unknown,
+    handle: bigint,
+    changeNote: string | null,
+  ) => bigint | number;
+  getProgress: (
+    ugc: unknown,
+    handle: bigint,
+    bytesDone: bigint[],
+    bytesTotal: bigint[],
+  ) => number;
+  isCallComplete: (utils: unknown, call: bigint, failed: boolean[]) => boolean;
+  getCallResult: (
+    utils: unknown,
+    call: bigint,
+    result: Buffer,
+    size: number,
+    callback: number,
+    failed: boolean[],
+  ) => boolean;
+  getCallFailure: (utils: unknown, call: bigint) => number;
+  readSubmitResult: (utils: unknown, call: bigint) => SubmitResult;
+}
+
 const steamLibraryPath = fileURLToPath(
-  new URL("../tools/WorkshopPublisher/native/steam_api64.dll", import.meta.url),
+  new URL("../libs/steam_api64.dll", import.meta.url),
 );
 const invalidUpdateHandle = 0xffffffffffffffffn;
 const submitItemUpdateCallback = 3404;
@@ -15,7 +96,7 @@ const progressLabels = [
   "上传预览图",
   "提交更新",
 ];
-const resultLabels = {
+const resultLabels: Record<number, string> = {
   8: "参数无效，请检查标题、介绍、标签和预览图",
   9: "找不到创意工坊条目或上传文件",
   15: "访问被拒绝，请确认 Steam 账号有权更新此条目",
@@ -25,7 +106,7 @@ const resultLabels = {
   25: "达到 Steam 限额",
 };
 
-function bindSteamworks(koffi) {
+function bindSteamworks(koffi: KoffiModule): SteamworksApi {
   const library = koffi.load(steamLibraryPath);
   // These types and interface versions match the Windows x64 Steamworks DLL in the repository.
   const tagList = koffi.struct({ strings: "const char **", count: "int32_t" });
@@ -34,10 +115,10 @@ function bindSteamworks(koffi) {
     needsAgreement: "bool",
     itemId: "uint64_t",
   });
-  const ugc = (name, result, parameters) =>
+  const ugc = (name: string, result: string, parameters: unknown[]) =>
     library.func(`SteamAPI_ISteamUGC_${name}`, result, [
       "void *",
-      ...parameters,
+      ...(parameters as string[]),
     ]);
   return {
     init: library.func("int SteamAPI_InitFlat(void *errorMessage)"),
@@ -80,7 +161,7 @@ function bindSteamworks(koffi) {
     getCallFailure: library.func(
       "int SteamAPI_ISteamUtils_GetAPICallFailureReason(void *utils, uint64_t call)",
     ),
-    readSubmitResult(utils, call) {
+    readSubmitResult(utils: unknown, call: bigint): SubmitResult {
       const buffer = Buffer.alloc(koffi.sizeof(submitResult));
       const failed = [false];
       if (
@@ -98,13 +179,26 @@ function bindSteamworks(koffi) {
           `无法读取 Steam 提交结果（API 错误 ${this.getCallFailure(utils, call)}）。`,
         );
       }
-      return koffi.decode(buffer, submitResult);
+      return koffi.decode(buffer, submitResult) as SubmitResult;
     },
   };
 }
 
-function applyUpdate(api, ugc, handle, update) {
-  function set(label, setter, ...args) {
+function applyUpdate(
+  api: SteamworksApi,
+  ugc: unknown,
+  handle: bigint,
+  update: WorkshopUpdate,
+): void {
+  function set<TArgs extends unknown[]>(
+    label: string,
+    setter: (
+      ugcHandle: unknown,
+      updateHandle: bigint,
+      ...args: TArgs
+    ) => boolean,
+    ...args: TArgs
+  ): void {
     if (!setter(ugc, handle, ...args)) {
       throw new Error(`Steam 拒绝设置${label}，本次更新未提交。`);
     }
@@ -133,12 +227,18 @@ function applyUpdate(api, ugc, handle, update) {
   }
 }
 
-async function waitForResult(api, ugc, utils, updateHandle, call) {
+async function waitForResult(
+  api: SteamworksApi,
+  ugc: unknown,
+  utils: unknown,
+  updateHandle: bigint,
+  call: bigint,
+): Promise<SubmitResult> {
   const deadline = performance.now() + submitTimeoutMs;
   const failed = [false];
   const bytesDone = [0n];
   const bytesTotal = [0n];
-  let lastProgress;
+  let lastProgress: string | undefined;
 
   while (true) {
     api.runCallbacks();
@@ -169,14 +269,18 @@ async function waitForResult(api, ugc, utils, updateHandle, call) {
   }
 }
 
-export async function publishUpdates({ appId, itemId, updates }) {
+export async function publishUpdates({
+  appId,
+  itemId,
+  updates,
+}: PublishPlan): Promise<void> {
   if (process.platform !== "win32" || process.arch !== "x64") {
     throw new Error("Steam 上传需要 Windows x64 和 x64 版 Node.js。");
   }
   const { default: koffi } = await import("koffi");
   const previousAppId = process.env.SteamAppId;
-  const confirmed = [];
-  let shutdown;
+  const confirmed: string[] = [];
+  let shutdown: (() => void) | undefined;
   process.env.SteamAppId = String(appId);
 
   try {
@@ -231,10 +335,11 @@ export async function publishUpdates({ appId, itemId, updates }) {
         );
       }
     }
-  } catch (error) {
+  } catch (error: unknown) {
     if (confirmed.length > 0) {
+      const message = error instanceof Error ? error.message : String(error);
       throw new Error(
-        `Steam 已确认 ${confirmed.length}/${updates.length} 批更新（${confirmed.join("、")}）。${error.message}`,
+        `Steam 已确认 ${confirmed.length}/${updates.length} 批更新（${confirmed.join("、")}）。${message}`,
         {
           cause: error,
         },

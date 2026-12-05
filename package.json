@@ -6,7 +6,8 @@
     "prepare": "husky",
     "bump": "bun scripts/bump.ts",
     "skills": "bun scripts/link-skills.ts",
-    "workshop:publish": "node scripts/workshop-publish.mjs",
+    "workshop:stage": "node scripts/workshop-stage.mts",
+    "workshop:publish": "node scripts/workshop-publish.mts",
     "format": "dotnet format Sts2BalanceMod.sln --include Sts2BalanceModCode",
     "format:cs": "dotnet format Sts2BalanceMod.sln --include Sts2BalanceModCode",
     "format:md": "prettier --write --ignore-unknown \"**/*.md\" && markdownlint-cli2 --fix",
@@ -16,6 +17,8 @@
     "check:md": "markdownlint-cli2",
     "check": "pnpm run check:format && pnpm run check:ec && pnpm run check:md",
     "build": "dotnet build",
+    "build:fast": "dotnet build -p:SkipGodotExport=true",
+    "build:release": "dotnet publish -c Release",
     "lint:md": "markdownlint-cli2"
   },
   "devDependencies": {
