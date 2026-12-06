@@ -103,6 +103,7 @@ This Mod is integrated into RitsuLib's Mod Settings UI. Settings are persisted a
 | **Pinpoint** | <img src="Assets/profile/silent.png" width="22" height="22" title="Silent"> | Attack | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="Uncommon"> | Cost reduces based on skill count | **Completely removed** from Silent card pool (replaced by Eviscerate) |
 | **Wah Cho Ki** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Attack | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | **2 Energy**. Deal 8/10 damage, gain 8/10 Block, and draw 1/2 cards. | Cost restored to **1 Energy**. Damage, Block, and card draw are unchanged. |
 | **Wah Symphony** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Attack | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | Gains bonus damage for each of your cards containing “Cho” or “Ki”. | Bonus damage again counts all your cards containing **“Wah”, “Cho”, or “Ki”**. The Wah Melody hover tip is restored. |
+| **Encore** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Skill | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | 0 Energy. Upgrade increases Draw (`2 → 3`), playable cards this turn stays `1`. | Upgrade now increases Cost (`0 → 1`) and playable cards this turn (`1 → 2`) instead of Draw (stays `2`). |
 
 ### STS1 Classic Returned Cards
 

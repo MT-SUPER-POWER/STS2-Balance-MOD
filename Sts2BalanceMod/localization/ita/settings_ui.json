@@ -130,6 +130,8 @@
   "STS2BALANCEMOD.settings.change.C41.desc": "Costo riportato a 1; valori ed effetti invariati",
   "STS2BALANCEMOD.settings.change.C42.label": "Sinfonia Wah",
   "STS2BALANCEMOD.settings.change.C42.desc": "Torna a contare anche le carte con \"Wah\" e ripristina il relativo suggerimento",
+  "STS2BALANCEMOD.settings.change.C43.label": "Bis",
+  "STS2BALANCEMOD.settings.change.C43.desc": "Il potenziamento aumenta il Costo di 1 e le carte giocabili questo turno di 1 (non aumenta più la Pesca)",
   "STS2BALANCEMOD.settings.change.R01.label": "Castello di Sabbia",
   "STS2BALANCEMOD.settings.change.R01.desc": "Scegli 3 carte da potenziare, poi potenziane altre 3 casuali",
   "STS2BALANCEMOD.settings.change.R02.label": "Morsetto Robusto",

@@ -130,6 +130,8 @@
   "STS2BALANCEMOD.settings.change.C41.desc": "费用回调为 1，其余数值与效果保持原版",
   "STS2BALANCEMOD.settings.change.C42.label": "哇 交响乐",
   "STS2BALANCEMOD.settings.change.C42.desc": "伤害加成重新计入含“哇”的卡牌，并恢复对应提示",
+  "STS2BALANCEMOD.settings.change.C43.label": "安可",
+  "STS2BALANCEMOD.settings.change.C43.desc": "升级改为费用 +1 且本回合可再打出牌数 +1（取消抽牌 +1）",
   "STS2BALANCEMOD.settings.change.R01.label": "沙堡",
   "STS2BALANCEMOD.settings.change.R01.desc": "自选升级 3 张，再随机升级 3 张",
   "STS2BALANCEMOD.settings.change.R02.label": "坚固钳子",

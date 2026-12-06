@@ -115,6 +115,7 @@
 | **同步 [Synchronize]** | <img src="Assets/profile/defect.png" width="22" height="22" title="故障机器人 (Defect)"> | 技能 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 罕见，1 费；按充能球种类加临时集中 | 从机器人卡池中**完全移除** |
 | **哇 啾 叽 [Wah Cho Ki]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 攻击 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | **2 费**，造成 8/10 伤害、8/10 格挡、抽 1/2 张牌 | 费用回调为 **1 费**，其余数值与效果保持原版 |
 | **哇 交响乐 [Wah Symphony]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 攻击 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 仅统计含“啾”或“叽”的牌增加伤害 | 回调为统计含**“哇”“啾”“叽”**的所有牌，并恢复对应旋律提示 |
+| **安可 [Encore]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 技能 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 0 费，升级后抽牌 `2 → 3`，本回合可再打出牌数仍为 `1` | 升级改为费用 `0 → 1`、本回合可再打出牌数 `1 → 2`，取消抽牌 +1（保持抽 2 张） |
 
 ### 一代卡牌回归
 

@@ -130,6 +130,8 @@
   "STS2BALANCEMOD.settings.change.C41.desc": "Cost reverted to 1; all other numbers and effects unchanged",
   "STS2BALANCEMOD.settings.change.C42.label": "Wah Symphony",
   "STS2BALANCEMOD.settings.change.C42.desc": "Reverted to count cards containing \"Wah\" and restored the Wah Melody hover tip",
+  "STS2BALANCEMOD.settings.change.C43.label": "Encore",
+  "STS2BALANCEMOD.settings.change.C43.desc": "Upgrade increases Cost by 1 and playable cards this turn by 1 (no longer increases Draw)",
   "STS2BALANCEMOD.settings.change.R01.label": "Sand Castle",
   "STS2BALANCEMOD.settings.change.R01.desc": "Choose 3 cards to upgrade, then randomly upgrade 3 more",
   "STS2BALANCEMOD.settings.change.R02.label": "Sturdy Clamp",

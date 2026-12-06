@@ -6,6 +6,12 @@
 
 已完成的所有改动见 [README.md](README.md#调整内容)；未完成的待办项见 [docs/balance-changes.md](docs/balance-changes.md)。
 
+## v0.5.8
+
+### Changed
+
+- 卡牌（愚者）：「安可」[Encore] 升级改为费用 +1（`0 → 1`）且本回合可再打出牌数 +1（`1 → 2`），取消原版抽牌 +1（保持抽 2 张），并新增独立设置开关 `C43`（CARD-ENCORE-01）。
+
 ## v0.5.7
 
 ### Added
