@@ -4,6 +4,7 @@ import { copyFile, mkdir, readFile, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { verifyReleasePck } from "./verify-release-pck.mjs";
 
 interface ModManifest {
   id: string;
@@ -95,6 +96,7 @@ async function main(): Promise<void> {
     fileStats.push({ name, src, size: info.size });
   }
 
+  await verifyReleasePck(path.join(distDir, "Sts2BalanceMod.pck"));
   await rm(contentDir, { recursive: true, force: true });
   await mkdir(contentDir, { recursive: true });
 

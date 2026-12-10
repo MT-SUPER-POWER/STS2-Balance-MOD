@@ -16,6 +16,7 @@ for file in "dist/Sts2BalanceMod/Sts2BalanceMod.dll" "dist/Sts2BalanceMod/Sts2Ba
     exit 1
   fi
 done
+node scripts/verify-release-pck.mjs dist/Sts2BalanceMod/Sts2BalanceMod.pck
 
 echo "==> Compressing release archive..."
 cd dist/Sts2BalanceMod

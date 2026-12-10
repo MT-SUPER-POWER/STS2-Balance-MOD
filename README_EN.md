@@ -51,6 +51,8 @@
 
 ## Balance & Content Adjustments
 
+v0.5.8 restores missing animation assets in event battles such as Masked Bandits and Mind Bloom, and fixes missing textures in the Wheel of Change interface.
+
 > [!note]
 > The following list contains all implemented balance tweaks, reworks, and classic content returns in this Mod.
 >

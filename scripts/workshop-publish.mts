@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { PublishPlan, WorkshopUpdate } from "./workshop-steam.mts";
+import { verifyReleasePck } from "./verify-release-pck.mjs";
 
 type WorkshopLanguage = "schinese" | "english";
 type PublishMode = "content" | "metadata" | "full";
@@ -207,6 +208,7 @@ async function makePlan(
     if (!entries.some((entry) => entry.isFile())) {
       throw new Error(`Workshop content folder is empty: ${contentPath}`);
     }
+    await verifyReleasePck(path.join(contentPath, "Sts2BalanceMod.pck"));
     finalUpdate.contentPath = contentPath;
     if (config.minBranch !== undefined || config.maxBranch !== undefined) {
       finalUpdate.gameBranches = [

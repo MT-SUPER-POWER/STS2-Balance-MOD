@@ -17,6 +17,8 @@
 [hr][/hr]
 [h2]完整改动与数据查阅[/h2]
 
+v0.5.8 将愚者「安可」升级后的费用从 0 调为 1，本回合可再打出的牌从 1 张增至 2 张，仍抽 2 张牌。可在 Mod 设置中单独切换。
+
 由于改动条目众多且持续迭代，完整详尽的数值对比、卡牌/遗物清单及更新日志请前往：
 [url=https://github.com/MT-SUPER-POWER/STS2-Balance-MOD]https://github.com/MT-SUPER-POWER/STS2-Balance-MOD[/url]
 

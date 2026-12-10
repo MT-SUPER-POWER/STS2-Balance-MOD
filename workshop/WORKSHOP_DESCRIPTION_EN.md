@@ -17,6 +17,8 @@ Aims to improve the balance and gameplay experience of Slay the Spire 2, featuri
 [hr][/hr]
 [h2]Full Documentation & Changes[/h2]
 
+In v0.5.8, upgraded Encore for the Fool costs 1 energy and lets you play 2 more cards this turn. It still draws 2 cards. You can toggle this change in Mod Settings.
+
 Due to the extensive number of changes and ongoing balance updates, please visit our GitHub repository for complete numerical comparisons, card/relic catalogs, and detailed changelogs:
 [url=https://github.com/MT-SUPER-POWER/STS2-Balance-MOD]https://github.com/MT-SUPER-POWER/STS2-Balance-MOD[/url]
 
