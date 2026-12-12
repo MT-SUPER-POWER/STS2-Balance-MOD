@@ -3,7 +3,6 @@ extends Node2D
 const PAGES := ["INITIAL", "PAGE_1", "PAGE_2", "PAGE_3", "LAST_PAGE"]
 @export var ember: Texture2D
 @onready var lectern = $Illustration/Dais/Lectern
-@onready var eye: ColorRect = $Illustration/Dais/WatchingEye
 @onready var smoke: ColorRect = $Illustration/Dais/InkSmoke
 @onready var shadow: ColorRect = $Illustration/Dais/BookShadow
 @onready var ash: Node2D = $Illustration/Dais/Ash
@@ -15,7 +14,6 @@ var current := "INITIAL"
 var danger := 0.0
 var target := 0.0
 var impulse := 0.0
-var gaze := 0.0
 var ending := 0.0
 var elapsed := 0.0
 var pace := 1.0
@@ -44,7 +42,6 @@ func show_page(key: String, volume: float = 1.0, fast: bool = false, relic: Stri
 		target = 0.0
 		danger = 0.0
 		impulse = 0.0
-		gaze = 0.0
 		ending = 0.0
 	elif key in ["STOP", "OBTAIN", "LEAVE"]:
 		lectern.select_cover(relic)
@@ -66,8 +63,6 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	danger = move_toward(danger, target, delta * 0.54)
 	impulse = move_toward(impulse, 0.0, delta * 1.35)
-	var awake := current == "LAST_PAGE" or (current == "LEAVE" and elapsed < 1.1)
-	gaze = move_toward(gaze, 1.0 if awake else 0.0, delta * 1.6)
 	if current in ["STOP", "OBTAIN", "LEAVE"]:
 		ending = minf(1.0, elapsed * pace / CLOSE_TIME)
 	if current == "OBTAIN":
@@ -82,7 +77,6 @@ func _process(delta: float) -> void:
 	smoke.set_instance_shader_parameter("energy", glow)
 	shadow.set_instance_shader_parameter("fold", clampf(-lectern.cover.rotation.z / PI, 0.0, 1.0))
 	lectern.illuminate(danger, glow)
-	eye.set_instance_shader_parameter("gaze", gaze)
 	_update_ash()
 
 func _update_ash() -> void:

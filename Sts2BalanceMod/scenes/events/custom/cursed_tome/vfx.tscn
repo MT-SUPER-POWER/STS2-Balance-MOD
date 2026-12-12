@@ -3,15 +3,12 @@
 [ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/vfx.gd" id="1_vfx"]
 [ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="2_fit"]
 [ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/models/lectern.tscn" id="3_prop"]
-[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/curse.gdshader" id="4_eye"]
 [ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/floor.gdshader" id="5_floor"]
 [ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/miasma.gdshader" id="6_smoke"]
 [ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/turn.ogg" id="7_turn"]
 [ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/shut.ogg" id="8_shut"]
 [ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/drifting_mist.gdshader" id="9_stream"]
 [ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/contact.gdshader" id="11_contact"]
-[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/models/manuscript.png" id="12_page"]
-
 [ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/burn.gd" id="12_fire"]
 
 [sub_resource type="ShaderMaterial" id="BindingContact"]
@@ -26,11 +23,6 @@ width = 256
 height = 256
 seamless = true
 noise = SubResource("Cloud")
-
-
-[sub_resource type="ShaderMaterial" id="Eye"]
-shader = ExtResource("4_eye")
-shader_parameter/manuscript = ExtResource("12_page")
 
 [sub_resource type="ShaderMaterial" id="MistBack"]
 shader = ExtResource("5_floor")
@@ -119,16 +111,6 @@ offset_left = 65.0
 offset_top = 43.0
 offset_right = 1145.0
 offset_bottom = 1243.0
-
-[node name="WatchingEye" type="ColorRect" parent="Illustration/Dais"]
-z_index = 2
-material = SubResource("Eye")
-layout_mode = 0
-offset_left = 190.0
-offset_top = 10.0
-offset_right = 690.0
-offset_bottom = 490.0
-mouse_filter = 2
 
 [node name="Ash" type="Node2D" parent="Illustration/Dais"]
 

@@ -40,11 +40,11 @@
 
 打开 [custom/cursed_tome/cursed_tome.tscn](../Sts2BalanceMod/scenes/events/custom/cursed_tome/cursed_tome.tscn) 后按 **F6**。按 **1** 或 **2** 选择对应选项，按 **R** 从头预览。可连续按四次 **1** 到达末页，再按 **1** 拿走或按 **2** 合书。初始页按 **2** 直接离开。预览不会扣血或发放遗物。
 
-石台和神庙绘在同一张背景里。按 **L** 打开图层面板，可分别查看背景、书本、投影、符文紫气、三层蓝雾、余烬、燃烧、凝视和事件界面。蓝雾属于神庙环境，合书或拿走后仍然流动。
+石台和神庙绘在同一张背景里。按 **L** 打开图层面板，可分别查看背景、书本、投影、符文紫气、三层蓝雾、余烬、燃烧和事件界面。蓝雾属于神庙环境，合书或拿走后仍然流动。
 
-书本默认摊开，紫气从页上的符文升起。翻页时纸张内沿固定在装订缝，末页的眼纹从右页升起，竖瞳正对玩家。离开或停止时书本合拢，预览中按 **C** 可切换三款封面。拿走时封面对应本次获得的遗物，书本合拢后在原地燃尽。
+书本默认摊开。紫气从符文笔画间升起，翻页时短暂增强，眼纹留在右页上。离开或停止时书本合拢，预览中按 **C** 可切换三款封面。拿走时封面对应本次获得的遗物，书本合拢后在原地燃尽。
 
-[Blender 源文件](../Assets/events/cursed_tome/Grimoire.blend) 保留独立的封面、书脊、纸叠和翻页网格。[Godot 书本场景](../Sts2BalanceMod/scenes/events/custom/cursed_tome/models/lectern.tscn) 通过 `Rig` 调整整本书相对承台的俯仰角。修改角度时保持靠近玩家的书口贴台，并核对 [眼纹着色器](../Sts2BalanceMod/scenes/events/custom/cursed_tome/curse.gdshader) 的起点。
+[Blender 源文件](../Assets/events/cursed_tome/Grimoire.blend) 保留独立的封面、书脊、纸叠和翻页网格。[Godot 书本场景](../Sts2BalanceMod/scenes/events/custom/cursed_tome/models/lectern.tscn) 通过 `Rig` 调整整本书相对承台的俯仰角。修改角度时保持靠近玩家的书口贴台，并核对[符文紫气](../Sts2BalanceMod/scenes/events/custom/cursed_tome/miasma.gdshader)是否贴合字迹。
 
 ## 事件配图
 

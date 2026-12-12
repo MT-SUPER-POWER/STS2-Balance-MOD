@@ -32,7 +32,6 @@ func setup_event() -> void:
 		"地面流雾": illustration.get_node("BlueVeil"),
 		"余烬": illustration.get_node("Dais/Ash"),
 		"燃烧": illustration.get_node("Dais/BurningPaper"),
-		"凝视": illustration.get_node("Dais/WatchingEye"),
 		"事件界面": layout.get_node("VBoxContainer"),
 	}
 	for title in toggles:

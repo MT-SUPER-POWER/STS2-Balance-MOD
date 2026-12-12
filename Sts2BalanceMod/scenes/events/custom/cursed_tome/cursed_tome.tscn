@@ -40,9 +40,6 @@ transform = Transform3D(1, 0, 0, 0, 0.8901145, 0.45573696, 0, -0.45573696, 0.890
 [node name="Rig" parent="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais/Lectern/Stage" index="1"]
 transform = Transform3D(1, 0, 0, 0, 0.8987939, -0.43837148, 0, 0.43837148, 0.8987939, 0, 0.53649, 0.216206)
 
-[node name="WatchingEye" parent="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais" index="3"]
-layout_mode = 3
-
 [node name="VfxContainer" parent="DefaultEventLayout" index="1"]
 grow_horizontal = 2
 grow_vertical = 2
