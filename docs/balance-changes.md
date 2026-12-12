@@ -7,6 +7,8 @@
 
 ## 最近完成
 
+- [x] **ENCOUNTER-SCENES** — 竞技场两战、心灵绽放史莱姆 Boss 与红面具强盗的站位移入 [scenes/encounters](../Sts2BalanceMod/scenes/encounters/)。七个遭遇模型统一通过 `ModAssetPaths.EncounterScene` 定位六份场景，保留节点名和坐标。
+
 - [x] **EVENT-PEARL-DIVE-PREVIEW** — 暗港「请勿敲击」[独立试玩](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/pearl_dive.tscn)支持 6×6 扫雷采珠和四个本地玩家视角。各自选拾荒或下水，各自承担中毒，每人只能结算一次。仅供试玩，未加入正式事件池。
 
 - [x] **EVENT-CLERIC-BEGGAR-VFX** — 牧师与老乞丐共用蓝焰净化。牧师治疗时金光散开，老乞丐收到施舍后甩开斗篷显露身份。可连续预览两个事件，游戏内各自的出场条件、费用与效果不变。

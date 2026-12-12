@@ -26,7 +26,7 @@ public sealed class MindBloomSlimeBoss : BalanceEncounterTemplate
   public override Vector2 GetCameraOffset() => Vector2.Down * 40f;
 
   public override EncounterAssetProfile AssetProfile => new(
-    EncounterScenePath: ModAssetPaths.Resource("scenes", "actsfromthepast-mind_bloom_slime_boss.tscn"),
+    EncounterScenePath: ModAssetPaths.EncounterScene("mind_bloom_slime_boss"),
     ExtraAssetPaths: [ModAssetPaths.PowerIcon("SplitPower.png")]);
 
   public override IReadOnlyList<string> Slots =>

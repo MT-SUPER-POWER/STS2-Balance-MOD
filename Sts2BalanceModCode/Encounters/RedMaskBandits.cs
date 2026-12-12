@@ -23,7 +23,7 @@ public sealed class RedMaskBandits : BalanceEncounterTemplate
   public override bool IsWeak => false;
 
   public override EncounterAssetProfile AssetProfile => new(
-    EncounterScenePath: ModAssetPaths.Resource("scenes", "actsfromthepast-red_mask_bandits_event.tscn"));
+    EncounterScenePath: ModAssetPaths.EncounterScene("red_mask_bandits"));
 
   public override IReadOnlyList<string> Slots => ["pointy", "romeo", "bear"];
 

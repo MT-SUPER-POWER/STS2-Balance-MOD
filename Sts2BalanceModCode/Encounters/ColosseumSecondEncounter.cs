@@ -20,7 +20,7 @@ public sealed class ColosseumSecondEncounter : BalanceEncounterTemplate
   public override bool IsWeak => false;
 
   public override EncounterAssetProfile AssetProfile => new(
-      EncounterScenePath: ModAssetPaths.Resource("scenes", "colosseum_second_encounter.tscn"));
+      EncounterScenePath: ModAssetPaths.EncounterScene("colosseum_second"));
 
   public override IReadOnlyList<string> Slots => ["taskmaster", "gremlin_nob"];
 

@@ -30,6 +30,10 @@
 - 每次被咬为下场战斗累积 2 层中毒。随时可收手，第三次被咬自动上岸，保留已得金币和中毒。标错时一次连开最多挨一口。
 - 开完全部空蚌后，满载而归共得 200 金币。夺取黑珍珠则得 145 金币，移除一张牌并额外累积 2 层中毒。两种选择都保留此前的中毒。
 
+### 战斗站位场景
+
+战斗站位统一放在 [scenes/encounters](../Sts2BalanceMod/scenes/encounters/)，文件名使用小写下划线，省略来源前缀及 `_event`、`_encounter` 后缀。例如 [colosseum_second.tscn](../Sts2BalanceMod/scenes/encounters/colosseum_second.tscn) 对应 `ModAssetPaths.EncounterScene("colosseum_second")`。根节点为 `Encounter`，子节点 `Marker2D` 的名字和顺序对应遭遇的 `Slots`。多个遭遇可以共用同一份站位。
+
 ### 通用事件布局
 
 每个事件在 `Sts2BalanceMod/scenes/events/custom/<事件目录>/` 内管理自己的场景、着色器、特效和音效。底图统一从 `Sts2BalanceMod/images/events/` 引用。以 [大图书馆](../Sts2BalanceMod/scenes/events/custom/library/) 为例：

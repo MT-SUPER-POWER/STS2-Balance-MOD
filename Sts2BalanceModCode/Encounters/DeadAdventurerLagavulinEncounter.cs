@@ -17,7 +17,7 @@ public sealed class DeadAdventurerLagavulinEncounter : BalanceEncounterTemplate
   public override bool IsWeak => false;
 
   public override EncounterAssetProfile AssetProfile => new(
-    EncounterScenePath: ModAssetPaths.Resource("scenes", "encounters", "dead_adventurer_single.tscn"));
+    EncounterScenePath: ModAssetPaths.EncounterScene("dead_adventurer_single"));
 
   public override IReadOnlyList<string> Slots => ["single"];
 

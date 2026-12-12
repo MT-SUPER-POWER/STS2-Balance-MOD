@@ -22,7 +22,7 @@ public sealed class ColosseumFirstEncounter : BalanceEncounterTemplate
   public override bool IsWeak => false;
 
   public override EncounterAssetProfile AssetProfile => new(
-      EncounterScenePath: ModAssetPaths.Resource("scenes", "colosseum_first_encounter.tscn"));
+      EncounterScenePath: ModAssetPaths.EncounterScene("colosseum_first"));
 
   public override IReadOnlyList<string> Slots => ["blue", "red"];
 

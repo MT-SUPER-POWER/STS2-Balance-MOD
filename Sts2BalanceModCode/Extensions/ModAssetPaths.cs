@@ -74,6 +74,8 @@ public static class ModAssetPaths
 
   public static string EncounterImage(string fileName) => Resource("images", "encounters", fileName);
 
+  public static string EncounterScene(string name) => Resource("scenes", "encounters", $"{name}.tscn");
+
   public static string ContentFileName(string publicEntry)
   {
     const string legacyPrefix = "STS2_BALANCEMOD_";

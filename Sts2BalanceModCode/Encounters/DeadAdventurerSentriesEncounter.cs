@@ -17,7 +17,7 @@ public sealed class DeadAdventurerSentriesEncounter : BalanceEncounterTemplate
   public override bool IsWeak => false;
 
   public override EncounterAssetProfile AssetProfile => new(
-    EncounterScenePath: ModAssetPaths.Resource("scenes", "encounters", "dead_adventurer_sentries.tscn"));
+    EncounterScenePath: ModAssetPaths.EncounterScene("dead_adventurer_sentries"));
 
   public override IReadOnlyList<string> Slots => ["sentry_1", "sentry_2", "sentry_3"];
 
