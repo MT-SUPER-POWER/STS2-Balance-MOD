@@ -15,6 +15,8 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
 using STS2RitsuLib.Interop.AutoRegistration;
 
@@ -30,6 +32,13 @@ public sealed class TheLibrary : BalanceEventTemplate
   public override bool IsShared => false;
   private const int CardChoiceCount = 20;
   private const decimal HealPercent = 0.33M;
+
+  public override EventAssetProfile AssetProfile => base.AssetProfile with
+  {
+    VfxScenePath = ModAssetPaths.EventVfx("library"),
+  };
+
+  private Godot.Node2D? LibraryScene => Node?.GetNodeOrNull<Godot.Node2D>("%Portrait/LibraryAtmosphere");
 
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
@@ -79,6 +88,16 @@ public sealed class TheLibrary : BalanceEventTemplate
       Cancelable = false,
     };
 
+    // 金光铺开时再让原版选牌层淡入。无本地场景时直接选牌，瞬时模式由 Cmd.Wait 跳过等待。
+    if (LibraryScene is { } scene)
+    {
+      var save = SaveManager.Instance;
+      float volume = save.SettingsSave.VolumeMaster * save.SettingsSave.VolumeSfx;
+      bool fast = save.PrefsSave.FastMode != FastModeType.Normal;
+      float revealDelay = scene.Call("read_book", volume * volume, fast).AsSingle();
+      await Cmd.Wait(revealDelay);
+    }
+
     CardModel? selectedCard = (await CardSelectCmd.FromSimpleGridForRewards(
       new BlockingPlayerChoiceContext(),
       cardResults,
@@ -112,5 +131,6 @@ public sealed class TheLibrary : BalanceEventTemplate
 
     await CreatureCmd.Heal(owner.Creature, DynamicVars.Heal.BaseValue);
     SetEventFinished(PageDescription("SLEEP"));
+    LibraryScene?.Call("fall_asleep");
   }
 }

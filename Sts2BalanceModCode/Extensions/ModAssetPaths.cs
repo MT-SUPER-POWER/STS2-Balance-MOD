@@ -69,6 +69,9 @@ public static class ModAssetPaths
     ExistingOrFallback(Resource("images", "events", fileName),
       Resource("images", "events", "Event.png"), "event image");
 
+  public static string EventVfx(string folder) =>
+    Resource("scenes", "events", "custom", folder, "vfx.tscn");
+
   public static string EncounterImage(string fileName) => Resource("images", "encounters", fileName);
 
   public static string ContentFileName(string publicEntry)

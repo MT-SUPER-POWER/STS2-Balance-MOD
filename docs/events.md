@@ -2,6 +2,27 @@
 
 本文档归纳整理了 **Sts2BalanceMod** 中所有调整的原版事件以及新增回归的 1 代经典事件。
 
+## 自定义事件场景
+
+每个事件在 `Sts2BalanceMod/scenes/events/custom/<事件目录>/` 内管理自己的场景、着色器、特效和音效。底图统一从 `Sts2BalanceMod/images/events/` 引用。以 [大图书馆](../Sts2BalanceMod/scenes/events/custom/library/) 为例：
+
+| 文件 | 用途 |
+| --- | --- |
+| [default_event_layout.tscn](../Sts2BalanceMod/scenes/events/default_event_layout.tscn) | 共用编辑模板，对齐原版的背景画框、特效层、标题、正文和选项容器。 |
+| [custom/library/the_library.tscn](../Sts2BalanceMod/scenes/events/custom/library/the_library.tscn) | 继承模板的完整事件入口，供编辑和 F6 预览。 |
+| [custom/library/vfx.tscn](../Sts2BalanceMod/scenes/events/custom/library/vfx.tscn) | 游戏和预览共用的特效子场景，单独打开只看得到局部光效。 |
+| [preview/game_assets.gd](../Sts2BalanceMod/scenes/events/preview/game_assets.gd) | F6 时只读挂载本机游戏包，复用原版字体和选项。事件自己的预览逻辑放在 `custom/library/preview/`。 |
+
+### 大图书馆
+
+**大图书馆 [The Library]** 保留底图左下方摊开的书。萤火虫在书边缓慢漂浮，各自渐亮渐暗。点击「阅读」后，金色光点随翻页声飘向房间各处。光点散开时，原版选牌界面浮现。普通模式等待 1.2 秒，快速模式等待 0.48 秒，瞬时模式直接选牌。光效位于卡牌下方，选牌后不重复播放。睡觉时暖光和萤火虫一起渐暗。音效跟随游戏主音量与音效音量。
+
+在 Godot 4.5.1 打开 `custom/library/the_library.tscn`，选中 `Portrait` 后按 **Shift+F** 查看完整背景。按 **F6** 运行当前场景，预览依次从 `STS2_GAME_PCK` 和 `Directory.Build.props` 的 `Sts2Path` 查找游戏包，未找到时可手动选择 `SlayTheSpire2.pck`。
+
+预览默认等比显示完整背景。按 **F** 切换全图与铺满，铺满时会裁掉部分边缘。**空格** 对比原画，**Tab** 显隐界面，**M** 静音，**Esc** 退出。按 **R** 或点击「阅读」，从 20 张固定样例牌中选一张查看故事。按 **S** 或点击「睡觉」查看休憩效果，治疗量以 80 点最大生命值计算。「继续」返回初始画面。预览不修改存档。
+
+游戏内仍使用原版 `NEventLayout`。`TheLibrary.AssetProfile` 通过 `ModAssetPaths.EventVfx("library")` 将特效挂到 `Portrait`。[event_illustration.gd](../Sts2BalanceMod/scenes/events/event_illustration.gd) 按 `KeepAspectCentered` 完整显示背景。图书馆母版已向上下扩展至 1672×941，默认批量生成时直接保留原图。吊灯（446, 195）和摊开的书（356, 678）使用母版像素坐标，特效与画面等比缩放。其他宽高比的屏幕可能有上下或左右留边。新增事件时，在 `export_presets.cfg` 排除对应的预览入口，保留 `vfx.tscn` 及其依赖。
+
 ## 事件配图
 
 改造师（Jax）采用用户最终指定的图片，母版、预览与游戏资源直接复制同一原图，不再重画、缩放或裁切；该图不套用下述尺寸规范化流程。

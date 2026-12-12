@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://bbfho7dlbyh8r"]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_layout"]
+[ext_resource type="Script" uid="uid://cb5om8ll3xwdi" path="res://Sts2BalanceMod/scenes/events/custom/library/preview/interaction.gd" id="2_library"]
+[ext_resource type="Texture2D" uid="uid://dbjbplqim7fgc" path="res://Sts2BalanceMod/images/events/TheLibrary.png" id="3_art"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/library/vfx.tscn" id="4_vfx"]
+
+[node name="TheLibrary" instance=ExtResource("1_layout")]
+layout_mode = 3
+script = ExtResource("2_library")
+event_id = "THE_LIBRARY"
+
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = ExtResource("3_art")
+
+[node name="LibraryAtmosphere" parent="DefaultEventLayout/Portrait" index="0" instance=ExtResource("4_vfx")]
+position = Vector2(268, 49)
+
+[node name="Illustration" parent="DefaultEventLayout/Portrait/LibraryAtmosphere" index="0"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -267.48993
+offset_top = -49.0
+offset_right = 1404.51
+offset_bottom = 892.0
+scale = Vector2(1.1477152, 1.1477152)
+
+[node name="VfxContainer" parent="DefaultEventLayout" index="1"]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" parent="DefaultEventLayout" index="2"]
+grow_horizontal = 2
+
+[node name="Title" parent="DefaultEventLayout/VBoxContainer" index="0"]
+text = "大图书馆"
+
+[node name="EventDescription" parent="DefaultEventLayout/VBoxContainer" index="1"]
+text = "你经过一栋被遗弃的华美建筑物。
+墙上的标牌掉在了地上，上面写着[color=#87ceeb]“大图书馆”[/color]几个大字。
+你走进建筑物中，看见了无数卷轴、手稿和书籍。
+你拿起一本，舒服地坐在沙发椅上看了好一会儿。"
+
+[editable path="DefaultEventLayout/Portrait/LibraryAtmosphere"]

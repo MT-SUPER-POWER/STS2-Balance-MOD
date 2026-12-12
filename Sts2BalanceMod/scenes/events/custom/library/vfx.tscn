@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/TheLibrary.png" id="1_art"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/library/light.gdshader" id="2_light"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/library/page.ogg" id="3_page"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/library/vfx.gd" id="4_library"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/library/reading_light.gd" id="5_reading"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="6_fit"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.015
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="Mist"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="Shafts"]
+shader = ExtResource("2_light")
+shader_parameter/haze = SubResource("Mist")
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="SoftSpot"]
+offsets = PackedFloat32Array(0, 0.12, 0.23, 0.42, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.96, 1, 1, 1, 0.52, 1, 1, 1, 0.17, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Mote"]
+gradient = SubResource("SoftSpot")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.18, 0.52, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.62, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Life"]
+gradient = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="Distant"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(626, 395, 0)
+direction = Vector3(0.3, 1, 0)
+spread = 55.0
+initial_velocity_min = 8.0
+initial_velocity_max = 34.0
+gravity = Vector3(0, 0, 0)
+tangential_accel_min = -5.0
+tangential_accel_max = 5.0
+scale_min = 0.08
+scale_max = 0.26
+color = Color(0.64, 0.81, 1, 0.78)
+color_ramp = SubResource("Life")
+
+[sub_resource type="Gradient" id="FireflyLight"]
+offsets = PackedFloat32Array(0, 0.075, 0.16, 0.34, 0.65, 1)
+colors = PackedColorArray(1, 0.99, 0.63, 1, 1, 0.93, 0.39, 1, 1, 0.8, 0.18, 0.65, 1, 0.69, 0.11, 0.28, 1, 0.57, 0.03, 0.085, 1, 0.54, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Firefly"]
+gradient = SubResource("FireflyLight")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="LibraryAtmosphere" type="Node2D"]
+script = ExtResource("4_library")
+firefly_texture = SubResource("Firefly")
+
+[node name="Illustration" type="Control" parent="."]
+clip_contents = true
+offset_right = 1672.0
+offset_bottom = 941.0
+mouse_filter = 2
+script = ExtResource("6_fit")
+
+[node name="Hall" type="Sprite2D" parent="Illustration"]
+material = SubResource("Shafts")
+instance_shader_parameters/book = Vector2(356, 678)
+texture = ExtResource("1_art")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 941)
+
+[node name="LanternDust" type="GPUParticles2D" parent="Illustration"]
+material = SubResource("Add")
+position = Vector2(500, 370)
+scale = Vector2(0.5, 0.5)
+amount = 120
+lifetime = 8.0
+preprocess = 8.0
+randomness = 0.45
+visibility_rect = Rect2(-1000, -560, 2050, 1500)
+process_material = SubResource("Distant")
+texture = SubResource("Mote")
+
+[node name="OpenBook" type="Node2D" parent="Illustration"]
+position = Vector2(356, 678)
+scale = Vector2(0.5, 0.5)
+
+[node name="ReadingLight" type="Node2D" parent="Illustration"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("5_reading")
+mote = SubResource("Firefly")
+halo = SubResource("Mote")
+
+[node name="PageTurn" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_page")
+volume_db = -5.0

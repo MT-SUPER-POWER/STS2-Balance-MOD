@@ -1,7 +1,7 @@
 """
 事件背景图切图脚本
 
-将原始素材裁切/缩放到 STS2 Mod 要求的事件图尺寸（3440x1616），
+将常规素材裁切/缩放到 3440x1616，自定义场景的定位底图保留原尺寸，
 并输出到 Sts2BalanceMod/images/events/ 目录。
 
 用法:
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -155,7 +156,7 @@ def process_image(
     out: Path,
 ) -> None:
     """
-    处理单张事件背景图，输出 3440x1616。
+    处理单张事件背景图。
 
     参数:
         src: 源文件路径
@@ -163,6 +164,13 @@ def process_image(
         anchor: 裁切锚点（仅 cover 模式有效）
         out: 输出路径
     """
+    # 图书馆的灯光和萤火虫使用扩图后的像素坐标，批量生成时保留整个画面。
+    if out.name == "TheLibrary.png" and mode == "cover":
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, out)
+        print(f"  {src.name}: 保留场景原图")
+        return
+
     fitters = {
         "smart": fit_smart,
         "cover": lambda img, size: fit_cover(img, size, anchor),
