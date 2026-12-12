@@ -212,7 +212,7 @@ stateDiagram-v2
 
 ### 3. Godot 全屏场景与输入
 
-- [match_and_keep.tscn](../Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn) 用 4 列网格排列 12 个 206×290 的卡槽，底部显示剩余次数。卡槽移除后位置保留，方向键跳过已配对的按钮。
+- [match_and_keep.tscn](../Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn) 从事件初始选项开始预览。[minigame.tscn](../Sts2BalanceMod/scenes/events/custom/match_and_keep/minigame.tscn) 用 4 列网格排列 12 个 206×290 的卡槽，底部显示剩余次数。卡槽移除后位置保留，方向键跳过已配对的按钮。
 - [card_slot.tscn](../Sts2BalanceMod/scenes/events/custom/match_and_keep/card_slot.tscn) 从原图集取尖塔牌背与外框。首次翻开时由 C# 创建原生 `NCard`。卡槽仅在正面可见时请求悬停提示，不拦截其他界面的卡牌行为。
 - [NMinigameOverlay](../Sts2BalanceModCode/Minigames/NMinigameOverlay.cs) 负责弹层生命周期。场景发出配对信号，`MatchAndKeepMinigame` 将奖励加入牌组并等待结算完成。
 

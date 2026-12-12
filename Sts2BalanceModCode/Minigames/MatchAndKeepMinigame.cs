@@ -1,4 +1,5 @@
 using Godot;
+using MegaCrit.Sts2.Core.Audio.Debug;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -112,14 +113,19 @@ public sealed class MatchAndKeepMinigame
     }
   }
 
-  public async Task PlayMinigame()
+  public async Task PlayMinigame(Control? layout)
   {
     if (!LocalContext.IsMe(Owner))
       return;
 
     var rewards = new List<Task>();
-    await NMinigameOverlay.Play("match_and_keep", board =>
+    await NMinigameOverlay.Play("match_and_keep", layout, board =>
     {
+      board.Connect("flip_sound", Callable.From<bool>(faceUp =>
+      {
+        NDebugAudioManager.Instance?.Play(TmpSfx.cardDeal, faceUp ? 0.25f : 0.16f, PitchVariance.Small);
+      }));
+
       var labels = new string[MaxAttempts + 1];
       for (int i = 0; i <= MaxAttempts; i++)
       {

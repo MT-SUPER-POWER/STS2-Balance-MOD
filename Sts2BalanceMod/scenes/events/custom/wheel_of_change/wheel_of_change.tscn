@@ -1,80 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/wheel_of_change/wheel.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/WheelOfChange.png" id="2_bg"]
-[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/event_extras/wheel.png" id="3_wheel"]
-[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/event_extras/wheelArrow.png" id="4_arrow"]
-[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/event_extras/spinButton.png" id="5_button"]
-[ext_resource type="AudioStream" path="res://Sts2BalanceMod/sfx/events/wheel.ogg" id="6_audio"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_layout"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/wheel_of_change/preview/demo.gd" id="2_demo"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/WheelOfChange.png" id="3_art"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/wheel_of_change/vfx.tscn" id="4_vfx"]
 
-[sub_resource type="AtlasTexture" id="Spin"]
-atlas = ExtResource("5_button")
-region = Rect2(56, 92, 392, 304)
-filter_clip = true
+[node name="WheelOfChange" instance=ExtResource("1_layout")]
+script = ExtResource("2_demo")
+event_id = "WHEEL_OF_CHANGE"
 
-[node name="WheelOfChange" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_script")
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = ExtResource("3_art")
 
-[node name="Background" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-texture = ExtResource("2_bg")
-expand_mode = 1
-stretch_mode = 6
+[node name="MinigameAtmosphere" parent="DefaultEventLayout/Portrait" index="0" instance=ExtResource("4_vfx")]
+position = Vector2(268, 49)
 
-[node name="Shade" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0.031, 0.017, 0.055, 0.61)
-
-[node name="Center" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-mouse_filter = 2
-
-[node name="Assembly" type="Node2D" parent="Center"]
-
-[node name="Shadow" type="Sprite2D" parent="Center/Assembly"]
-position = Vector2(0, 16)
-texture = ExtResource("3_wheel")
-modulate = Color(0, 0, 0, 0.54)
-scale = Vector2(1.02, 1.02)
-
-[node name="Wheel" type="Sprite2D" parent="Center/Assembly"]
-texture = ExtResource("3_wheel")
-
-[node name="Pointer" type="Sprite2D" parent="Center/Assembly"]
-position = Vector2(480, 0)
-texture = ExtResource("4_arrow")
-
-[node name="Spin" type="TextureButton" parent="Center"]
-layout_mode = 0
-offset_left = -640.0
-offset_top = 185.0
-offset_right = -326.0
-offset_bottom = 428.0
-pivot_offset = Vector2(157, 121.5)
-focus_mode = 2
-mouse_default_cursor_shape = 2
-texture_normal = SubResource("Spin")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="Sound" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("6_audio")
+[editable path="DefaultEventLayout/Portrait/MinigameAtmosphere"]

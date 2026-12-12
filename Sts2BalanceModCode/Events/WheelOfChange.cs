@@ -25,6 +25,12 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
 public sealed class WheelOfChange : BalanceEventTemplate
 {
   public override bool IsShared => false;
+
+  public override EventAssetProfile AssetProfile => base.AssetProfile with
+  {
+    VfxScenePath = ModAssetPaths.EventVfx("wheel_of_change"),
+  };
+
   private const decimal HpLossPercent = 0.15M;
 
   protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -59,7 +65,7 @@ public sealed class WheelOfChange : BalanceEventTemplate
     {
       var settings = SaveManager.Instance.SettingsSave;
       float volume = settings.VolumeMaster * settings.VolumeSfx;
-      await NMinigameOverlay.Play("wheel_of_change", board =>
+      await NMinigameOverlay.Play("wheel_of_change", Node, board =>
       {
         board.Call("configure", result, volume * volume);
       });

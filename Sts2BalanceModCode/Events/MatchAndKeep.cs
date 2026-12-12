@@ -16,6 +16,11 @@ public sealed class MatchAndKeep : BalanceEventTemplate
 
   public override bool IsShared => true;
 
+  public override EventAssetProfile AssetProfile => base.AssetProfile with
+  {
+    VfxScenePath = ModAssetPaths.EventVfx("match_and_keep"),
+  };
+
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
     new IntVar("Attempts", Attempts)
@@ -42,7 +47,7 @@ public sealed class MatchAndKeep : BalanceEventTemplate
       return;
 
     MatchAndKeepMinigame minigame = new(owner, Rng, Attempts, owner.RunState.CurrentActIndex);
-    await minigame.PlayMinigame();
+    await minigame.PlayMinigame(Node);
     SetEventFinished(PageDescription("COMPLETE"));
   }
 }

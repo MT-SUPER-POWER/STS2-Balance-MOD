@@ -1,8 +1,11 @@
 extends Control
 
 signal matched(index: int)
+signal flip_sound(face_up: bool)
 signal hover_card(slot: Control, index: int)
 signal finished
+
+const FLIP_TIME := 0.12
 
 var identities: PackedInt32Array
 var labels: PackedStringArray
@@ -11,7 +14,6 @@ var remaining := 0
 var first := -1
 var locked := true
 var matches := 0
-var preview
 
 func configure(ids: PackedInt32Array, attempts: PackedStringArray, factory: Callable) -> void:
 	identities = ids
@@ -21,8 +23,8 @@ func configure(ids: PackedInt32Array, attempts: PackedStringArray, factory: Call
 
 func _ready() -> void:
 	if get_parent() == get_tree().root and OS.has_feature("editor"):
-		preview = load("res://Sts2BalanceMod/scenes/events/custom/match_and_keep/preview/demo.gd").new()
-		preview.prepare(self)
+		get_tree().change_scene_to_file.call_deferred("res://Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn")
+		return
 	if identities.size() != $Grid.get_child_count() or remaining < 1:
 		push_error("Match and Keep needs one identity per slot and an attempt limit.")
 		finished.emit()
@@ -89,7 +91,7 @@ func _flip(i: int, up: bool) -> void:
 	if not up:
 		hover_card.emit(slot, -1)
 	var tween := create_tween()
-	tween.tween_property(flip, "scale:x", 0.01, 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tween.tween_property(flip, "scale:x", 0.01, FLIP_TIME * 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tween.tween_callback(func():
 		flip.get_node("Back").visible = not up
 		flip.get_node("Frame").visible = not up
@@ -103,13 +105,14 @@ func _flip(i: int, up: bool) -> void:
 			face.add_child(card)
 		if up and slot.has_focus():
 			hover_card.emit(slot, i))
-	tween.tween_property(flip, "scale:x", 1.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(flip, "scale:x", 1.0, FLIP_TIME * 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tween.finished
 
 func _choose(i: int) -> void:
 	if locked or _slot(i).disabled or first == i:
 		return
 	locked = true
+	flip_sound.emit(true)
 	await _flip(i, true)
 	if first < 0:
 		first = i
@@ -139,6 +142,8 @@ func _choose(i: int) -> void:
 			next.grab_focus()
 	else:
 		await get_tree().create_timer(1.25).timeout
+		# Both cards turn back together, so play the deal sound only once.
+		flip_sound.emit(false)
 		_flip(a, false)
 		await _flip(i, false)
 	remaining -= 1
@@ -157,10 +162,3 @@ func _exit_tree() -> void:
 	for slot in $Grid.get_children():
 		if slot.get_node("Flip/Face").visible and not slot.disabled:
 			hover_card.emit(slot, -1)
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if preview and event.is_pressed() and not event.is_echo():
-		if event.keycode == KEY_R:
-			get_tree().reload_current_scene()
-		elif event.keycode == KEY_ESCAPE:
-			get_tree().quit()

@@ -6,14 +6,19 @@
 
 ### 独立小游戏
 
-在 Godot 中打开下列场景按 **F6** 可直接试玩。**R** 重开，**Esc** 退出。预览不写入存档。
+在 Godot 中打开下列事件场景按 **F6** 从初始选项开始试玩。**V** 对比光效开关，**B** 单看背景，**R** 返回初始选项，**Esc** 退出。预览不写入存档。
 
 | 入口 | 预览与游戏 |
 | --- | --- |
-| [对对碰](../Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn) | 4×3 暗牌，5 次机会。预览用固定的 6 对样例牌，未安装游戏时显示数字。游戏中使用事件实际抽取的卡牌。 |
-| [大转盘](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/wheel_of_change.tscn) | 点击弯箭头或按回车旋转。预览随机展示六种落点，游戏中由事件先确定结果，场景只控制旋转和停靠。 |
+| [对对碰](../Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn) | 点击「继续」查看规则，再点「开始小游戏」。4×3 暗牌，5 次机会。预览用固定的 6 对样例牌，游戏中使用事件实际抽取的卡牌。 |
+| [大转盘](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/wheel_of_change.tscn) | 点击「转动」进入小游戏，点弯箭头或按回车旋转。预览随机展示六种落点，游戏中由事件先确定结果，场景只控制旋转和停靠。 |
 
 两个场景共用 `NMinigameOverlay` 连接游戏的弹层栈。C# 负责卡池、随机结果与发奖，Godot 负责布局、输入和动画。对对碰的暗牌使用普通按钮，首次翻开时才创建正面，翻回或移除时清理悬停提示。
+
+每个事件的 `vfx.tscn` 挂在原版 `Portrait` 下，初始选项、小游戏和结算共用一个背景。进入小游戏时收起正文和选项，只加载 `minigame.tscn` 前景。退出时恢复事件内容。替换底图时需核对灯芯、灯泡和舞台射灯的位置。
+
+- [对对碰烛光](../Sts2BalanceMod/scenes/events/custom/match_and_keep/candlelight.gdshader) 在暗青色镜片上绘制两处烛火倒影和金框投影。底图保留 1672×940 原尺寸，镜片中心为（770, 321）。`Illustration/Flames` 下五支蜡烛和两盏壁灯各自缓慢摆动，镜片倒影与对应火苗共用 [运动和亮度函数](../Sts2BalanceMod/scenes/events/custom/match_and_keep/flame_motion.gdshaderinc)。翻开和翻回各用 0.12 秒，使用原版发牌声。两张牌一起翻回时只播放一次。
+- [转盘舞台灯](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/stage_lights.gdshader) 让拱门和桌沿的灯泡依次亮起。转盘角速度控制跑马灯，落点确定后灯光在原有的一秒停留时间内渐亮再回落。
 
 ### 通用事件布局
 

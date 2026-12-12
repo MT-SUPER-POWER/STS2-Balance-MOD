@@ -165,7 +165,7 @@ def process_image(
         out: 输出路径
     """
     # 自定义场景的特效使用扩图后的像素坐标，批量生成时保留整个画面。
-    if out.name in {"TheLibrary.png", "CursedTome.png"} and mode == "cover":
+    if out.name in {"TheLibrary.png", "CursedTome.png", "MatchAndKeep.png"} and mode == "cover":
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, out)
         print(f"  {src.name}: 保留场景原图")

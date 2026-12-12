@@ -15,10 +15,10 @@ public partial class NMinigameOverlay : Control, IOverlayScreen
   public bool UseSharedBackstop => false;
   public Control? DefaultFocusedControl => _board.Call("default_focus").As<Control>();
 
-  public static async Task Play(string name, Action<Control> configure)
+  public static async Task Play(string name, Control? layout, Action<Control> configure)
   {
     var stack = NOverlayStack.Instance ?? throw new InvalidOperationException("Missing event overlay stack");
-    var path = ModAssetPaths.Resource("scenes", "events", "custom", name, $"{name}.tscn");
+    var path = ModAssetPaths.Resource("scenes", "events", "custom", name, "minigame.tscn");
     var board = GD.Load<PackedScene>(path).Instantiate<Control>();
     var overlay = new NMinigameOverlay { _board = board };
     overlay.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
@@ -29,6 +29,7 @@ public partial class NMinigameOverlay : Control, IOverlayScreen
     try
     {
       configure(board);
+      layout?.GetNodeOrNull<Node2D>("%Portrait/MinigameAtmosphere")?.Call("bind_game", board);
       stack.Push(overlay);
       pushed = true;
       await overlay._finished.Task;
