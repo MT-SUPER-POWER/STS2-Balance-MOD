@@ -201,8 +201,8 @@ stateDiagram-v2
     - 该卡牌槽位标记为永久消除；
     - 消耗 1 次尝试机会。
   - **配对失败（Mismatch）**：
-    - 两张牌放大展示 1.25 秒，让玩家记忆卡牌位置；
-    - 延时结束后，两张牌翻回背面并缩回网格默认尺寸；
+    - 两张牌正面展示 1.25 秒，让玩家记忆卡牌位置；
+    - 延时结束后，两张牌翻回背面；
     - 消耗 1 次尝试机会。
 - **游戏结束判定**：
   - 6 对卡牌全部成功配对，或 5 次机会全部耗尽；
@@ -210,22 +210,11 @@ stateDiagram-v2
 
 ---
 
-### 3. Godot 全屏 UI 与控制器交互架构 (`NMatchAndKeepScreen`)
+### 3. Godot 全屏场景与输入
 
-- **全屏覆盖层架构**：
-  - 继承 `Control, IOverlayScreen, IScreenContext`，通过 `NOverlayStack.Instance.Push` 挂载；
-  - 背景直接铺满展示用户提供的 `MatchAndKeep.png`（自适应保持纵横比）；
-  - 底部展示 BBCode 格式化标签：`[center]剩余次数：{Count}[/center]`。
-- **4×3 网格坐标与发牌动效**：
-  - 列偏移（X）：`[-320, -110, 100, 310]`；
-  - 行偏移（Y）：`[-210, 20, 250]`；
-  - 发牌时卡牌从屏幕底部（`Y = +800`）呈三次贝塞尔平滑滑动至网格对应点。
-- **暗牌卡背与原生卡面融合**：
-  - 翻开前：覆盖 STS1 经典卡背图集（`cardui.atlas` / `cardui4.png`），并屏蔽鼠标悬停 HoverTip，避免玩家通过悬停作弊透视暗牌信息；
-  - 翻开后：显示 STS2 原生 `NCard` 与 `NGridCardHolder`，原汁原味展现 STS2 高清卡面。
-- **手柄十字键导航焦点映射 (`SetupFocusNeighbors`)**：
-  - 针对 Steam Deck 与手柄操作，动态计算 4×3 网格的上下左右相邻焦点；
-  - 当某张牌被成功消除后，自动重构邻居索引树，光标导航会自动绕过已消除的空位，绝不卡死。
+- [match_and_keep.tscn](../Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn) 用 4 列网格排列 12 个 206×290 的卡槽，底部显示剩余次数。卡槽移除后位置保留，方向键跳过已配对的按钮。
+- [card_slot.tscn](../Sts2BalanceMod/scenes/events/custom/match_and_keep/card_slot.tscn) 从原图集取尖塔牌背与外框。首次翻开时由 C# 创建原生 `NCard`。卡槽仅在正面可见时请求悬停提示，不拦截其他界面的卡牌行为。
+- [NMinigameOverlay](../Sts2BalanceModCode/Minigames/NMinigameOverlay.cs) 负责弹层生命周期。场景发出配对信号，`MatchAndKeepMinigame` 将奖励加入牌组并等待结算完成。
 
 ---
 
@@ -240,7 +229,7 @@ stateDiagram-v2
 | **乐嘉维林骨骼** | `Assets/ActsFromPast/ActsFromThePast/monsters/lagavulin/*` | `Sts2BalanceMod/monsters/lagavulin/*` | 乐嘉维林 Spine 动画与模型 |
 | **哨兵骨骼** | `Assets/ActsFromPast/ActsFromThePast/monsters/sentry/*` | `Sts2BalanceMod/monsters/sentry/*` | 哨兵 Spine 动画与模型 |
 | **乐嘉休眠能力图** | `Assets/ActsFromPast/images/powers/actsfromthepast-asleep_lagavulin_power.png` | `Sts2BalanceMod/images/powers/AsleepLagavulinPower.png` | 状态栏休眠图标 |
-| **暗牌卡背图集** | `Assets/ActsFromPast/images/event_extras/cardui.atlas`, `cardui4.png` | `Sts2BalanceMod/images/event_extras/*` | 小游戏暗牌卡背覆层 |
+| **暗牌卡背图集** | `Assets/ActsFromPast/images/event_extras/cardui4.png` | `Sts2BalanceMod/images/event_extras/cardui4.png` | 小游戏暗牌与卡框 |
 
 ---
 

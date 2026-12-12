@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/event_extras/cardui4.png" id="1_cards"]
+
+[sub_resource type="AtlasTexture" id="Frame"]
+atlas = ExtResource("1_cards")
+region = Rect2(945, 530, 298, 419)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Back"]
+atlas = ExtResource("1_cards")
+region = Rect2(1, 1, 299, 420)
+filter_clip = true
+
+[node name="CardSlot" type="TextureButton"]
+custom_minimum_size = Vector2(206, 290)
+offset_right = 206.0
+offset_bottom = 290.0
+pivot_offset = Vector2(103, 145)
+mouse_default_cursor_shape = 2
+focus_mode = 2
+
+[node name="Flip" type="Node2D" parent="."]
+position = Vector2(103, 145)
+
+[node name="Shadow" type="Sprite2D" parent="Flip"]
+position = Vector2(2, 7)
+scale = Vector2(0.71, 0.71)
+modulate = Color(0, 0, 0, 0.65)
+texture = SubResource("Frame")
+
+[node name="Frame" type="Sprite2D" parent="Flip"]
+scale = Vector2(0.691, 0.692)
+self_modulate = Color(1.95, 1.37, 0.72, 1)
+texture = SubResource("Frame")
+
+[node name="Back" type="Sprite2D" parent="Flip"]
+scale = Vector2(0.646, 0.659)
+texture = SubResource("Back")
+
+[node name="Face" type="Control" parent="Flip"]
+visible = false
+mouse_filter = 2
+scale = Vector2(0.687, 0.687)

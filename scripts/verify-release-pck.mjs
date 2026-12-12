@@ -5,7 +5,20 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const monsterRoot = fileURLToPath(
   new URL("../Sts2BalanceMod/monsters/", import.meta.url),
 );
-const wheelTextures = ["wheel.png", "wheelArrow.png", "spinButton.png"];
+const minigameResources = [
+  "images/event_extras/cardui4.png",
+  "images/event_extras/wheel.png",
+  "images/event_extras/wheelArrow.png",
+  "images/event_extras/spinButton.png",
+  "images/events/MatchAndKeep.png",
+  "images/events/WheelOfChange.png",
+  "sfx/events/wheel.ogg",
+  "scenes/events/custom/match_and_keep/match_and_keep.tscn",
+  "scenes/events/custom/match_and_keep/card_slot.tscn",
+  "scenes/events/custom/match_and_keep/board.gd",
+  "scenes/events/custom/wheel_of_change/wheel_of_change.tscn",
+  "scenes/events/custom/wheel_of_change/wheel.gd",
+];
 const manifestName = "Sts2BalanceMod.json";
 
 // Godot 4.5's standalone, unencrypted PCK v3 uses relative file offsets.
@@ -58,9 +71,12 @@ export async function verifyReleasePck(packPath) {
     .map((name) => `Sts2BalanceMod/monsters/${name.split(path.sep).join("/")}`);
 
   const missing = spinePaths.filter((name) => !entries.get(name)?.length);
-  for (const name of wheelTextures) {
-    const resource = `Sts2BalanceMod/images/event_extras/${name}`;
-    const remap = entries.get(`${resource}.import`)?.toString("utf8");
+  for (const name of minigameResources) {
+    const resource = `Sts2BalanceMod/${name}`;
+    const remap = (
+      entries.get(`${resource}.import`) ?? entries.get(`${resource}.remap`)
+    )?.toString("utf8");
+    if (!remap && entries.get(resource)?.length) continue;
     const target = remap?.match(/^path="res:\/\/([^"]+)"/m)?.[1];
     if (!target || !entries.get(target)?.length) {
       missing.push(resource);
@@ -91,7 +107,7 @@ export async function verifyReleasePck(packPath) {
   }
 
   console.log(
-    `Verified PCK manifest, ${spinePaths.length} Spine files and ${wheelTextures.length} wheel textures.`,
+    `Verified PCK manifest, ${spinePaths.length} Spine files and ${minigameResources.length} minigame resources.`,
   );
 }
 

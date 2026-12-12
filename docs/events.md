@@ -4,6 +4,19 @@
 
 ## 自定义事件场景
 
+### 独立小游戏
+
+在 Godot 中打开下列场景按 **F6** 可直接试玩。**R** 重开，**Esc** 退出。预览不写入存档。
+
+| 入口 | 预览与游戏 |
+| --- | --- |
+| [对对碰](../Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn) | 4×3 暗牌，5 次机会。预览用固定的 6 对样例牌，未安装游戏时显示数字。游戏中使用事件实际抽取的卡牌。 |
+| [大转盘](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/wheel_of_change.tscn) | 点击弯箭头或按回车旋转。预览随机展示六种落点，游戏中由事件先确定结果，场景只控制旋转和停靠。 |
+
+两个场景共用 `NMinigameOverlay` 连接游戏的弹层栈。C# 负责卡池、随机结果与发奖，Godot 负责布局、输入和动画。对对碰的暗牌使用普通按钮，首次翻开时才创建正面，翻回或移除时清理悬停提示。
+
+### 通用事件布局
+
 每个事件在 `Sts2BalanceMod/scenes/events/custom/<事件目录>/` 内管理自己的场景、着色器、特效和音效。底图统一从 `Sts2BalanceMod/images/events/` 引用。以 [大图书馆](../Sts2BalanceMod/scenes/events/custom/library/) 为例：
 
 | 文件 | 用途 |

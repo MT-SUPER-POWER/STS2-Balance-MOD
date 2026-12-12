@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -8,15 +9,16 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Rewards;
+using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.ValueProps;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
-using Sts2BalanceMod.Sts2BalanceModCode.Events.UI;
+using Sts2BalanceMod.Sts2BalanceModCode.Minigames;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
 
 /// <summary>
-/// STS1-EVENT-07 — 大转盘：移植结果逻辑，暂不移植参考模组的自定义转盘 UI。
+/// STS1-EVENT-07 — 大转盘。事件决定结果，场景只负责表现。
 /// 来源参考 ActsFromThePast.SharedEvents.WheelOfChange。
 /// </summary>
 [RegisterSharedEvent]
@@ -53,8 +55,15 @@ public sealed class WheelOfChange : BalanceEventTemplate
       Rng.NextInt(1);
 
     int result = Rng.NextInt(6);
-    var minigame = new WheelSpinMinigame(owner, result, owner.RunState.CurrentActIndex);
-    await minigame.PlayMinigame();
+    if (LocalContext.IsMe(owner))
+    {
+      var settings = SaveManager.Instance.SettingsSave;
+      float volume = settings.VolumeMaster * settings.VolumeSfx;
+      await NMinigameOverlay.Play("wheel_of_change", board =>
+      {
+        board.Call("configure", result, volume * volume);
+      });
+    }
     ShowResult(result);
   }
 

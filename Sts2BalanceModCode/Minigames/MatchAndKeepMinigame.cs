@@ -1,6 +1,12 @@
+using Godot;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.UI;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.Nodes.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
@@ -14,8 +20,6 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Minigames;
 /// </summary>
 public sealed class MatchAndKeepMinigame
 {
-  private readonly TaskCompletionSource _completionSource = new();
-
   public Player Owner { get; }
 
   /// <summary>12 张打乱展示的卡牌实例。</summary>
@@ -108,26 +112,49 @@ public sealed class MatchAndKeepMinigame
     }
   }
 
-  public void Complete()
-  {
-    if (_completionSource.Task.IsCompleted)
-      return;
-    _completionSource.SetResult();
-  }
-
-  public void ForceEnd()
-  {
-    if (_completionSource.Task.IsCompleted)
-      return;
-    _completionSource.TrySetCanceled();
-  }
-
   public async Task PlayMinigame()
   {
     if (!LocalContext.IsMe(Owner))
       return;
 
-    NMatchAndKeepScreen.ShowScreen(this);
-    await _completionSource.Task;
+    var rewards = new List<Task>();
+    await NMinigameOverlay.Play("match_and_keep", board =>
+    {
+      var labels = new string[MaxAttempts + 1];
+      for (int i = 0; i <= MaxAttempts; i++)
+      {
+        var label = new LocString("events", "STS2_BALANCE_MOD_EVENT_MATCH_AND_KEEP.minigame.attempts");
+        label.Add("Count", (decimal)i);
+        labels[i] = label.GetFormattedText();
+      }
+
+      // Two different draws can produce the same curse. Match by card ID, as before.
+      int[] identities = Cards.Select(card => Array.FindIndex(Cards, c => c.Id == card.Id)).ToArray();
+      board.Connect("matched", Callable.From<int>(index => rewards.Add(AwardCard(index))));
+      board.Connect("hover_card", Callable.From<Control, int>((slot, index) =>
+      {
+        NHoverTipSet.Remove(slot);
+        if (index >= 0)
+          NHoverTipSet.CreateAndShow(slot, Cards[index].HoverTips);
+      }));
+      board.Call("configure", identities, labels, Callable.From<int, Control>(CreateFace));
+    });
+    await Task.WhenAll(rewards);
+  }
+
+  private Control CreateFace(int index)
+  {
+    var card = NCard.Create(Cards[index])!;
+    card.Connect(Node.SignalName.Ready,
+      Callable.From(() => card.UpdateVisuals(PileType.None, CardPreviewMode.Normal)),
+      (uint)GodotObject.ConnectFlags.OneShot);
+    return card;
+  }
+
+  private async Task AwardCard(int index)
+  {
+    CardModel card = Owner.RunState.CreateCard(Canonicals[PairIndices[index]], Owner);
+    var result = await CardPileCmd.Add(card, PileType.Deck);
+    CardCmd.PreviewCardPileAdd([result]);
   }
 }
