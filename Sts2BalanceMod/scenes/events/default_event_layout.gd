@@ -74,10 +74,11 @@ func key_hint() -> String:
 	return ""
 
 func format_text(text: String) -> String:
-	const COLORS := {"gold": "#efc851", "blue": "#87ceeb", "green": "#7fff00"}
+	const COLORS := {"gold": "#efc851", "blue": "#87ceeb", "green": "#7fff00", "red": "#ff786f", "purple": "#d49aff"}
 	for color in COLORS:
 		var value: String = COLORS[color]
 		text = text.replace("[" + color + "]", "[color=" + value + "]").replace("[/" + color + "]", "[/color]")
+	text = text.replace("[jitter]", "[shake rate=12 level=4]").replace("[/jitter]", "[/shake]")
 	return text.replace("[sine]", "[wave amp=14 freq=2]").replace("[/sine]", "[/wave]")
 
 func show_page(key: String) -> void:

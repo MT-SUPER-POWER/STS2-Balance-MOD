@@ -7,6 +7,8 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 using MegaCrit.Sts2.Core.ValueProps;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
 using Sts2BalanceMod.Sts2BalanceModCode.Relics;
@@ -29,6 +31,21 @@ public sealed class CursedTome : BalanceEventTemplate
   private const int _dmgStop = 3;
   private const int _dmgObtain = 15;
 
+  public override EventAssetProfile AssetProfile => base.AssetProfile with
+  {
+    VfxScenePath = ModAssetPaths.EventVfx("cursed_tome"),
+  };
+
+  private float ShowPage(string page, RelicModel? reward = null)
+  {
+    if (Node?.GetNodeOrNull<Godot.Node2D>("%Portrait/TomeAtmosphere") is not { } scene)
+      return 0f;
+
+    var settings = SaveManager.Instance.SettingsSave;
+    float volume = settings.VolumeMaster * settings.VolumeSfx;
+    bool fast = SaveManager.Instance.PrefsSave.FastMode != FastModeType.Normal;
+    return scene.Call("show_page", page, volume * volume, fast, reward?.GetType().Name ?? "").AsSingle();
+  }
 
   /// <summary>仅限 Act 2（Hive）出现，太早遇到死灵书过于强大。</summary>
   public override bool IsAllowed(IRunState runState) => runState.CurrentActIndex == 1;
@@ -53,6 +70,7 @@ public sealed class CursedTome : BalanceEventTemplate
 
   private Task Read()
   {
+    ShowPage("PAGE_1");
     SetEventState(PageDescription("PAGE_1"),
     [
       new EventOption(this, Page1Continue, $"{Id.Entry}.pages.PAGE_1.options.CONTINUE", []),
@@ -63,6 +81,7 @@ public sealed class CursedTome : BalanceEventTemplate
   private async Task Page1Continue()
   {
     await DamageOwner(_dmgPage1);
+    ShowPage("PAGE_2");
     SetEventState(PageDescription("PAGE_2"),
     [
       new EventOption(this, Page2Continue, $"{Id.Entry}.pages.PAGE_2.options.CONTINUE", []),
@@ -72,6 +91,7 @@ public sealed class CursedTome : BalanceEventTemplate
   private async Task Page2Continue()
   {
     await DamageOwner(_dmgPage2);
+    ShowPage("PAGE_3");
     SetEventState(PageDescription("PAGE_3"),
     [
       new EventOption(this, Page3Continue, $"{Id.Entry}.pages.PAGE_3.options.CONTINUE", []),
@@ -81,6 +101,7 @@ public sealed class CursedTome : BalanceEventTemplate
   private async Task Page3Continue()
   {
     await DamageOwner(_dmgPage3);
+    ShowPage("LAST_PAGE");
     SetEventState(PageDescription("LAST_PAGE"),
     [
       new EventOption(this, Obtain, $"{Id.Entry}.pages.LAST_PAGE.options.OBTAIN", []),
@@ -95,9 +116,12 @@ public sealed class CursedTome : BalanceEventTemplate
       return;
 
     await DamageOwner(_dmgObtain);
+    // Reveal the exact reward on the cover without making a second random draw.
+    var book = GetRandomBook();
+    await Cmd.Wait(ShowPage("OBTAIN", book));
     await RewardsCmd.OfferCustom(owner,
     [
-      new RelicReward(GetRandomBook().ToMutable(), owner),
+      new RelicReward(book.ToMutable(), owner),
     ]);
     SetEventFinished(PageDescription("OBTAIN"));
   }
@@ -105,11 +129,13 @@ public sealed class CursedTome : BalanceEventTemplate
   private async Task Stop()
   {
     await DamageOwner(_dmgStop);
+    ShowPage("STOP");
     SetEventFinished(PageDescription("STOP"));
   }
 
   private Task Leave()
   {
+    ShowPage("LEAVE");
     SetEventFinished(PageDescription("LEAVE"));
     return Task.CompletedTask;
   }

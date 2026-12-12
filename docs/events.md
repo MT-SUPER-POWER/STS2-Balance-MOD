@@ -36,11 +36,21 @@
 
 游戏内仍使用原版 `NEventLayout`。`TheLibrary.AssetProfile` 通过 `ModAssetPaths.EventVfx("library")` 将特效挂到 `Portrait`。[event_illustration.gd](../Sts2BalanceMod/scenes/events/event_illustration.gd) 按 `KeepAspectCentered` 完整显示背景。图书馆母版已向上下扩展至 1672×941，默认批量生成时直接保留原图。吊灯（446, 195）和摊开的书（356, 678）使用母版像素坐标，特效与画面等比缩放。其他宽高比的屏幕可能有上下或左右留边。新增事件时，在 `export_presets.cfg` 排除对应的预览入口，保留 `vfx.tscn` 及其依赖。
 
+### 诅咒书本
+
+打开 [custom/cursed_tome/cursed_tome.tscn](../Sts2BalanceMod/scenes/events/custom/cursed_tome/cursed_tome.tscn) 后按 **F6**。按 **1** 或 **2** 选择对应选项，按 **R** 从头预览。可连续按四次 **1** 到达末页，再按 **1** 拿走或按 **2** 合书。初始页按 **2** 直接离开。预览不会扣血或发放遗物。
+
+石台和神庙绘在同一张背景里。按 **L** 打开图层面板，可分别查看背景、书本、投影、符文紫气、三层蓝雾、余烬、燃烧、凝视和事件界面。蓝雾属于神庙环境，合书或拿走后仍然流动。
+
+书本默认摊开，紫气从页上的符文升起。翻页时纸张内沿固定在装订缝，末页的眼纹从右页升起，竖瞳正对玩家。离开或停止时书本合拢，预览中按 **C** 可切换三款封面。拿走时封面对应本次获得的遗物，书本合拢后在原地燃尽。
+
+[Blender 源文件](../Assets/events/cursed_tome/Grimoire.blend) 保留独立的封面、书脊、纸叠和翻页网格。[Godot 书本场景](../Sts2BalanceMod/scenes/events/custom/cursed_tome/models/lectern.tscn) 通过 `Rig` 调整整本书相对承台的俯仰角。修改角度时保持靠近玩家的书口贴台，并核对 [眼纹着色器](../Sts2BalanceMod/scenes/events/custom/cursed_tome/curse.gdshader) 的起点。
+
 ## 事件配图
 
 改造师（Jax）采用用户最终指定的图片，母版、预览与游戏资源直接复制同一原图，不再重画、缩放或裁切；该图不套用下述尺寸规范化流程。
 
-诅咒书本配图修正石台透视与底座，简化背景柱饰、法阵和烟雾，突出发光书本。
+诅咒书本和大图书馆的母版已扩展为 1672×941。默认批量生成时直接保留这两张原图，避免重新裁切后特效错位。
 
 竞技场右侧前景观众采用局部入画的蓝色兜帽与连贯侧脸；底部观众通过排座、遮挡和大小递减表现远近关系。
 
@@ -84,7 +94,7 @@
 | 事件配图 | 事件名称 | 先行条件 | 详细选项与效果 |
 | :-: | :-- | :-- | :-- |
 | <img src="../Assets/events/old_beggar.png" width="120"> | **老乞丐 [Old Beggar]**<br>`OldBeggar` | 所有玩家金币 ≥ 75 | • **【给金币】**：失去 75 金币，乞丐脱下外套变身为[牧师]，从牌组中移除 1 张牌。<br>• **【离开】**：不给钱直接离开。 |
-| <img src="../Assets/events/cursed_tome.png" width="120"> | **诅咒书本 [Cursed Tome]**<br>`CursedTome` | Act 2，且牌组无对应书籍遗物 | 连续翻页扣血（1+2+3 HP 或 2+3+3 HP）：<br>• **【拿走】**：随机获得 <img src="../Assets/relics/necronomicon.png" width="18" height="18" valign="middle"> **死灵之书**、<img src="../Assets/relics/nilrys_codex.png" width="18" height="18" valign="middle"> **尼利的宝典** 或 <img src="../Assets/relics/enchiridion.png" width="18" height="18" valign="middle"> **英雄宝典**。<br>• **【停止 / 离开】**：合上书本离开。 |
+| <img src="../Assets/events/cursed_tome.png" width="120"> | **诅咒书本 [Cursed Tome]**<br>`CursedTome` | Act 2 | 初始可直接离开。继续阅读依次失去 **1 / 2 / 3** 点生命。<br>• **【拿走】**：再失去 **15** 点生命，随机获得 <img src="../Assets/relics/necronomicon.png" width="18" height="18" valign="middle"> **死灵之书**、<img src="../Assets/relics/nilrys_codex.png" width="18" height="18" valign="middle"> **尼利的宝典** 或 <img src="../Assets/relics/enchiridion.png" width="18" height="18" valign="middle"> **英雄宝典**。<br>• **【停止】**：再失去 **3** 点生命，合书离开。 |
 | <img src="../Assets/events/mirror_mask3.png" width="120"> | **面具强盗 [Masked Bandits]**<br>`MaskedBandits` | Act 2，且无人持有红面具 | • **【交钱】**：失去所有金币。<br>• **【开战】**：与红面具三人帮（点点 Pointy, 罗密欧 Romeo, 熊 Bear）战斗，获胜获得 <img src="../Assets/relics/red_mask.png" width="18" height="18"> **红面具**。<br>*（强盗战斗归入事件战斗图鉴；熊 Bear 首回合【熊抱】改为施加 -2 敏捷）* |
 | <img src="../Assets/events/augmenter.png" width="120"> | **增益研究者 [Augmenter]**<br>`Augmenter` | Act 2，且所有玩家牌组中可移除牌 ≥ 2 张 | • **【试一下 J.A.X.】**：将 J.A.X. 卡牌加入牌组。<br>• **【当实验对象】**：变化 2 张牌。<br>• **【喝突变剂】**：获得 <img src="../Assets/relics/mutagenic_strength.png" width="18" height="18"> **突变之力** 遗物。 |
 | <img src="../Assets/events/the_divine_fountain.png" width="120"> | **神圣泉水 [The Divine Fountain]**<br>`TheDivineFountain` | 所有玩家牌组中存在可移除的诅咒牌 | • **【喝水】**：移除牌组中的**所有诅咒牌**（已删除了原版的伤害副作用）。<br>• **【离开】**：直接走开。 |

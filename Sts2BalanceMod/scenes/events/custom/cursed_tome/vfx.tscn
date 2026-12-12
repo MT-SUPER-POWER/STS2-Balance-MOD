@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/vfx.gd" id="1_vfx"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="2_fit"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/models/lectern.tscn" id="3_prop"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/curse.gdshader" id="4_eye"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/floor.gdshader" id="5_floor"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/miasma.gdshader" id="6_smoke"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/turn.ogg" id="7_turn"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/shut.ogg" id="8_shut"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/drifting_mist.gdshader" id="9_stream"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/contact.gdshader" id="11_contact"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/models/manuscript.png" id="12_page"]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/burn.gd" id="12_fire"]
+
+[sub_resource type="ShaderMaterial" id="BindingContact"]
+shader = ExtResource("11_contact")
+
+[sub_resource type="FastNoiseLite" id="Cloud"]
+frequency = 0.021
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="Mist"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("Cloud")
+
+
+[sub_resource type="ShaderMaterial" id="Eye"]
+shader = ExtResource("4_eye")
+shader_parameter/manuscript = ExtResource("12_page")
+
+[sub_resource type="ShaderMaterial" id="MistBack"]
+shader = ExtResource("5_floor")
+shader_parameter/mist = SubResource("Mist")
+shader_parameter/density = 0.48
+
+[sub_resource type="ShaderMaterial" id="MistFront"]
+shader = ExtResource("5_floor")
+shader_parameter/mist = SubResource("Mist")
+shader_parameter/foreground = true
+shader_parameter/density = 0.52
+
+[sub_resource type="ShaderMaterial" id="Smoke"]
+resource_local_to_scene = true
+shader = ExtResource("6_smoke")
+shader_parameter/mist = SubResource("Mist")
+
+[sub_resource type="ShaderMaterial" id="Stream"]
+shader = ExtResource("9_stream")
+shader_parameter/mist = SubResource("Mist")
+shader_parameter/density = 0.65
+
+[sub_resource type="Gradient" id="EmberColor"]
+offsets = PackedFloat32Array(0, 0.14, 0.32, 1)
+colors = PackedColorArray(1, 0.95, 1, 1, 1, 0.78, 1, 0.85, 0.75, 0.39, 1, 0.35, 0.54, 0.15, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Ember"]
+gradient = SubResource("EmberColor")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="TomeAtmosphere" type="Node2D"]
+script = ExtResource("1_vfx")
+ember = SubResource("Ember")
+
+[node name="Illustration" type="Control" parent="."]
+clip_contents = true
+offset_right = 1672.0
+offset_bottom = 941.0
+mouse_filter = 2
+script = ExtResource("2_fit")
+
+
+[node name="FloorMist" type="ColorRect" parent="Illustration"]
+material = SubResource("MistBack")
+layout_mode = 0
+offset_top = 385.0
+offset_right = 1672.0
+offset_bottom = 941.0
+mouse_filter = 2
+
+[node name="BlueVeil" type="ColorRect" parent="Illustration"]
+material = SubResource("Stream")
+layout_mode = 0
+offset_top = 385.0
+offset_right = 1672.0
+offset_bottom = 941.0
+mouse_filter = 2
+
+[node name="Dais" type="Node2D" parent="Illustration"]
+position = Vector2(55, 22)
+scale = Vector2(0.88, 0.88)
+
+[node name="InkSmoke" type="ColorRect" parent="Illustration/Dais"]
+z_index = 1
+material = SubResource("Smoke")
+layout_mode = 0
+offset_right = 900.0
+offset_bottom = 640.0
+mouse_filter = 2
+
+[node name="BookShadow" type="ColorRect" parent="Illustration/Dais"]
+material = SubResource("BindingContact")
+offset_left = 171.0
+offset_top = 254.0
+offset_right = 679.0
+offset_bottom = 551.0
+mouse_filter = 2
+
+[node name="Lectern" parent="Illustration/Dais" instance=ExtResource("3_prop")]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 43.0
+offset_right = 1145.0
+offset_bottom = 1243.0
+
+[node name="WatchingEye" type="ColorRect" parent="Illustration/Dais"]
+z_index = 2
+material = SubResource("Eye")
+layout_mode = 0
+offset_left = 190.0
+offset_top = 10.0
+offset_right = 690.0
+offset_bottom = 490.0
+mouse_filter = 2
+
+[node name="Ash" type="Node2D" parent="Illustration/Dais"]
+
+[node name="BurningPaper" type="Node2D" parent="Illustration/Dais"]
+position = Vector2(425, 403)
+script = ExtResource("12_fire")
+glow = SubResource("Ember")
+
+[node name="FrontMist" type="ColorRect" parent="Illustration"]
+material = SubResource("MistFront")
+layout_mode = 0
+offset_top = 385.0
+offset_right = 1672.0
+offset_bottom = 941.0
+mouse_filter = 2
+
+[node name="Page" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_turn")
+volume_db = -4.0
+
+[node name="Seal" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_shut")
+volume_db = -3.0
+[editable path="Illustration/Dais/Lectern"]

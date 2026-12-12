@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3uripkydtxh6"]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_layout"]
+[ext_resource type="Script" uid="uid://cqcqymwqcvtad" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/preview/interaction.gd" id="2_preview"]
+[ext_resource type="Texture2D" uid="uid://b14emtypdijp1" path="res://Sts2BalanceMod/images/events/CursedTome.png" id="3_art"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/cursed_tome/vfx.tscn" id="4_vfx"]
+
+[node name="CursedTome" instance=ExtResource("1_layout")]
+layout_mode = 3
+script = ExtResource("2_preview")
+event_id = "CURSED_TOME"
+
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = ExtResource("3_art")
+
+[node name="TomeAtmosphere" parent="DefaultEventLayout/Portrait" index="0" instance=ExtResource("4_vfx")]
+position = Vector2(268, 49)
+
+[node name="Illustration" parent="DefaultEventLayout/Portrait/TomeAtmosphere" index="0"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -267.48993
+offset_top = -49.0
+offset_right = 1404.51
+offset_bottom = 892.0
+scale = Vector2(1.1477152, 1.1477152)
+
+[node name="InkSmoke" parent="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais" index="0"]
+layout_mode = 3
+
+[node name="Lectern" parent="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais" index="2"]
+layout_mode = 3
+
+[node name="Stage" parent="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais/Lectern" index="0"]
+render_target_update_mode = 4
+
+[node name="Camera" parent="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais/Lectern/Stage" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.8901145, 0.45573696, 0, -0.45573696, 0.8901145, 0, 6.4, 12.5)
+
+[node name="Rig" parent="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais/Lectern/Stage" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.8987939, -0.43837148, 0, 0.43837148, 0.8987939, 0, 0.53649, 0.216206)
+
+[node name="WatchingEye" parent="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais" index="3"]
+layout_mode = 3
+
+[node name="VfxContainer" parent="DefaultEventLayout" index="1"]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" parent="DefaultEventLayout" index="2"]
+grow_horizontal = 2
+
+[node name="Title" parent="DefaultEventLayout/VBoxContainer" index="0"]
+text = "诅咒书本"
+
+[node name="EventDescription" parent="DefaultEventLayout/VBoxContainer" index="1"]
+text = "在一座废弃神庙里，你找到一本摊开的巨大书本，
+书页上满是 [color=#d49aff][shake rate=12 level=4]神秘文字[/shake][/color]。"
+
+[editable path="DefaultEventLayout/Portrait/TomeAtmosphere"]
+[editable path="DefaultEventLayout/Portrait/TomeAtmosphere/Illustration/Dais/Lectern"]

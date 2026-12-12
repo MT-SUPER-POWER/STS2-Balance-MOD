@@ -23,7 +23,7 @@
   "STS2_BALANCE_MOD_EVENT_CLERIC.pages.PURIFY.description": "一道寒冷的蓝色火焰笼罩了你然后消散了。\n那个生物咧嘴一笑：“牧师就是能干。那么 [jitter]祝你愉快啦！[/jitter]”",
   "STS2_BALANCE_MOD_EVENT_CLERIC.pages.LEAVE.description": "你完全不相信这个 [blue]“牧师”[/blue]，就这样走开了。",
   "STS2_BALANCE_MOD_EVENT_CURSED_TOME.title": "诅咒书本",
-  "STS2_BALANCE_MOD_EVENT_CURSED_TOME.pages.INITIAL.description": "在一座废弃神庙里，你找到一本摊开的巨大书本，书页上满是 [purple][jitter]神秘文字[/jitter][/purple]。",
+  "STS2_BALANCE_MOD_EVENT_CURSED_TOME.pages.INITIAL.description": "在一座废弃神庙里，你找到一本摊开的巨大书本，\n书页上满是 [purple][jitter]神秘文字[/jitter][/purple]。",
   "STS2_BALANCE_MOD_EVENT_CURSED_TOME.pages.INITIAL.options.READ.title": "阅读",
   "STS2_BALANCE_MOD_EVENT_CURSED_TOME.pages.INITIAL.options.READ.description": "",
   "STS2_BALANCE_MOD_EVENT_CURSED_TOME.pages.INITIAL.options.LEAVE.title": "离开",

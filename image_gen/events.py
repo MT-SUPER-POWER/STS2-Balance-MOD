@@ -164,8 +164,8 @@ def process_image(
         anchor: 裁切锚点（仅 cover 模式有效）
         out: 输出路径
     """
-    # 图书馆的灯光和萤火虫使用扩图后的像素坐标，批量生成时保留整个画面。
-    if out.name == "TheLibrary.png" and mode == "cover":
+    # 自定义场景的特效使用扩图后的像素坐标，批量生成时保留整个画面。
+    if out.name in {"TheLibrary.png", "CursedTome.png"} and mode == "cover":
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, out)
         print(f"  {src.name}: 保留场景原图")
