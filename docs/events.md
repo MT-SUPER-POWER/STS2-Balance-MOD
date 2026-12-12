@@ -41,6 +41,12 @@
 
 游戏内仍使用原版 `NEventLayout`。`TheLibrary.AssetProfile` 通过 `ModAssetPaths.EventVfx("library")` 将特效挂到 `Portrait`。[event_illustration.gd](../Sts2BalanceMod/scenes/events/event_illustration.gd) 按 `KeepAspectCentered` 完整显示背景。图书馆母版已向上下扩展至 1672×941，默认批量生成时直接保留原图。吊灯（446, 195）和摊开的书（356, 678）使用母版像素坐标，特效与画面等比缩放。其他宽高比的屏幕可能有上下或左右留边。新增事件时，在 `export_presets.cfg` 排除对应的预览入口，保留 `vfx.tscn` 及其依赖。
 
+### 神圣泉水
+
+在 Godot 中打开 [the_divine_fountain.tscn](../Sts2BalanceMod/scenes/events/custom/divine_fountain/the_divine_fountain.tscn)，按 **F6** 从选项页开始。按 **1** 喝水，**2** 离开，**R** 重来。预览不改动牌组。
+
+水流从石雕掌心落到池中，水柱和飞溅独立绘制，墙面与地砖只改变受光。游戏移除可移除的诅咒后，金色波纹从池面散开，紫雾消退。离开时不触发净化。流水声跟随主音量和环境音量。
+
 ### 诅咒书本
 
 打开 [custom/cursed_tome/cursed_tome.tscn](../Sts2BalanceMod/scenes/events/custom/cursed_tome/cursed_tome.tscn) 后按 **F6**。按 **1** 或 **2** 选择对应选项，按 **R** 从头预览。可连续按四次 **1** 到达末页，再按 **1** 拿走或按 **2** 合书。初始页按 **2** 直接离开。预览不会扣血或发放遗物。
@@ -55,7 +61,7 @@
 
 改造师（Jax）采用用户最终指定的图片，母版、预览与游戏资源直接复制同一原图，不再重画、缩放或裁切；该图不套用下述尺寸规范化流程。
 
-诅咒书本和大图书馆的母版已扩展为 1672×941。默认批量生成时直接保留这两张原图，避免重新裁切后特效错位。
+诅咒书本、大图书馆和神圣泉水的母版已扩展为 1672×941。默认批量生成时直接保留原图，避免重新裁切后特效错位。
 
 竞技场右侧前景观众采用局部入画的蓝色兜帽与连贯侧脸；底部观众通过排座、遮挡和大小递减表现远近关系。
 
