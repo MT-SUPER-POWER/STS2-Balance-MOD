@@ -103,7 +103,7 @@
   "STS2_BALANCE_MOD_EVENT_WHEEL_OF_CHANGE.pages.LEAVE.description": "The wheel's prize is paid.",
   "STS2_BALANCE_MOD_EVENT_WHEEL_OF_CHANGE.pages.DAMAGE_RESULT.description": "A dagger flies from the wheel and strikes you.",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.title": "Tomb of Lord Red Mask",
-  "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.description": "Wearing the Red Mask, you enter the bandits' secluded tomb. Carved upon the stone walls are the names of the bandit trio: Romeo, Pointy, and Bear.",
+  "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.description": "You enter the hidden tomb of the Red Mask Bandits.\nThree familiar names are carved into the stone walls.\nRomeo, Pointy, and Bear.",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.options.LEAVE.title": "Leave",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.options.LEAVE.description": "",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.LEAVE.description": "You leave your old comrades in peace.",

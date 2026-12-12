@@ -16,7 +16,7 @@ func setup(pack: String) -> void:
 		var path := pack.replace("\\", "/").get_base_dir().path_join(LIBRARY)
 		if not FileAccess.file_exists(path):
 			return
-		var ext := "user://mind_bloom_preview.gdextension"
+		var ext := "user://event_audio_preview.gdextension"
 		var cfg := ConfigFile.new()
 		cfg.set_value("configuration", "entry_symbol", "fmod_library_init")
 		cfg.set_value("configuration", "compatibility_minimum", "4.5")

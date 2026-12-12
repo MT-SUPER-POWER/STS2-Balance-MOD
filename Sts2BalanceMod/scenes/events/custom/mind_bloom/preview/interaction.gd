@@ -2,7 +2,7 @@
 extends "res://Sts2BalanceMod/scenes/events/default_event_layout.gd"
 
 # Only the event pages are simulated. Combat, votes and rewards stay in MindBloom.cs.
-const GoldSound := preload("res://Sts2BalanceMod/scenes/events/custom/mind_bloom/preview/gold_sound.gd")
+const GoldSound := preload("res://Sts2BalanceMod/scenes/events/preview/gold_sound.gd")
 var gold_sound: GoldSound
 var current := "INITIAL"
 var late := false

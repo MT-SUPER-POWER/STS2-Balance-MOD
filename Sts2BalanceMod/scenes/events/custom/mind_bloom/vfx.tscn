@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/wind.ogg" id="7_wind"]
 [ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/bloom.ogg" id="8_chime"]
 [ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/rush.ogg" id="9_rush"]
-[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/gold_rain.gd" id="10_rain"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/gold_rain.gd" id="10_rain"]
 
 [sub_resource type="FastNoiseLite" id="Cloud"]
 frequency = 0.016

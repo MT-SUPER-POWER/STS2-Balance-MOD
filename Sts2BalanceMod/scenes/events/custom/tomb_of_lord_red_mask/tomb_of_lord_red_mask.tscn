@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_layout"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/preview/interaction.gd" id="2_preview"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/TombOfLordRedMask.png" id="3_art"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/vfx.tscn" id="4_fx"]
+
+[node name="TombOfLordRedMask" instance=ExtResource("1_layout")]
+script = ExtResource("2_preview")
+event_id = "TOMB_OF_LORD_RED_MASK"
+
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = ExtResource("3_art")
+
+[node name="RedMaskMemorial" parent="DefaultEventLayout/Portrait" index="0" instance=ExtResource("4_fx")]
+position = Vector2(268, 49)
+
+[node name="Title" parent="DefaultEventLayout/VBoxContainer" index="0"]
+text = "红面具大人之墓"
+
+[node name="EventDescription" parent="DefaultEventLayout/VBoxContainer" index="1"]
+text = "你走进红面具盗贼团隐秘的墓室。
+石壁上刻着三个熟悉的名字——罗密欧、点点与熊。"
+
+[editable path="DefaultEventLayout/Portrait/RedMaskMemorial"]

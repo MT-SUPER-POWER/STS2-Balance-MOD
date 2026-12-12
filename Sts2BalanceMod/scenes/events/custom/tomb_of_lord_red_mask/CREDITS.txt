@@ -1,0 +1,9 @@
+Lava ambience
+
+“S32-15 Scifi lava bubbling.wav” by craigsmith
+https://freesound.org/people/craigsmith/sounds/675729/
+Creative Commons Zero 1.0 Universal (CC0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+cavern.ogg uses two excerpts with different playback speeds, filtered,
+mixed in stereo and crossfaded into a 24-second loop at 32 kHz.

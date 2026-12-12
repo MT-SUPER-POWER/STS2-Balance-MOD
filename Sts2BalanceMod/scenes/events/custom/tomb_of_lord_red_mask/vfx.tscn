@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/vfx.gd" id="controller"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="fit"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/TombOfLordRedMask.png" id="art"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/lava.gdshader" id="lava"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/mask.gdshader" id="mask"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/haze.gdshader" id="smoke"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/votive.gdshader" id="votive"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/offering.gd" id="memory"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/gold_rain.gd" id="rain"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/cavern.ogg" id="cavern"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/pointy.ogg" id="pointy"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/bear.ogg" id="bear"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.021
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Currents"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="M_lava"]
+shader = ExtResource("lava")
+shader_parameter/currents = SubResource("Currents")
+
+[sub_resource type="ShaderMaterial" id="M_smoke"]
+shader = ExtResource("smoke")
+shader_parameter/currents = SubResource("Currents")
+
+[sub_resource type="ShaderMaterial" id="M_mask"]
+shader = ExtResource("mask")
+
+[sub_resource type="ShaderMaterial" id="M_votive"]
+shader = ExtResource("votive")
+shader_parameter/currents = SubResource("Currents")
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.1, 0.26, 0.60, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.86, 1, 1, 1, 0.46, 1, 1, 1, 0.115, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo"]
+gradient = SubResource("Fade")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="AshLife"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.74, 1)
+colors = PackedColorArray(1, 0.11, 0.04, 0, 1, 0.59, 0.13, 1, 1, 0.32, 0.03, 0.7, 1, 0.16, 0.035, 0.65, 1, 0.035, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="AshColor"]
+gradient = SubResource("AshLife")
+
+[sub_resource type="ParticleProcessMaterial" id="Embers"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(458, 203, 0)
+direction = Vector3(0.2, -1, 0)
+spread = 23.0
+initial_velocity_min = 42.0
+initial_velocity_max = 121.0
+gravity = Vector3(1.0, -12.0, 0)
+tangential_accel_min = -8.0
+tangential_accel_max = 8.0
+scale_min = 0.058
+scale_max = 0.263
+color_ramp = SubResource("AshColor")
+
+[node name="RedMaskMemorial" type="Node2D"]
+script = ExtResource("controller")
+
+[node name="Illustration" type="Control" parent="."]
+offset_right = 1672.0
+offset_bottom = 941.0
+clip_contents = true
+mouse_filter = 2
+script = ExtResource("fit")
+
+[node name="Lava" type="Sprite2D" parent="Illustration"]
+material = SubResource("M_lava")
+texture = ExtResource("art")
+centered = false
+
+[node name="HeatHaze" type="ColorRect" parent="Illustration"]
+material = SubResource("M_smoke")
+offset_top = 74.0
+offset_right = 922.0
+offset_bottom = 699.0
+mouse_filter = 2
+
+[node name="RedMask" type="Sprite2D" parent="Illustration"]
+position = Vector2(424, 393)
+scale = Vector2(0.89, 0.89)
+flip_h = true
+material = SubResource("M_mask")
+
+[node name="Ash" type="GPUParticles2D" parent="Illustration"]
+material = SubResource("Add")
+position = Vector2(417, 709)
+amount = 174
+lifetime = 6.4
+preprocess = 6.4
+randomness = 0.72
+visibility_rect = Rect2(-640,-900,1320,1120)
+texture = SubResource("Halo")
+process_material = SubResource("Embers")
+
+[node name="Votives" type="Node2D" parent="Illustration"]
+
+[node name="Romeo" type="ColorRect" parent="Illustration/Votives"]
+material = SubResource("M_votive")
+offset_left = 126.0
+offset_top = 420.0
+offset_right = 398.0
+offset_bottom = 700.0
+mouse_filter = 2
+instance_shader_parameters/phase = 0.27
+
+[node name="Pointy" type="ColorRect" parent="Illustration/Votives"]
+material = SubResource("M_votive")
+offset_left = 308.0
+offset_top = 420.0
+offset_right = 580.0
+offset_bottom = 700.0
+mouse_filter = 2
+instance_shader_parameters/phase = 2.05
+
+[node name="Bear" type="ColorRect" parent="Illustration/Votives"]
+material = SubResource("M_votive")
+offset_left = 489.0
+offset_top = 420.0
+offset_right = 761.0
+offset_bottom = 700.0
+mouse_filter = 2
+instance_shader_parameters/phase = 5.36
+
+[node name="Remembrance" type="Node2D" parent="Illustration"]
+material = SubResource("Add")
+script = ExtResource("memory")
+glow = SubResource("Halo")
+
+[node name="Gold" type="Node2D" parent="Illustration"]
+script = ExtResource("rain")
+halo = SubResource("Halo")
+coin_count = 109
+focal_point = Vector2(428, 388)
+
+[node name="Cavern" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("cavern")
+volume_db = -10.5
+
+[node name="Pointy" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("pointy")
+
+[node name="Bear" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("bear")

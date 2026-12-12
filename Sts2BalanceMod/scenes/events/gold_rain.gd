@@ -4,11 +4,11 @@ extends Node2D
 const COINS := "res://images/packed/vfx/coin_flip_anim.png"
 const EMISSION_TIME := 3.0
 const DURATION := EMISSION_TIME + 1.45
-const COUNT := 203
 const FRAME := Vector2(64, 64)
-const FACE := Vector2(474, 551)
 
 @export var halo: Texture2D
+@export_range(1, 300) var coin_count := 203
+@export var focal_point := Vector2(474, 551)
 var atlas: Texture2D
 var elapsed := DURATION
 
@@ -33,8 +33,8 @@ func _draw() -> void:
 	if not atlas or elapsed >= DURATION:
 		return
 	# Back to front. Stagger the release without consuming any gameplay RNG.
-	for i in COUNT:
-		var depth := float(i) / COUNT
+	for i in coin_count:
+		var depth := float(i) / coin_count
 		var seed_angle := i * 2.399963
 		var born := EMISSION_TIME * fmod(i * 0.754878 + 0.051 * sin(1.91 * i), 1.0)
 		var t := elapsed - born
@@ -51,7 +51,7 @@ func _draw() -> void:
 		var text_mask := smoothstep(739.0, 881.0, x) * (1.0 - smoothstep(1448.0, 1592.0, x))
 		text_mask *= smoothstep(108.0, 207.0, y) * (1.0 - smoothstep(614.0, 769.0, y))
 		var alpha := (0.52 + 0.48 * depth) * (1.0 - 0.92 * text_mask)
-		alpha *= smoothstep(72.0, 139.0, p.distance_to(FACE))
+		alpha *= smoothstep(72.0, 139.0, p.distance_to(focal_point))
 		if alpha < 0.055:
 			continue
 		var spin := seed_angle + t * (1.84 + 0.76 * sin(i * 4.13))

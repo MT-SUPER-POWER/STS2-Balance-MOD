@@ -103,7 +103,7 @@
   "STS2_BALANCE_MOD_EVENT_WHEEL_OF_CHANGE.pages.LEAVE.description": "Ti allontani prima che la fortuna decida di voltarti le spalle.",
   "STS2_BALANCE_MOD_EVENT_WHEEL_OF_CHANGE.pages.DAMAGE_RESULT.description": "A dagger flies from the wheel and strikes you.",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.title": "Tomba di Lord Maschera Rossa",
-  "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.description": "Indossando la Maschera Rossa, entri nella tomba segreta dei banditi. Sui muri di pietra sono incisi i nomi del trio: Romeo, Pointy e Bear.",
+  "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.description": "Entri nella tomba segreta dei banditi della Maschera Rossa.\nSulle pareti di pietra riconosci tre nomi incisi.\nRomeo, Pointy e Bear.",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.options.LEAVE.title": "Lascia",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.options.LEAVE.description": "",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.LEAVE.description": "Lasci riposare in pace i tuoi compagni.",
