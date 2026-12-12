@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/cleric/vfx.tscn" id="1_cleric"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/OldBeggar.png" id="2_art"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/old_beggar/disguise.gd" id="3_disguise"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/old_beggar/alley.gdshader" id="4_street"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/old_beggar/cloak.ogg" id="5_cloth"]
+
+[sub_resource type="FastNoiseLite" id="Fractal"]
+frequency = 0.019
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Mist"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("Fractal")
+
+[sub_resource type="ShaderMaterial" id="Street"]
+shader = ExtResource("4_street")
+shader_parameter/haze = SubResource("Mist")
+
+[node name="ClericRite" instance=ExtResource("1_cleric")]
+
+[node name="Disguise" type="Node2D" parent="Illustration/Stage" index="3"]
+script = ExtResource("3_disguise")
+
+[node name="Street" type="Sprite2D" parent="Illustration/Stage/Disguise"]
+material = SubResource("Street")
+texture = ExtResource("2_art")
+centered = false
+scale = Vector2(0.53139535,0.5321782)
+
+[node name="Coat" type="Polygon2D" parent="Illustration/Stage/Disguise"]
+visible = false
+texture = ExtResource("2_art")
+
+[node name="Sparks" type="Node2D" parent="Illustration/Stage/Disguise"]
+
+[node name="Cloth" type="AudioStreamPlayer" parent="Illustration/Stage/Disguise"]
+stream = ExtResource("5_cloth")

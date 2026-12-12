@@ -97,6 +97,12 @@ Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本
 
 找到金币时，游戏由 `PlayerCmd.GainGold` 按实际入账金额播放声音。独立预览用本机 FMOD 播放 30 金币对应的 `gold_1`。搜到遗物或扑空时不额外播放翻找声。Windows 预览通过 `STS2_GAME_PCK` 或 `Directory.Build.props` 定位游戏安装目录，加载 Spine 和 FMOD。
 
+### 牧师与老乞丐
+
+在 Godot 打开 [牧师](../Sts2BalanceMod/scenes/events/custom/cleric/cleric.tscn) 或 [老乞丐](../Sts2BalanceMod/scenes/events/custom/old_beggar/old_beggar.tscn)，按 **F6** 从选项页开始。按 **1–3** 选择，**E** 切换事件，**R** 重来，**K** 查看金币不足时的锁定选项，**L** 查看图层。结局页的「继续」在预览里切到另一场。模拟治疗以 80 点最大生命值为例，净化可点击一张样例牌查看移除效果，不修改存档。
+
+两场事件共用[牧师场景](../Sts2BalanceMod/scenes/events/custom/cleric/vfx.tscn)。悬停治疗时金球聚光，悬停净化时蓝焰升高。老乞丐收下金币后甩开外套，露出牧师身份，再提供净化。游戏内仍然独立抽取事件。治疗花费 35 金币，净化或施舍花费 75 金币，施舍后净化不再收费。删牌沿用原版选牌界面，瞬时模式跳过等待。
+
 ## 事件配图
 
 增益研究者（J.A.X.）的母版、预览和游戏资源共用同一张 1828×860 原图。批量生成时保留原图，运行时用暗部和烟雾填补画面边缘。

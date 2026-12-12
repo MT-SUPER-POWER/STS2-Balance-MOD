@@ -8,6 +8,8 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
+using Sts2BalanceMod.Sts2BalanceModCode.Extensions;
+using Sts2BalanceMod.Sts2BalanceModCode.Runtime;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
@@ -24,6 +26,17 @@ public sealed class Cleric : BalanceEventTemplate
   private const int HealCost = 35;
   private const int PurifyCost = 75;
   private const decimal HealPercent = 0.25M;
+
+  public override EventAssetProfile AssetProfile => base.AssetProfile with
+  {
+    VfxScenePath = ModAssetPaths.EventVfx("cleric"),
+  };
+
+  private static bool CanPurify(Player owner) =>
+    owner.Gold >= PurifyCost && owner.Deck.Cards.Any(c => c.IsRemovable);
+
+  public override void OnRoomEnter() =>
+    ClericRite.Enter(Node, Owner?.Gold >= HealCost, Owner is { } owner && CanPurify(owner));
 
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
@@ -56,8 +69,7 @@ public sealed class Cleric : BalanceEventTemplate
         $"{Id.Entry}.pages.INITIAL.options.HEAL_LOCKED",
         []));
 
-    bool canPurify = owner.Gold >= PurifyCost && owner.Deck.Cards.Any(c => c.IsRemovable);
-    if (canPurify)
+    if (CanPurify(owner))
       options.Add(Option(Purify));
     else
       options.Add(new EventOption(this, null,
@@ -78,6 +90,7 @@ public sealed class Cleric : BalanceEventTemplate
     }
 
     await PlayerCmd.LoseGold(HealCost, owner, GoldLossType.Spent);
+    ClericRite.Heal(Node);
     await CreatureCmd.Heal(owner.Creature, DynamicVars.Heal.BaseValue);
     SetEventFinished(PageDescription("HEAL"));
   }
@@ -92,14 +105,17 @@ public sealed class Cleric : BalanceEventTemplate
     }
 
     await PlayerCmd.LoseGold(PurifyCost, owner, GoldLossType.Spent);
+    await ClericRite.BeginPurification(Node);
     var prefs = new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, 1);
     IEnumerable<CardModel> selectedCards = await CardSelectCmd.FromDeckForRemoval(owner, prefs);
     await CardPileCmd.RemoveFromDeck(selectedCards.ToList());
+    ClericRite.FinishPurification(Node);
     SetEventFinished(PageDescription("PURIFY"));
   }
 
   private Task Leave()
   {
+    ClericRite.Leave(Node);
     SetEventFinished(PageDescription("LEAVE"));
     return Task.CompletedTask;
   }

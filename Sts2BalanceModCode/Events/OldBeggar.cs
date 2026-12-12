@@ -1,5 +1,3 @@
-using Godot;
-using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Gold;
@@ -11,6 +9,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
 using Sts2BalanceMod.Sts2BalanceModCode.Extensions;
+using Sts2BalanceMod.Sts2BalanceModCode.Runtime;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
@@ -26,7 +25,12 @@ public sealed class OldBeggar : BalanceEventTemplate
   private const int GoldCost = 75;
   protected override string PortraitFileName => "OldBeggar.png";
 
-  private static readonly string ClericPortraitPath = ModAssetPaths.EventImage("Cleric.png");
+  public override EventAssetProfile AssetProfile => base.AssetProfile with
+  {
+    VfxScenePath = ModAssetPaths.EventVfx("old_beggar"),
+  };
+
+  public override void OnRoomEnter() => ClericRite.Enter(Node, Owner?.Gold >= GoldCost, true);
 
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
@@ -67,11 +71,11 @@ public sealed class OldBeggar : BalanceEventTemplate
     }
 
     await PlayerCmd.LoseGold(GoldCost, owner, GoldLossType.Spent);
+    await ClericRite.Reveal(Node);
     SetEventState(PageDescription("GAVE_GOLD"),
     [
       Option(RemoveCard, "GAVE_GOLD"),
     ]);
-    SwitchToClericPortrait();
   }
 
   private async Task RemoveCard()
@@ -83,23 +87,18 @@ public sealed class OldBeggar : BalanceEventTemplate
       return;
     }
 
+    await ClericRite.BeginPurification(Node);
     var prefs = new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, 1);
     IEnumerable<CardModel> selectedCards = await CardSelectCmd.FromDeckForRemoval(owner, prefs);
     await CardPileCmd.RemoveFromDeck(selectedCards.ToList());
+    ClericRite.FinishPurification(Node);
     SetEventFinished(PageDescription("REMOVE_CARD"));
   }
 
   private Task Leave()
   {
+    ClericRite.Leave(Node);
     SetEventFinished(PageDescription("LEAVE"));
     return Task.CompletedTask;
-  }
-
-  private void SwitchToClericPortrait()
-  {
-    if (Node?.FindChild("Portrait", true, false) is TextureRect portrait)
-    {
-      portrait.Texture = PreloadManager.Cache.GetTexture2D(ClericPortraitPath);
-    }
   }
 }

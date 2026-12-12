@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_layout"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/cleric/preview/interaction.gd" id="2_demo"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/Cleric.png" id="3_art"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/cleric/vfx.tscn" id="4_vfx"]
+
+[node name="Cleric" instance=ExtResource("1_layout")]
+script = ExtResource("2_demo")
+event_id = "CLERIC"
+
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = ExtResource("3_art")
+
+[node name="ClericRite" parent="DefaultEventLayout/Portrait" index="0" instance=ExtResource("4_vfx")]
+position = Vector2(268, 49)
+
+[node name="Title" parent="DefaultEventLayout/VBoxContainer" index="0"]
+text = "牧师"
+
+[editable path="DefaultEventLayout/Portrait/ClericRite"]
