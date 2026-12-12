@@ -80,6 +80,8 @@ This Mod is integrated into RitsuLib's Mod Settings UI. Settings are persisted a
 
 ### Card Adjustments
 
+Open the [animated border preview](Sts2BalanceMod/scenes/cards/preview/card_borders.tscn) in Godot and press F6. Click Wither to see its grip change with upgrades, or click Normality to tighten the chains with each simulated play. Press I to compare both with Infection. The preview is separate from the playable mod.
+
 | Card | Character | Type | Rarity | Vanilla | MOD Rework |
 | --- | :-: | :-: | :-: | --- | --- |
 | **Dirge** | <img src="Assets/profile/necrobinder.png" width="22" height="22" title="Necrobinder"> | Skill | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="Uncommon"> | Upgraded: Summon +1, Exhaust, Soul+ | Upgraded: **Gains Retain keyword** |
