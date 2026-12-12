@@ -8,11 +8,13 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
+using MegaCrit.Sts2.Core.Nodes.Events;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves;
 using Sts2BalanceMod.Sts2BalanceModCode.Encounters;
-using Sts2BalanceMod.Sts2BalanceModCode.Patches.Events;
+using Sts2BalanceMod.Sts2BalanceModCode.Extensions;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
 
@@ -38,6 +40,41 @@ public sealed class DeadAdventurer : BalanceEventTemplate
   };
 
   public override EventAssetProfile AssetProfile => new();
+
+  private Godot.Node2D? SearchScene =>
+    (Node as NCombatEventLayout)?.EmbeddedCombatRoom?.GetNodeOrNull<Godot.Node2D>("%CombatSceneContainer/SearchAtmosphere");
+
+  public override void OnRoomEnter()
+  {
+    // NCombatEventLayout.SetEvent creates the embedded room and background before OnRoomEnter.
+    // It skips the portrait VFX path. Attach only to this local room, in the same space as the actors.
+    if (Node is not NCombatEventLayout { EmbeddedCombatRoom: { } room } layout
+        || room.GetNodeOrNull<Godot.Control>("%CombatSceneContainer") is not { } stage
+        || room.GetNodeOrNull<Godot.Control>("%EnemyContainer") is not { } enemies
+        || SearchScene != null)
+      return;
+
+    // Combat layouts don't preload the default portrait's VfxPath.
+    Godot.Node2D scene = Godot.GD.Load<Godot.PackedScene>(ModAssetPaths.EventVfx("dead_adventurer"))
+      .Instantiate<Godot.Node2D>();
+    stage.AddChild(scene);
+    if (room.Background != null)
+      room.Background.Visible = false;
+    scene.Call("configure", enemies, layout.GetNode<Godot.Control>("%OptionsContainer"));
+    void SyncVolume()
+    {
+      var settings = SaveManager.Instance.SettingsSave;
+      float ambient = settings.VolumeMaster * settings.VolumeAmbience;
+      float sound = settings.VolumeMaster * settings.VolumeSfx;
+      scene.Call("set_mix", ambient * ambient, sound * sound);
+    }
+
+    SyncVolume();
+    var timer = new Godot.Timer { Name = "MixTimer", WaitTime = 0.25, Autostart = true };
+    timer.Timeout += SyncVolume;
+    scene.AddChild(timer);
+    scene.Call("start_search", _enemyType);
+  }
 
   private const int GoldRewardAmount = 30;
   private const int EncounterChanceRamp = 25;
@@ -112,7 +149,7 @@ public sealed class DeadAdventurer : BalanceEventTemplate
 
   private Task TriggerCombat()
   {
-    DeadAdventurerCombatPatch.RevealEnemies();
+    SearchScene?.Call("awaken");
     SetEventState(
       PageDescription("FIGHT"),
       [Option(EnterCombat, "FIGHT")]);
@@ -148,6 +185,11 @@ public sealed class DeadAdventurer : BalanceEventTemplate
       }
     }
 
+    if (SearchScene is { } scene)
+    {
+      scene.GetNode<Godot.Timer>("MixTimer").Stop();
+      scene.Call("begin_combat");
+    }
     EnterCombatWithoutExitingEvent(encounter, rewards, false);
     return Task.CompletedTask;
   }
@@ -161,6 +203,7 @@ public sealed class DeadAdventurer : BalanceEventTemplate
     RewardType reward = _rewards[0];
     _rewards.RemoveAt(0);
     bool wasLastReward = _numSearches >= 3;
+    SearchScene?.Call("found", reward.ToString(), _numSearches);
 
     Player? owner = Owner;
     if (owner != null)
@@ -175,7 +218,10 @@ public sealed class DeadAdventurer : BalanceEventTemplate
         case RewardType.Relic:
           RelicModel? relic = RelicFactory.PullNextRelicForRewardFromFront(owner)?.ToMutable();
           if (relic != null)
+          {
+            SearchScene?.GetNode<Godot.Node2D>("Clues").Set("icon", relic.Icon);
             await RelicCmd.Obtain(relic, owner);
+          }
           break;
       }
     }
@@ -212,6 +258,7 @@ public sealed class DeadAdventurer : BalanceEventTemplate
 
   private Task Leave()
   {
+    SearchScene?.Call("leave");
     SetEventFinished(PageDescription("LEAVE"));
     return Task.CompletedTask;
   }

@@ -83,6 +83,14 @@ Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本
 
 祭坛正面的面具单独成层。编辑器用仓库中的图标定位，运行时从游戏资源包加载正式版红面具，水平翻转后由祭火照亮。罗密欧分支与心灵绽放共用[金币雨](../Sts2BalanceMod/scenes/events/gold_rain.gd)，只在实际入账时落币，收钱声只播一次。熔岩声改编自 craigsmith 的 [S32-15 Scifi lava bubbling](https://freesound.org/people/craigsmith/sounds/675729/)（CC0），截取两段混合为 24 秒循环，详见[音频来源](../Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/CREDITS.txt)。
 
+### 冒险者尸体
+
+在 Godot 打开 [dead_adventurer.tscn](../Sts2BalanceMod/scenes/events/custom/dead_adventurer/dead_adventurer.tscn) 后按 **F6**。预览从「搜查 / 离开」开始，鼠标移到搜查按钮或地面可查看探照光。按 **1 / 2** 选择，**E** 切换敌人，**P** 切换第三次惊醒、搜完三次、立即惊醒或随机，**A** 切换初始概率，**R** 重来。空格对比原图，**Tab** 显隐界面，**M** 静音。首轮预览按金币、遗物、惊醒的顺序演示，遗物以日晷为例。预览不会结算奖励或修改存档。
+
+游戏沿用原版战斗事件布局。房间就绪后，`DeadAdventurer.OnRoomEnter` 将 [搜查场景](../Sts2BalanceMod/scenes/events/custom/dead_adventurer/vfx.tscn) 挂在战斗镜头下，复用原有地牢和尸体。哨兵有电光和机械声，地精大块头的脚步震落碎屑，乐嘉维林的鼾声伴随冷雾。惊醒后潜伏的敌人显形，迎战时撤掉搜查特效和声音。
+
+找到金币时，游戏由 `PlayerCmd.GainGold` 按实际入账金额播放声音。独立预览用本机 FMOD 播放 30 金币对应的 `gold_1`。搜到遗物或扑空时不额外播放翻找声。Windows 预览通过 `STS2_GAME_PCK` 或 `Directory.Build.props` 定位游戏安装目录，加载 Spine 和 FMOD。
+
 ## 事件配图
 
 改造师（Jax）采用用户最终指定的图片，母版、预览与游戏资源直接复制同一原图，不再重画、缩放或裁切；该图不套用下述尺寸规范化流程。

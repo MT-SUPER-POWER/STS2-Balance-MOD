@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/vfx.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/backgrounds/exordium_background.tscn" id="2_bg"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/DeadAdventurer.png" id="3_body"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/ruins_light.gdshader" id="4_light"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/mist.gdshader" id="5_mist"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/body.gdshader" id="6_body"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/clues.gd" id="7_clues"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/hall.ogg" id="8_hall"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/sentries.ogg" id="10_sentries"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/footfall.ogg" id="11_nob"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/snore.ogg" id="12_sleep"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/bellow.ogg" id="13_warning"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/beam.ogg" id="14_warning"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/dead_adventurer/waking.ogg" id="15_warning"]
+
+[sub_resource type="FastNoiseLite" id="Flow"]
+frequency = 0.024
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="Vapor"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("Flow")
+
+[sub_resource type="ShaderMaterial" id="Light"]
+shader = ExtResource("4_light")
+shader_parameter/vapor = SubResource("Vapor")
+
+[sub_resource type="ShaderMaterial" id="Mist"]
+shader = ExtResource("5_mist")
+shader_parameter/vapor = SubResource("Vapor")
+
+[sub_resource type="ShaderMaterial" id="BodyLight"]
+shader = ExtResource("6_body")
+
+[sub_resource type="Gradient" id="Falloff"]
+offsets = PackedFloat32Array(0, 0.08, 0.25, 0.62, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.96, 1, 1, 1, 0.48, 1, 1, 1, 0.09, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo"]
+gradient = SubResource("Falloff")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="SearchAtmosphere" type="Node2D"]
+z_index = -1
+script = ExtResource("1_root")
+light = SubResource("Light")
+signs = [ExtResource("10_sentries"), ExtResource("11_nob"), ExtResource("12_sleep")]
+alerts = [ExtResource("14_warning"), ExtResource("13_warning"), ExtResource("15_warning")]
+
+[node name="Backdrop" parent="." instance=ExtResource("2_bg")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Mist" type="ColorRect" parent="."]
+material = SubResource("Mist")
+offset_top = 410.0
+offset_right = 1920.0
+offset_bottom = 850.0
+mouse_filter = 2
+
+[node name="Body" type="Sprite2D" parent="."]
+material = SubResource("BodyLight")
+position = Vector2(0, 24)
+scale = Vector2(1, 0.962963)
+texture = ExtResource("3_body")
+centered = false
+region_enabled = true
+region_rect = Rect2(627, 601, 350, 198)
+offset = Vector2(627, 601)
+
+[node name="Clues" type="Node2D" parent="."]
+script = ExtResource("7_clues")
+halo = SubResource("Halo")
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_hall")
+
+[node name="Signs" type="AudioStreamPlayer" parent="."]
+
+[node name="Alert" type="AudioStreamPlayer" parent="."]

@@ -74,12 +74,7 @@ func key_hint() -> String:
 	return ""
 
 func format_text(text: String) -> String:
-	const COLORS := {"gold": "#efc851", "blue": "#87ceeb", "green": "#7fff00", "red": "#ff786f", "purple": "#d49aff"}
-	for color in COLORS:
-		var value: String = COLORS[color]
-		text = text.replace("[" + color + "]", "[color=" + value + "]").replace("[/" + color + "]", "[/color]")
-	text = text.replace("[jitter]", "[shake rate=12 level=4]").replace("[/jitter]", "[/shake]")
-	return text.replace("[sine]", "[wave amp=14 freq=2]").replace("[/sine]", "[/wave]")
+	return GameAssets.format_text(text)
 
 func show_page(key: String) -> void:
 	layout.get_node("%EventDescription").text = format_text(entries[prefix + "pages." + key])
@@ -91,30 +86,8 @@ func clear_options() -> void:
 		option.queue_free()
 
 func add_option(title: String, description: String, action: Callable) -> void:
-	var option: Control = assets.option_scene.instantiate()
-	var label: RichTextLabel = option.get_node("%Text")
-	label.add_theme_font_override("normal_font", assets.regular)
-	label.add_theme_font_override("bold_font", assets.bold)
-	label.text = format_text("[gold][b]" + title + "[/b][/gold]\n" + description)
-	for child in option.get_children():
-		if child is Control:
-			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	option.mouse_filter = Control.MOUSE_FILTER_STOP
-	option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var outline: Control = option.get_node("Outline")
-	var material: ShaderMaterial = option.get_node("Image").material
-	option.mouse_entered.connect(func():
-		outline.modulate = Color("78fffec0")
-		option.scale = Vector2.ONE * 1.01
-		material.set_shader_parameter("v", 1.2))
-	option.mouse_exited.connect(func():
-		outline.modulate.a = 0.0
-		option.scale = Vector2.ONE
-		material.set_shader_parameter("v", 0.9))
-	option.gui_input.connect(func(event):
-		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			action.call_deferred())
-	%OptionsContainer.add_child(option)
+	var text := format_text("[gold][b]" + title + "[/b][/gold]\n" + description)
+	%OptionsContainer.add_child(assets.make_option(text, action))
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint() or not event.is_pressed() or event.is_echo():
