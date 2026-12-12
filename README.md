@@ -91,6 +91,8 @@ v0.5.8 修复了面具强盗、心灵绽放等事件战斗缺失的动画资源�
 
 在 Godot 中打开[动态卡框预览](Sts2BalanceMod/scenes/cards/preview/card_borders.tscn)，按 F6 运行。点击「凋萎」观察强化后的手指变化，点击「凡庸」模拟出牌收链，按 I 对照原版「感染」。动效尚未接入游戏。
 
+[「呼唤」独立预览](Sts2BalanceMod/scenes/cards/preview/beckon.tscn)中，灵魂异鱼的眼睛会追视鼠标。左键模拟打出，右键模拟将牌留到回合结束。
+
 | 卡牌 | 角色 | 类型 | 稀有度 | 原版 | MOD 改后 |
 | --- | :-: | :-: | :-: | --- | --- |
 | **挽歌 [Dirge]** | <img src="Assets/profile/necrobinder.png" width="22" height="22" title="死灵缚者 (Necrobinder)"> | 技能 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 升级后召唤次数 +1，消耗，灵魂+ | 升级后**额外追加保留词条** |
