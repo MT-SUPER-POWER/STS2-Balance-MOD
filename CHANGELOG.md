@@ -6,6 +6,12 @@
 
 已完成的所有改动见 [README.md](README.md#调整内容)；未完成的待办项见 [docs/balance-changes.md](docs/balance-changes.md)。
 
+## [Unreleased]
+
+### Changed
+
+- 兼容性：最低游戏版本调整为 v0.114.0，与 RitsuLib 0.6.19 一致。构建用 API 存根更新至游戏 v0.115.0。
+
 ## v0.5.8
 
 ### Fixed
