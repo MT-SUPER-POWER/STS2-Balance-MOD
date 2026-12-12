@@ -164,6 +164,7 @@
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FIGHT_AGAIN.description": "Affronta il Caposquadra e il Nob Gremlin.\nVinci per ottenere [gold]100 Oro[/gold], [gold]1 Reliquia Rara[/gold], [gold]1 Reliquia Non Comune[/gold] e una carta ricompensa.",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FLEE.title": "Codardia",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FLEE.description": "Fuggi dal Colosseo. (Nessuna ricompensa)",
+  "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_SECOND.description": "L’ultimo avversario cade sulla sabbia.\nL’intera arena scandisce il tuo nome!\n\nA testa alta, varchi il cancello sotto una pioggia di [gold]monete d’oro[/gold] e coriandoli.",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.FLEE.description": "Ti infili nella fessura nel muro e fuggi nelle strade. I fischi adirati della folla si affievoliscono alle tue spalle.",
   "STS2_BALANCE_MOD_EVENT_MIND_BLOOM.pages.INITIAL.options.FIGHT_BOSS.title": "Combatti un Boss",
   "STS2_BALANCE_MOD_EVENT_MIND_BLOOM.pages.INITIAL.options.FIGHT_BOSS.description": "Affronta un Boss dell'Atto 1. Ottieni una [gold]Reliquia Rara[/gold] e {Gold} [gold]Oro[/gold].",

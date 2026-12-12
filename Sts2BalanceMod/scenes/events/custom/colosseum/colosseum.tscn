@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_layout"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/preview/interaction.gd" id="2_demo"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/Colosseum.png" id="3_art"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/vfx.tscn" id="4_vfx"]
+
+[node name="Colosseum" instance=ExtResource("1_layout")]
+script = ExtResource("2_demo")
+event_id = "COLOSSEUM"
+
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = ExtResource("3_art")
+
+[node name="ColosseumAtmosphere" parent="DefaultEventLayout/Portrait" index="0" instance=ExtResource("4_vfx")]
+position = Vector2(268, 49)
+
+[editable path="DefaultEventLayout/Portrait/ColosseumAtmosphere"]

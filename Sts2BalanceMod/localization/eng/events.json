@@ -164,6 +164,7 @@
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FIGHT_AGAIN.description": "Face the Taskmaster and the Gremlin Nob.\nWin to gain [gold]100 Gold[/gold], [gold]1 Rare Relic[/gold], [gold]1 Uncommon Relic[/gold], and a card reward.",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FLEE.title": "Cowardice",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FLEE.description": "Escape the Colosseum. (No rewards)",
+  "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_SECOND.description": "Your last opponent hits the sand.\nThe whole arena chants your name!\n\nHead held high, you stride through the gates in a shower of [gold]gold[/gold] and confetti.",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.FLEE.description": "You slip through the crack in the wall and escape into the streets. The angry jeers of the crowd fade behind you.",
   "STS2_BALANCE_MOD_EVENT_DEAD_ADVENTURER.title": "Dead Adventurer",
   "STS2_BALANCE_MOD_EVENT_DEAD_ADVENTURER.pages.INITIAL.description.SENTRIES": "You find a [red]dead adventurer[/red] lying on the ground.\nGlowing scraps of ancient machinery surround the corpse. Something might still be lurking nearby...",

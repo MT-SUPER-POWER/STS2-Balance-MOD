@@ -57,6 +57,16 @@
 
 [Blender 源文件](../Assets/events/cursed_tome/Grimoire.blend) 保留独立的封面、书脊、纸叠和翻页网格。[Godot 书本场景](../Sts2BalanceMod/scenes/events/custom/cursed_tome/models/lectern.tscn) 通过 `Rig` 调整整本书相对承台的俯仰角。修改角度时保持靠近玩家的书口贴台，并核对[符文紫气](../Sts2BalanceMod/scenes/events/custom/cursed_tome/miasma.gdshader)是否贴合字迹。
 
+### 竞技场
+
+打开 [colosseum.tscn](../Sts2BalanceMod/scenes/events/custom/colosseum/colosseum.tscn) 后按 **F6**。按 **1** 模拟首胜，再按 **1** 看二胜庆祝或按 **2** 逃离。**R** 重来，**L** 开关图层面板，**Tab** 显隐界面。预览跳过实际战斗，不发放奖励。
+
+入场时铁栅栏升起，场内没有彩纸。首战返回后看台欢呼，金币和彩纸落下。选择「懦弱」会听到渐远的倒喝彩。二胜结算原有奖励后回到竞技场，金色卷带分两波落下，终场页只保留「继续」。两场庆祝过后都保留同样密度的零星彩纸。翻转金币取自本机游戏包，不计入奖励。
+
+`Colosseum.Resume` 按返回的战斗区分两次胜利。读档时先检查第二战的历史记录，避免重复开放挑战。`OnRoomEnter` 只在原版布局挂载后播放当前阶段的演出。
+
+看台底声和欢呼声取自 Gregor Quendel 的 [Free Crowd Cheering Sounds](https://opengameart.org/content/free-crowd-cheering-sounds) 第 10、04、03 段，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。嘘声取自 HowardV 的 [crowd booing](https://freesound.org/people/HowardV/sounds/264378/)（CC0）。[署名与混音说明](../Sts2BalanceMod/scenes/events/custom/colosseum/CREDITS.txt) 随包导出。
+
 ### 心灵绽放
 
 打开 [custom/mind_bloom/mind_bloom.tscn](../Sts2BalanceMod/scenes/events/custom/mind_bloom/mind_bloom.tscn) 后按 **F6**。点击选项或按 **1 / 2 / 3** 选择，按 **H** 在「我即富足」和「我即健康」之间切换，按 **L** 查看图层，按 **R** 重来。预览跳过战斗，第一战后显示「继续深入」和「就此醒来」，第二战入场动画结束后回到开头。
@@ -79,7 +89,7 @@ Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本
 
 诅咒书本、大图书馆、神圣泉水、心灵绽放和红面具大人之墓的母版已扩展为 1672×941。默认批量生成时直接保留原图，避免重新裁切后特效错位。
 
-竞技场右侧前景观众采用局部入画的蓝色兜帽与连贯侧脸；底部观众通过排座、遮挡和大小递减表现远近关系。
+竞技场保留 1671×941 的无直射光底图。[阳光](../Sts2BalanceMod/scenes/events/custom/colosseum/sunlight.gdshader) 绘制太阳、光束和看台受光，[地面扬沙](../Sts2BalanceMod/scenes/events/custom/colosseum/ground_dust.gdshader) 随阵风扫过沙地。右侧文字区域使用渐变黑底，预览时按 **Tab** 可连同界面一起隐藏。
 
 牧师配图采用简洁的暗蓝洞窟背景，移除浮石、符文、建筑与多余光源，突出角色及双手法术。
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 320" width="128" height="320">
+  <defs>
+    <linearGradient id="dyed" x1="0" x2=".85" y1=".2" y2="1">
+      <stop stop-color="#831d24"/>
+      <stop offset=".57" stop-color="#b32a22"/>
+      <stop offset="1" stop-color="#da4927"/>
+    </linearGradient>
+    <linearGradient id="thread" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#ffe097"/>
+      <stop offset=".6" stop-color="#f7a442"/>
+      <stop offset="1" stop-color="#c6702c"/>
+    </linearGradient>
+    <path id="wing" d="M59 123Q38 121 12 85Q10 109 28 124L18 121Q22 136 42 141L31 143Q40 153 53 149L60 140L38 119L59 133Z"/>
+  </defs>
+  <path fill="url(#dyed)" d="M1 0H127V320L64 273L1 320Z"/>
+  <path d="M5 0V311L64 266L123 311V0M1 12H127" fill="none" stroke="#e49843" stroke-width="7"/>
+  <path fill="none" stroke="#e79c47" stroke-width="2" d="M12 0V296L64 256L116 296V0M2 21H125"/>
+  <g fill="url(#thread)">
+    <use href="#wing"/>
+    <use href="#wing" transform="translate(128) scale(-1 1)"/>
+    <path d="M64 82L72 110L64 124L56 110ZM64 122L77 146L64 175L51 146ZM64 173L70 184L64 207L58 184ZM57 157L38 164L52 169ZM71 157L90 164L76 169Z"/>
+  </g>
+  <path fill="#922122" d="M64 132L70 146L64 159L58 146Z"/>
+</svg>

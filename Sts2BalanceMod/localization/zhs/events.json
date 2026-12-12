@@ -164,6 +164,7 @@
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FIGHT_AGAIN.description": "迎战头目与地精大块头。\n获得 [gold]100 金币[/gold]、[gold]1 件稀有遗物[/gold]、[gold]1 件罕见遗物[/gold] 和卡牌奖励。",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FLEE.title": "懦弱",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FLEE.description": "趁乱逃出竞技场。（没有奖励）",
+  "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_SECOND.description": "最后一名对手轰然倒地。\n整座竞技场都在高呼你的名字！\n\n你穿过漫天的 [gold]金币[/gold] 和彩纸，昂首走出大门。",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.FLEE.description": "你从墙上的裂缝溜了出去，逃离了竞技场。身后观众失望与愤怒的嘘声渐渐远去。",
   "STS2_BALANCE_MOD_EVENT_DEAD_ADVENTURER.title": "冒险者尸体",
   "STS2_BALANCE_MOD_EVENT_DEAD_ADVENTURER.pages.INITIAL.description.SENTRIES": "你发现一具[red]死去的冒险者[/red]倒在地上。\n他身旁散落着微光的机械残骸，似乎还潜藏着什么……",

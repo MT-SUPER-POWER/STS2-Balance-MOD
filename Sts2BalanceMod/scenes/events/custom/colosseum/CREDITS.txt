@@ -1,0 +1,19 @@
+Arena crowd recordings
+
+“Free Crowd Cheering Sounds” by Gregor Quendel
+https://opengameart.org/content/free-crowd-cheering-sounds
+https://www.gregorquendel.com
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+stands.ogg uses track 10, Ambience, trimmed and crossfaded for looping.
+ovation.ogg uses track 04, Strong cheering II (Short), trimmed and faded.
+triumph.ogg layers tracks 03 and 04, Strong cheering I and II (Short).
+Excerpts are filtered, resampled to 32 kHz and encoded as Ogg Vorbis.
+
+“crowd booing” by HowardV
+https://freesound.org/people/HowardV/sounds/264378/
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+jeers.ogg layers excerpts with pitch, timing, stereo and room echo adjustments.

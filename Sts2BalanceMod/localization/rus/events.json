@@ -164,6 +164,7 @@
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FIGHT_AGAIN.description": "Сразиться с Надсмотрщиком и Знатным гоблином.\nНаграда: [gold]100 Золота[/gold], [gold]1 Редкая реликвия[/gold], [gold]1 Необычная реликвия[/gold] и карта.",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FLEE.title": "Трус",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_FIRST.options.FLEE.description": "Сбежать из Колизея. (Без наград)",
+  "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.POST_SECOND.description": "Последний противник падает на песок.\nВся арена скандирует твоё имя!\n\nГордо подняв голову, ты выходишь за ворота под дождём из [gold]золотых монет[/gold] и конфетти.",
   "STS2_BALANCE_MOD_EVENT_COLOSSEUM.pages.FLEE.description": "Вы проскальзываете сквозь трещину в стене и выбираетесь на городские улицы. Рев толпы затихает позади вас.",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.options.TRIBUTE_ROMEO.title": "Помянуть Ромео",
   "STS2_BALANCE_MOD_EVENT_TOMB_OF_LORD_RED_MASK.pages.INITIAL.options.TRIBUTE_ROMEO.description": "Получить [gold]{Gold}[/gold] золота.",

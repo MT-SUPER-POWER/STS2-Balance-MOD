@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/vfx.gd" id="1_vfx"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="2_fit"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/Colosseum.png" id="3_arena"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/sunlight.gdshader" id="4_sun"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/standards.gd" id="5_flags"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/portcullis.gdshader" id="6_gate"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/crowd.gd" id="7_crowd"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/celebration.gd" id="8_paper"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/shade.gdshader" id="9_shade"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/stands.ogg" id="10_amb"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/ovation.ogg" id="11_win"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/jeers.ogg" id="12_jeers"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/triumph.ogg" id="13_triumph"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/colosseum/ground_dust.gdshader" id="14_sand"]
+
+[sub_resource type="FastNoiseLite" id="CloudNoise"]
+frequency = 0.014
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Clouds"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("CloudNoise")
+
+[sub_resource type="ShaderMaterial" id="Sun"]
+shader = ExtResource("4_sun")
+shader_parameter/clouds = SubResource("Clouds")
+
+[sub_resource type="ShaderMaterial" id="Gate"]
+shader = ExtResource("6_gate")
+
+[sub_resource type="ShaderMaterial" id="Shadow"]
+shader = ExtResource("9_shade")
+
+[sub_resource type="ShaderMaterial" id="Sand"]
+shader = ExtResource("14_sand")
+shader_parameter/noise_map = SubResource("Clouds")
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="DustColor"]
+offsets = PackedFloat32Array(0, 0.2, 0.55, 1)
+colors = PackedColorArray(1, 0.98, 0.78, 1, 1, 0.87, 0.48, 0.89, 1, 0.57, 0.12, 0.24, 1, 0.31, 0.04, 0)
+
+[sub_resource type="GradientTexture2D" id="Grain"]
+gradient = SubResource("DustColor")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.17, 0.62, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.97, 1, 0.88, 0.74, 0.78, 1, 0.69, 0.3, 0)
+
+[sub_resource type="GradientTexture1D" id="Lifetime"]
+gradient = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="Wind"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(585, 305, 0)
+direction = Vector3(0.96, -0.31, 0)
+spread = 31.0
+initial_velocity_min = 9.0
+initial_velocity_max = 40.0
+gravity = Vector3(0, -1.4, 0)
+scale_min = 0.1
+scale_max = 0.41
+color_ramp = SubResource("Lifetime")
+
+[node name="ColosseumAtmosphere" type="Node2D"]
+script = ExtResource("1_vfx")
+
+[node name="Illustration" type="Control" parent="."]
+clip_contents = true
+offset_right = 1671.0
+offset_bottom = 941.0
+mouse_filter = 2
+script = ExtResource("2_fit")
+
+[node name="Sunlight" type="Sprite2D" parent="Illustration"]
+material = SubResource("Sun")
+texture = ExtResource("3_arena")
+centered = false
+
+[node name="Portcullis" type="ColorRect" parent="Illustration"]
+material = SubResource("Gate")
+offset_left = 538.0
+offset_top = 653.0
+offset_right = 602.0
+offset_bottom = 727.0
+mouse_filter = 2
+
+[node name="Crowd" type="Node2D" parent="Illustration"]
+modulate = Color(1, 1, 1, 0.65)
+script = ExtResource("7_crowd")
+
+[node name="Standards" type="Node2D" parent="Illustration"]
+script = ExtResource("5_flags")
+
+[node name="GroundDust" type="Sprite2D" parent="Illustration"]
+material = SubResource("Sand")
+position = Vector2(112, 710)
+texture = ExtResource("3_arena")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 710, 972, 146)
+
+[node name="Dust" type="GPUParticles2D" parent="Illustration"]
+material = SubResource("Add")
+position = Vector2(495, 524)
+amount = 226
+amount_ratio = 0.14
+lifetime = 3.35
+preprocess = 3.2
+randomness = 0.4
+visibility_rect = Rect2(-650, -760, 1660, 1400)
+process_material = SubResource("Wind")
+texture = SubResource("Grain")
+
+[node name="Celebration" type="Node2D" parent="Illustration"]
+script = ExtResource("8_paper")
+
+[node name="CaptionShadow" type="ColorRect" parent="Illustration"]
+material = SubResource("Shadow")
+offset_right = 1671.0
+offset_bottom = 941.0
+mouse_filter = 2
+
+[node name="Stands" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_amb")
+
+[node name="Ovation" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_win")
+
+[node name="Jeers" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_jeers")
+
+[node name="Triumph" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_triumph")
