@@ -83,6 +83,12 @@ Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本
 
 祭坛正面的面具单独成层。编辑器用仓库中的图标定位，运行时从游戏资源包加载正式版红面具，水平翻转后由祭火照亮。罗密欧分支与心灵绽放共用[金币雨](../Sts2BalanceMod/scenes/events/gold_rain.gd)，只在实际入账时落币，收钱声只播一次。熔岩声改编自 craigsmith 的 [S32-15 Scifi lava bubbling](https://freesound.org/people/craigsmith/sounds/675729/)（CC0），截取两段混合为 24 秒循环，详见[音频来源](../Sts2BalanceMod/scenes/events/custom/tomb_of_lord_red_mask/CREDITS.txt)。
 
+### 增益研究者
+
+打开 [augmenter.tscn](../Sts2BalanceMod/scenes/events/custom/augmenter/augmenter.tscn) 按 **F6**。按 **1** 看 J.A.X. 入牌，按 **2** 进入选牌界面，点击两张不同的牌查看变化。再次点击第一张牌可取消选择。按 **3** 查看突变剂，**K** 切换变化选项的锁定状态，**L** 查看图层，**R** 在选项页或结算页重来。
+
+预览用固定样例牌演示变化，不读写存档。游戏中仍由 `CardSelectCmd.FromDeckForTransformation` 选择真实牌组中的牌，沿用原有的随机变化和奖励规则。针筒气泡和炼药炉使用原图坐标，药液声从本机游戏包加载。
+
 ### 冒险者尸体
 
 在 Godot 打开 [dead_adventurer.tscn](../Sts2BalanceMod/scenes/events/custom/dead_adventurer/dead_adventurer.tscn) 后按 **F6**。预览从「搜查 / 离开」开始，鼠标移到搜查按钮或地面可查看探照光。按 **1 / 2** 选择，**E** 切换敌人，**P** 切换第三次惊醒、搜完三次、立即惊醒或随机，**A** 切换初始概率，**R** 重来。空格对比原图，**Tab** 显隐界面，**M** 静音。首轮预览按金币、遗物、惊醒的顺序演示，遗物以日晷为例。预览不会结算奖励或修改存档。
@@ -93,7 +99,7 @@ Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本
 
 ## 事件配图
 
-改造师（Jax）采用用户最终指定的图片，母版、预览与游戏资源直接复制同一原图，不再重画、缩放或裁切；该图不套用下述尺寸规范化流程。
+增益研究者（J.A.X.）的母版、预览和游戏资源共用同一张 1828×860 原图。批量生成时保留原图，运行时用暗部和烟雾填补画面边缘。
 
 诅咒书本、大图书馆、神圣泉水、心灵绽放和红面具大人之墓的母版已扩展为 1672×941。默认批量生成时直接保留原图，避免重新裁切后特效错位。
 

@@ -166,6 +166,7 @@ def process_image(
     """
     # 自定义场景的特效使用扩图后的像素坐标，批量生成时保留整个画面。
     if out.name in {
+        "Augmenter.png",
         "TheLibrary.png",
         "CursedTome.png",
         "MindBloom.png",

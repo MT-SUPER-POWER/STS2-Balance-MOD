@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_layout"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/augmenter/preview/interaction.gd" id="2_preview"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/Augmenter.png" id="3_art"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/augmenter/vfx.tscn" id="4_fx"]
+
+[node name="Augmenter" instance=ExtResource("1_layout")]
+script = ExtResource("2_preview")
+event_id = "AUGMENTER"
+
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = ExtResource("3_art")
+
+[node name="Laboratory" parent="DefaultEventLayout/Portrait" index="0" instance=ExtResource("4_fx")]
+position = Vector2(268, 49)
+
+[node name="Title" parent="DefaultEventLayout/VBoxContainer" index="0"]
+text = "增益研究者"
+
+[node name="EventDescription" parent="DefaultEventLayout/VBoxContainer" index="1"]
+text = "一个戴着眼罩、笑容可疑的男人
+向你兜售危险的实验。
+“想不想试试能让你变强的东西？”"
+
+[editable path="DefaultEventLayout/Portrait/Laboratory"]

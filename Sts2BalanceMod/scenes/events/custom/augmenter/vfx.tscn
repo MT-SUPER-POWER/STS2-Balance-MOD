@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/augmenter/vfx.gd" id="1_lab"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="2_layout"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/Augmenter.png" id="3_art"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/augmenter/reaction.gd" id="4_reaction"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/augmenter/laboratory.gdshader" id="5_light"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/augmenter/serum.gdshader" id="serum"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/augmenter/distiller.gdshader" id="distiller"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/augmenter/vapour.gdshader" id="vapour"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.017
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="Flow"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="Room"]
+shader = ExtResource("5_light")
+shader_parameter/turbulence = SubResource("Flow")
+
+[sub_resource type="ShaderMaterial" id="M_serum"]
+shader = ExtResource("serum")
+
+[sub_resource type="ShaderMaterial" id="M_distiller"]
+shader = ExtResource("distiller")
+shader_parameter/turbulence = SubResource("Flow")
+
+[sub_resource type="ShaderMaterial" id="M_vapour"]
+shader = ExtResource("vapour")
+shader_parameter/turbulence = SubResource("Flow")
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Falloff"]
+offsets = PackedFloat32Array(0, 0.1, 0.28, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.77, 1, 1, 1, 0.30, 1, 1, 1, 0.073, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo"]
+gradient = SubResource("Falloff")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Life"]
+offsets = PackedFloat32Array(0, 0.23, 0.64, 1)
+colors = PackedColorArray(1, 0.19, 0, 0, 1, 0.57, 0.23, 0.79, 1, 0.35, 0.1, 0.52, 1, 0.22, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="Ember"]
+gradient = SubResource("Life")
+
+[sub_resource type="ParticleProcessMaterial" id="Draft"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(78, 53, 0)
+direction = Vector3(0.29, -1, 0)
+spread = 26.0
+initial_velocity_min = 20.0
+initial_velocity_max = 71.0
+gravity = Vector3(3.0, -3.0, 0)
+tangential_accel_min = -6.0
+tangential_accel_max = 7.0
+scale_min = 0.065
+scale_max = 0.194
+color_ramp = SubResource("Ember")
+
+[node name="Laboratory" type="Node2D"]
+script = ExtResource("1_lab")
+
+[node name="Illustration" type="Control" parent="."]
+offset_right = 1828.0
+offset_bottom = 860.0
+mouse_filter = 2
+script = ExtResource("2_layout")
+
+[node name="Firelight" type="Sprite2D" parent="Illustration"]
+material = SubResource("Room")
+texture = ExtResource("3_art")
+centered = false
+
+[node name="Serum" type="ColorRect" parent="Illustration"]
+material = SubResource("M_serum")
+offset_left = 268.0
+offset_top = 192.0
+offset_right = 508.0
+offset_bottom = 504.0
+mouse_filter = 2
+
+[node name="Distiller" type="ColorRect" parent="Illustration"]
+material = SubResource("M_distiller")
+offset_left = 618.0
+offset_top = 205.0
+offset_right = 853.0
+offset_bottom = 524.0
+mouse_filter = 2
+
+[node name="Vapour" type="ColorRect" parent="Illustration"]
+material = SubResource("M_vapour")
+offset_left = -530.0
+offset_top = -368.0
+offset_right = 2358.0
+offset_bottom = 1228.0
+mouse_filter = 2
+
+[node name="Motes" type="GPUParticles2D" parent="Illustration"]
+position = Vector2(769, 468)
+amount = 71
+lifetime = 5.4
+preprocess = 5.4
+randomness = 0.8
+visibility_rect = Rect2(-260, -510, 630, 680)
+material = SubResource("Add")
+process_material = SubResource("Draft")
+texture = SubResource("Halo")
+
+[node name="Reaction" type="Node2D" parent="Illustration"]
+material = SubResource("Add")
+script = ExtResource("4_reaction")
+glow = SubResource("Halo")
+
+[node name="Simmer" type="AudioStreamPlayer" parent="."]
+
+[node name="Experiment" type="AudioStreamPlayer" parent="."]

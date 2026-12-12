@@ -6,7 +6,7 @@ const SCRIPTS := [
 ]
 
 # Fixed examples with plain descriptions, independent of the actual reward RNG.
-const FRAMES := {"ironclad":"red", "silent":"green", "defect":"blue", "necrobinder":"pink", "regent":"orange"}
+const FRAMES := {"ironclad":"red", "silent":"green", "defect":"blue", "necrobinder":"pink", "regent":"orange", "colorless":"colorless"}
 const EXAMPLES := [
 	["ironclad", "barricade", 3, "power", "rare"],
 	["silent", "calculated_gamble", 0, "skill", "uncommon"],
@@ -31,7 +31,7 @@ const EXAMPLES := [
 ]
 
 
-static func display_card(card: Control, data: Array, text: Dictionary, regular: Font, bold: Font, format_text: Callable) -> void:
+static func display_card(card: Control, data: Array, text: Dictionary, regular: Font, bold: Font, format_text: Callable, portrait: Texture2D = null) -> void:
 	var pool: String = data[0]
 	var id: String = data[1]
 	var type: String = data[3]
@@ -47,7 +47,7 @@ static func display_card(card: Control, data: Array, text: Dictionary, regular: 
 	border.texture = load("res://images/atlases/ui_atlas.sprites/card/card_portrait_border_%s_s.tres" % type)
 	border.material = banner
 	card.get_node("%TitleBanner").material = banner
-	card.get_node("%Portrait").texture = load("res://images/atlases/card_atlas.sprites/%s/%s.tres" % [pool, id])
+	card.get_node("%Portrait").texture = portrait if portrait else load("res://images/atlases/card_atlas.sprites/%s/%s.tres" % [pool, id])
 	card.get_node("%EnergyIcon").texture = load("res://images/packed/common_ui/card/energy_%s.png" % pool)
 	card.get_node("%EnergyLabel").text = str(data[2])
 	card.get_node("%EnergyLabel").add_theme_color_override("font_color", Color("fff6e2"))
