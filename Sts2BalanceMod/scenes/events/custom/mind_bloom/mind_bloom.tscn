@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_layout"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/preview/interaction.gd" id="2_preview"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/MindBloom.png" id="3_art"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/vfx.tscn" id="4_fx"]
+
+[node name="MindBloom" instance=ExtResource("1_layout")]
+script = ExtResource("2_preview")
+event_id = "MIND_BLOOM"
+
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = ExtResource("3_art")
+
+[node name="BloomAtmosphere" parent="DefaultEventLayout/Portrait" index="0" instance=ExtResource("4_fx")]
+position = Vector2(268, 49)
+
+[node name="Title" parent="DefaultEventLayout/VBoxContainer" index="0"]
+text = "心灵绽放"
+
+[node name="EventDescription" parent="DefaultEventLayout/VBoxContainer" index="1"]
+text = "你的思维突然与高塔深处的某种存在相连。
+无数选择在脑海中盛开。"
+
+[editable path="DefaultEventLayout/Portrait/BloomAtmosphere"]

@@ -57,11 +57,21 @@
 
 [Blender 源文件](../Assets/events/cursed_tome/Grimoire.blend) 保留独立的封面、书脊、纸叠和翻页网格。[Godot 书本场景](../Sts2BalanceMod/scenes/events/custom/cursed_tome/models/lectern.tscn) 通过 `Rig` 调整整本书相对承台的俯仰角。修改角度时保持靠近玩家的书口贴台，并核对[符文紫气](../Sts2BalanceMod/scenes/events/custom/cursed_tome/miasma.gdshader)是否贴合字迹。
 
+### 心灵绽放
+
+打开 [custom/mind_bloom/mind_bloom.tscn](../Sts2BalanceMod/scenes/events/custom/mind_bloom/mind_bloom.tscn) 后按 **F6**。点击选项或按 **1 / 2 / 3** 选择，按 **H** 在「我即富足」和「我即健康」之间切换，按 **L** 查看图层，按 **R** 重来。预览跳过战斗，第一战后显示「继续深入」和「就此醒来」，第二战入场动画结束后回到开头。
+
+游戏内由 `MindBloom.OnRoomEnter` 为首次进入和第一战返回设置不同的火光。各选项只触发本地演出，战斗切换和奖励发放无需等待动画。换图时核对[火焰着色器](../Sts2BalanceMod/scenes/events/custom/mind_bloom/vision.gdshader)中的人脸范围、眉心印记和骷髅眼窝的位置。
+
+「我即富足」实际入账后，原版宝箱的 12 帧翻转金币从画面上方落下。普通速度下持续约 4 秒，`PlayerCmd.GainGold` 播放入账声，随后两次较轻的落币声逐渐收尾。快速模式缩短动画并省去中间一声。重来会清除金币并停止后续音效。
+
+Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本机游戏目录加载 FMOD，复用游戏的三档金币音效。仅通过文件选择器挂载 PCK 时可以看金币雨，试听收钱声需要配置游戏目录。
+
 ## 事件配图
 
 改造师（Jax）采用用户最终指定的图片，母版、预览与游戏资源直接复制同一原图，不再重画、缩放或裁切；该图不套用下述尺寸规范化流程。
 
-诅咒书本、大图书馆和神圣泉水的母版已扩展为 1672×941。默认批量生成时直接保留原图，避免重新裁切后特效错位。
+诅咒书本、大图书馆、神圣泉水和心灵绽放的母版已扩展为 1672×941。默认批量生成时直接保留原图，避免重新裁切后特效错位。
 
 竞技场右侧前景观众采用局部入画的蓝色兜帽与连贯侧脸；底部观众通过排座、遮挡和大小递减表现远近关系。
 
@@ -110,7 +120,7 @@
 | <img src="../Assets/events/augmenter.png" width="120"> | **增益研究者 [Augmenter]**<br>`Augmenter` | Act 2，且所有玩家牌组中可移除牌 ≥ 2 张 | • **【试一下 J.A.X.】**：将 J.A.X. 卡牌加入牌组。<br>• **【当实验对象】**：变化 2 张牌。<br>• **【喝突变剂】**：获得 <img src="../Assets/relics/mutagenic_strength.png" width="18" height="18"> **突变之力** 遗物。 |
 | <img src="../Assets/events/the_divine_fountain.png" width="120"> | **神圣泉水 [The Divine Fountain]**<br>`TheDivineFountain` | 所有玩家牌组中存在可移除的诅咒牌 | • **【喝水】**：移除牌组中的**所有诅咒牌**（已删除了原版的伤害副作用）。<br>• **【离开】**：直接走开。 |
 | <img src="../Assets/events/cleric.png" width="120"> | **牧师 [Cleric]**<br>`Cleric` | 所有玩家金币 ≥ 35 | • **【治疗】**：失去 35 金币，回复 25% 最大生命值。<br>• **【净化】**：失去 75 金币，移除 1 张牌。<br>• **【离开】**：不接受服务走开。 |
-| <img src="../Assets/events/mind_bloom.png" width="120"> | **心灵绽放 [Mind Bloom]**<br>`MindBloom` | Act 3 | • **【我即战争】**：与第一幕 Boss 战斗，胜获得 50 金 + 稀有遗物；战胜后可选择 **【继续深入】** 接受随机二战遭遇（守护者/六火亡魂/史莱姆老大 + 随机强化），胜额外得 100 金 + 稀有遗物 + 罕见遗物。<br>• **【我即清醒】**：升级牌组中所有牌，并获得 <img src="../Assets/relics/mark_of_the_bloom.png" width="18" height="18"> **绽放印记**。<br>• **【我即富足】**：（层数 < 41，多人 < 38）获得 999 金币，牌组加入 2 张「凡庸」。 |
+| <img src="../Assets/events/mind_bloom.png" width="120"> | **心灵绽放 [Mind Bloom]**<br>`MindBloom` | Act 3 | • **【我即战争】**：与第一幕 Boss 战斗，胜获得 50 金 + 稀有遗物；战胜后可选择 **【继续深入】** 接受随机二战遭遇（守护者/六火亡魂/史莱姆老大 + 随机强化），胜额外得 100 金 + 稀有遗物 + 罕见遗物。<br>• **【我即清醒】**：升级牌组中所有牌，并获得 <img src="../Assets/relics/mark_of_the_bloom.png" width="18" height="18"> **绽放印记**。<br>• **【我即富足】**：（层数 < 41，多人 < 38）获得 999 金币，牌组加入 2 张「凡庸」。<br>• **【我即健康】**：其余楼层替代「我即富足」，回满生命并加入 1 张「疑虑」。 |
 | <img src="../Assets/events/wheel_of_change.png" width="120"> | **大转盘 [Wheel of Change]**<br>`WheelOfChange` | 无 | 旋转随机转盘：<br>• 金币 (+100~300)<br>• 随机遗物<br>• 恢复全部生命<br>• 获得诅咒「腐朽」<br>• 移除 1 张牌<br>• 受到伤害 |
 | <img src="../Assets/events/tomb_of_lord_red_mask.png" width="120"> | **红面具大人之墓 [Tomb of Lord Red Mask]**<br>`TombOfLordRedMask` | Act 3，且持有红面具 | • **【缅怀罗密欧】**：获得 222 金币。<br>• **【缅怀点点】**：获得 <img src="../Assets/relics/pointys_twin_blades.png" width="18" height="18" valign="middle"> **点点的双刺**（第 1 回合将 2 张具备保留且能施加虚弱的小刀+加入手牌）。<br>• **【缅怀熊】**：获得 <img src="../Assets/relics/bears_pelt.png" width="18" height="18" valign="middle"> **熊的皮甲**（拾起时获得 8 点最大生命；第 1 回合获得 10 点格挡，并对所有敌人施加 1 层虚弱）。<br>• **【离开】**：不打扰昔日同伴的安息。 |
 | <img src="../Assets/events/the_library.png" width="120"> | **大图书馆 [The Library]**<br>`TheLibrary` | Act 3 | • **【阅读】**：从 20 张跨职业卡牌中选择 1 张加入牌组。<br>• **【睡觉】**：回复 33% 最大生命值。 |

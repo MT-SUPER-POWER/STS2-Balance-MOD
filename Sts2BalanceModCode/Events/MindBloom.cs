@@ -13,6 +13,8 @@ using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Runs.History;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
 using Sts2BalanceMod.Sts2BalanceModCode.Encounters;
 using Sts2BalanceMod.Sts2BalanceModCode.Relics;
@@ -39,7 +41,32 @@ public sealed class MindBloom : BalanceEventTemplate
     new GoldVar(_goldRewardAmount),
     ];
 
-  public override void OnRoomEnter() => NeedsReplayInitialization = false;
+  public override EventAssetProfile AssetProfile => base.AssetProfile with
+  {
+    VfxScenePath = ModAssetPaths.EventVfx("mind_bloom"),
+  };
+
+  private Godot.Node2D? BloomScene => Node?.GetNodeOrNull<Godot.Node2D>("%Portrait/BloomAtmosphere");
+
+  public override void OnRoomEnter()
+  {
+    NeedsReplayInitialization = false;
+    // NEventLayout 首次进入和第一战返回时都会在挂载特效后调用这里。
+    BloomScene?.Connect("gold_chime", Godot.Callable.From<int, float>((size, gain) =>
+      SfxCmd.Play(size == 2 ? PlayerCmd.goldMediumSfx : PlayerCmd.goldSmallSfx, gain)));
+    ShowVision(HasCompletedFirstFight() ? "POST_FIRST" : "INITIAL");
+  }
+
+  private void ShowVision(string choice)
+  {
+    // 共享事件只在本地布局播放，不让动画阻塞战斗同步。
+    if (BloomScene is not { } scene)
+      return;
+
+    var save = SaveManager.Instance;
+    float volume = save.SettingsSave.VolumeMaster * save.SettingsSave.VolumeSfx;
+    scene.Call("show_vision", choice, volume * volume, save.PrefsSave.FastMode != FastModeType.Normal);
+  }
 
   public override bool IsAllowed(IRunState runState) => runState.CurrentActIndex == 2;
 
@@ -109,6 +136,7 @@ public sealed class MindBloom : BalanceEventTemplate
         ];
 
     // 先写入战后页面；第一战奖励结算后 EventRoom.Resume 会重建该页面。
+    ShowVision("FIGHT");
     SetEventState(PageDescription("POST_FIRST"), GeneratePostFirstOptions());
     EnterCombatWithoutExitingEvent(mindBloomEncounter, rewards, true);
     return Task.CompletedTask;
@@ -144,6 +172,7 @@ public sealed class MindBloom : BalanceEventTemplate
       return Task.CompletedTask;
     }
 
+    ShowVision("CONTINUE_FIGHT");
     NeedsReplayInitialization = true;
     EnterCombatWithoutExitingEvent(plan.Encounter, plan.Rewards, false);
     return Task.CompletedTask;
@@ -151,6 +180,7 @@ public sealed class MindBloom : BalanceEventTemplate
 
   private Task LeaveAfterFirstFight()
   {
+    ShowVision("LEAVE_AFTER_FIRST");
     SetEventFinished(PageDescription("LEAVE_AFTER_FIRST"));
     return Task.CompletedTask;
   }
@@ -173,6 +203,7 @@ public sealed class MindBloom : BalanceEventTemplate
     if (owner == null)
       return;
 
+    ShowVision("UPGRADE");
     foreach (CardModel card in PileType.Deck.GetPile(owner).Cards)
     {
       if (card.IsUpgradable)
@@ -189,7 +220,11 @@ public sealed class MindBloom : BalanceEventTemplate
     if (owner == null)
       return;
 
+    int previousGold = owner.Gold;
     await PlayerCmd.GainGold(_goldRewardAmount, owner);
+    if (owner.Gold > previousGold)
+      ShowVision("GOLD");
+
     for (int i = 0; i < 2; i++)
     {
       CardModel card = owner.RunState.CreateCard(ModelDb.Card<Normality>(), owner);
@@ -207,6 +242,7 @@ public sealed class MindBloom : BalanceEventTemplate
     if (owner?.Creature == null)
       return;
 
+    ShowVision("HEAL");
     await CreatureCmd.Heal(owner.Creature, owner.Creature.MaxHp);
     CardModel card = owner.RunState.CreateCard(ModelDb.Card<Doubt>(), owner);
     CardPileAddResult result = await CardPileCmd.Add(card, PileType.Deck);

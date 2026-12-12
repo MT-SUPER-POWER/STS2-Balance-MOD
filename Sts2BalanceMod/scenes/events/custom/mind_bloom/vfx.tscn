@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/vfx.gd" id="1_bloom"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="2_fit"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/events/MindBloom.png" id="3_art"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/vision.gdshader" id="4_vision"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/embers.gd" id="5_ash"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/images/relics/big/MarkOfTheBloom.png" id="6_mark"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/wind.ogg" id="7_wind"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/bloom.ogg" id="8_chime"]
+[ext_resource type="AudioStream" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/rush.ogg" id="9_rush"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/mind_bloom/gold_rain.gd" id="10_rain"]
+
+[sub_resource type="FastNoiseLite" id="Cloud"]
+frequency = 0.016
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Flow"]
+width = 384
+height = 384
+seamless = true
+noise = SubResource("Cloud")
+
+[sub_resource type="ShaderMaterial" id="Heat"]
+shader = ExtResource("4_vision")
+shader_parameter/billows = SubResource("Flow")
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Falloff"]
+offsets = PackedFloat32Array(0, 0.12, 0.35, 0.72, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.81, 1, 1, 1, 0.32, 1, 1, 1, 0.05, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo"]
+gradient = SubResource("Falloff")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="BloomAtmosphere" type="Node2D"]
+script = ExtResource("1_bloom")
+halo = SubResource("Halo")
+
+[node name="Illustration" type="Control" parent="."]
+offset_right = 1672.0
+offset_bottom = 941.0
+clip_contents = true
+mouse_filter = 2
+script = ExtResource("2_fit")
+
+[node name="Firelight" type="Sprite2D" parent="Illustration"]
+material = SubResource("Heat")
+texture = ExtResource("3_art")
+centered = false
+
+[node name="Whispers" type="Node2D" parent="Illustration"]
+material = SubResource("Add")
+
+[node name="Sparks" type="Node2D" parent="Illustration"]
+material = SubResource("Add")
+script = ExtResource("5_ash")
+halo = SubResource("Halo")
+
+[node name="MarkOfTheBloom" type="Sprite2D" parent="Illustration"]
+visible = false
+position = Vector2(474, 477)
+scale = Vector2(0.15, 0.15)
+material = SubResource("Add")
+texture = ExtResource("6_mark")
+
+[node name="Embers" type="Node2D" parent="Illustration"]
+script = ExtResource("5_ash")
+foreground = true
+halo = SubResource("Halo")
+
+[node name="Gold" type="Node2D" parent="Illustration"]
+script = ExtResource("10_rain")
+halo = SubResource("Halo")
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_wind")
+
+[node name="Resonance" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_chime")
+
+[node name="Rush" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_rush")
