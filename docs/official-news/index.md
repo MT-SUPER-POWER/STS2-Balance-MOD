@@ -2,6 +2,9 @@
 
 | 日期 | 版本号 | 标题 | 档案链接 |
 | :-- | :-- | :-- | :-- |
+| 2026-12-11 | v0.115.0 | Beta Patch Notes - v0.115.0 | [查看原文](./2026-12-11-beta-patch-notes-v0-115-0/original.md) |
+| 2026-12-01 | - | The Neowsletter - November 2026 | [查看原文](./2026-12-01-the-neowsletter-november-2026/original.md) |
+| 2026-11-26 | - | Slay the Spire 2: For Your Consideration | [查看原文](./2026-11-26-slay-the-spire-2-for-your-consideration/original.md) |
 | 2026-11-25 | v0.114.0 | Beta Patch Notes - v0.114.0 | [查看原文](./2026-11-25-beta-patch-notes-v0-114-0/original.md) |
 | 2026-11-17 | v0.111.1 | Major Update #3 - v0.111.1 | [查看原文](./2026-11-17-major-update-3-v0-111-1/original.md) |
 | 2026-11-14 | v0.113.1 | Beta Hotfix Patch Notes - v0.113.1 | [查看原文](./2026-11-14-beta-hotfix-patch-notes-v0-113-1/original.md) |
