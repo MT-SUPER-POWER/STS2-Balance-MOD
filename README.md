@@ -93,6 +93,8 @@ v0.5.8 修复了面具强盗、心灵绽放等事件战斗缺失的动画资源�
 
 [「呼唤」独立预览](Sts2BalanceMod/scenes/cards/preview/beckon.tscn)中，灵魂异鱼的眼睛会追视鼠标。左键模拟打出，右键模拟将牌留到回合结束。
 
+[「女巫形态」特效预览](Sts2BalanceMod/scenes/cards/preview/witch_form/witch_form.tscn)可在 Godot 中按 F6 运行。三只缝口幽灵环绕角色，按 M 切换多段攻击，点击抽牌堆查看翻牌入手。左右拖动调整角度，按 T 对照卡图。特效尚未接入游戏。
+
 | 卡牌 | 角色 | 类型 | 稀有度 | 原版 | MOD 改后 |
 | --- | :-: | :-: | :-: | --- | --- |
 | **挽歌 [Dirge]** | <img src="Assets/profile/necrobinder.png" width="22" height="22" title="死灵缚者 (Necrobinder)"> | 技能 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 升级后召唤次数 +1，消耗，灵魂+ | 升级后**额外追加保留词条** |

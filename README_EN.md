@@ -84,6 +84,8 @@ Open the [animated border preview](Sts2BalanceMod/scenes/cards/preview/card_bord
 
 In the [Beckon preview](Sts2BalanceMod/scenes/cards/preview/beckon.tscn), the Soul Fysh's eye follows your cursor. Left-click to simulate playing the card, or right-click to end the turn with it in hand.
 
+Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/witch_form/witch_form.tscn). Press M to cycle through multi-hit attacks or click the draw pile to watch the spirits bring a card into your hand. Drag horizontally to adjust their orbit or press T to compare them with the card art. The effect is still in preview.
+
 | Card | Character | Type | Rarity | Vanilla | MOD Rework |
 | --- | :-: | :-: | :-: | --- | --- |
 | **Dirge** | <img src="Assets/profile/necrobinder.png" width="22" height="22" title="Necrobinder"> | Skill | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="Uncommon"> | Upgraded: Summon +1, Exhaust, Soul+ | Upgraded: **Gains Retain keyword** |
