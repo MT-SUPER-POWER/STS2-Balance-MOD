@@ -25,7 +25,7 @@ internal static class BalanceContent
     ["Jax"] = "E07", ["MutagenicStrength"] = "E07", ["MarkOfTheBloom"] = "E09",
     ["Consume"] = "C34", ["Inserter"] = "R28", ["Fission"] = "C37",
     ["Bullseye"] = "C38", ["LockOnPower"] = "C38", ["Recursion"] = "C39",
-    ["EchoEnchantment"] = "E17"
+    ["EchoEnchantment"] = "E17", ["QuestionCard"] = "R31"
   };
 
   internal static void ValidateBindings(IReadOnlyDictionary<string, BalanceChange> catalog)

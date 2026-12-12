@@ -192,6 +192,8 @@
   "STS2BALANCEMOD.settings.change.R29.desc": "Каждая 5-я сыгранная карта стоит 0 (в оригинале ослаблено до 6-й)",
   "STS2BALANCEMOD.settings.change.R30.label": "Подтверждение Астролябии",
   "STS2BALANCEMOD.settings.change.R30.desc": "Ждёт подтверждения после преобразования и улучшения карт перед завершением и сохранением",
+  "STS2BALANCEMOD.settings.change.R31.label": "Карта с вопросом",
+  "STS2BALANCEMOD.settings.change.R31.desc": "Общая необычная реликвия; +1 дополнительная карта на выбор в будущих наградах",
   "STS2BALANCEMOD.settings.change.E01.label": "Снижение цен в «Паучьей медитации»",
   "STS2BALANCEMOD.settings.change.E01.desc": "Удаление карт за 100 / 200 золота и условия входа",
   "STS2BALANCEMOD.settings.change.E02.label": "Кнопка «Уйти» в «Грозе жуков»",

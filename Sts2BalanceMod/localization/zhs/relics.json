@@ -89,5 +89,8 @@
   "STS2_BALANCEMOD_BEARS_PELT.title": "熊的皮甲",
   "STS2_BALANCEMOD_BEARS_PELT.description": "拾起时，获得 [gold]{MaxHp}[/gold] 点最大生命值。在每场战斗的第 1 回合获得 [gold]{Block}[/gold] 点[gold]格挡[/gold]，并对所有敌人施加 [gold]{WeakPower}[/gold] 层[gold]虚弱[/gold]。",
   "STS2_BALANCEMOD_BEARS_PELT.flavor": "厚重而温暖的熊皮，曾为红面具盗贼团挡下了无数致命打击。",
+  "STS2_BALANCEMOD_QUESTION_CARD.title": "问号牌",
+  "STS2_BALANCEMOD_QUESTION_CARD.description": "在未来的卡牌奖励中，会有 [blue]{Cards}[/blue] 张额外的卡牌可供选择。",
+  "STS2_BALANCEMOD_QUESTION_CARD.flavor": "「选择多，则不受其乱。」——忽必烈大帝",
   "ASTROLABE.infoText": "这些卡牌已变化并升级。"
 }
