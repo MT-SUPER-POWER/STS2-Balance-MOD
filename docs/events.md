@@ -24,7 +24,11 @@
 
 在 Godot 中打开[请勿敲击](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/pearl_dive.tscn)，按 **F6** 试玩。**F1–F4** 切换四个本地模拟玩家，各自选择、开盘和结算。每人每场只能领取一次，点「离开」后切换到尚未离场的玩家，最后一人离开时关闭试玩。**R** 清空整场试玩，包括其他玩家的进度。试玩沿用本机游戏资源，删牌使用样例牌组，不联网、不写入存档。
 
-场景参考暗港「沉没雕像」的水面构图。[水纹着色器](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide.gdshader)负责浅滩光纹，[蚌群](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/colony.gd)让上下壳围绕同一处开合。游戏资源包提供棋盘贝壳、中毒和珍珠图标。
+场景设在退潮后的栈桥下。[木桩和横梁](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/jetty.svg)、[警告牌](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/warning.svg)与[泥滩](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/mudflat.svg)可在 Godot 中分层调整。按 **F6** 后，[栈桥脚本](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/wharf.gd)从本机游戏资源包加载暗港拱门与渔网，[水面着色器](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide.gdshader)在拱门下绘制倒影。
+
+[Blender 源文件](../Assets/events/pearl_dive/TideClam.blend)内嵌外壳和内壁贴图，时间线第 1、27、77 帧分别对应待机、咬合和露出黑珍珠。[巨蚌场景](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/clam.tscn)加载 [GLB](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide_clam.glb)，朝玩家偏右 16°，可在检查器中调整 `Facing`。下壳固定，上壳绕后缘开合。三只小蚌沿用手绘图层。
+
+模型的 `Paint` UV 对应[外壳](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shell_blue.png)和[内壁](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shell_lining.png)，`Growth` UV 让[分色着色器](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/valve.gdshader)沿九道褶绘制暗线和高光。重新导出时保留两组 UV、铰链原点和材质槽名称。按 **V** 对比[水雾](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shallows.gdshader)、[湿面反光](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/brine.gdshader)和动态水纹。
 
 - 岸边拾荒得 60 金币。下水后在 6×6 浅滩找出 29 只空蚌，每只值 5 金币，开局亮出的安全格也计入。左键开蚌，右键插旗或拔旗。数字表示相邻八格中的活蚌数，标齐后点击数字可连开，已经咬过人的蚌也计入。
 - 每次被咬为下场战斗累积 2 层中毒。随时可收手，第三次被咬自动上岸，保留已得金币和中毒。标错时一次连开最多挨一口。

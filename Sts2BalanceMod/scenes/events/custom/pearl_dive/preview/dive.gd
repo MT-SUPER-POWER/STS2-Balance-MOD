@@ -14,6 +14,7 @@ var choices: Array[Callable] = []
 var next_poison := 0
 var banked := 0
 var removed_card := ""
+@onready var wharf := $DefaultEventLayout/Portrait/LowTide/Illustration/Wharf
 @onready var colony := $DefaultEventLayout/Portrait/LowTide/Illustration/Colony
 
 func _ready() -> void:
@@ -26,6 +27,7 @@ func _ready() -> void:
 
 func prepare(ui: GameAssets, number: int, game_seed: int) -> void:
 	assets = ui
+	wharf.prepare()
 	colony.prepare()
 	slot = number
 	board_seed = game_seed
@@ -34,6 +36,8 @@ func prepare(ui: GameAssets, number: int, game_seed: int) -> void:
 	initial()
 
 func play_cue(cue: String) -> void:
+	if cue == "bite":
+		colony.snap()
 	if is_visible_in_tree():
 		get_parent().sound(cue)
 
@@ -147,8 +151,8 @@ func key_hint() -> String:
 func refresh() -> void:
 	if not is_visible_in_tree() or not assets.option_scene:
 		return
+	wharf.set_effects(animated, busy)
 	colony.animated = animated
 	colony.playing = busy
 	colony.modulate = Color("8799b9") if busy else Color.WHITE
-	effects.background.set_instance_shader_parameter("animated", animated)
-	get_window().title = "请勿敲击 · 玩家 %d   |   %s    F1–F4  切换玩家    R  重置试玩    M  %s    Esc  关闭" % [slot, key_hint(), "开启声音" if get_parent().muted else "静音"]
+	get_window().title = "请勿敲击 · 玩家 %d   |   %s    F1–F4  切换玩家    R  重置试玩    V  光效    M  %s    Esc  关闭" % [slot, key_hint(), "开启声音" if get_parent().muted else "静音"]

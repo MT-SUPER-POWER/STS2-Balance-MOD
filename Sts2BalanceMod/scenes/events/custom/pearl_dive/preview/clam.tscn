@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/clam.gd" id="1_clam"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/clam.gdshader" id="2_ink"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/nacre.gdshader" id="3_gem"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide_clam.glb" id="4_model"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shell_blue.png" id="5_outer"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shell_lining.png" id="6_inner"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/valve.gdshader" id="7_valve"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/brush.svg" id="8_brush"]
+
+[sub_resource type="ShaderMaterial" id="Ink"]
+shader = ExtResource("2_ink")
+
+[sub_resource type="ShaderMaterial" id="Nacre"]
+shader = ExtResource("3_gem")
+
+[sub_resource type="ShaderMaterial" id="Skin"]
+shader = ExtResource("7_valve")
+shader_parameter/part = 0
+shader_parameter/paint = ExtResource("5_outer")
+shader_parameter/cuts = ExtResource("8_brush")
+
+[sub_resource type="ShaderMaterial" id="Bowl"]
+shader = ExtResource("7_valve")
+shader_parameter/part = 1
+shader_parameter/paint = ExtResource("6_inner")
+
+[sub_resource type="ShaderMaterial" id="Seam"]
+shader = ExtResource("7_valve")
+shader_parameter/part = 2
+shader_parameter/paint = ExtResource("6_inner")
+
+[sub_resource type="ShaderMaterial" id="Ivory"]
+shader = ExtResource("7_valve")
+shader_parameter/part = 3
+
+[node name="GiantClam" type="SubViewportContainer"]
+material = SubResource("Ink")
+offset_right = 1184.0
+offset_bottom = 1184.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+script = ExtResource("1_clam")
+exterior = SubResource("Skin")
+lining = SubResource("Bowl")
+edge = SubResource("Seam")
+teeth = SubResource("Ivory")
+nacre = SubResource("Nacre")
+
+[node name="Stage" type="SubViewport" parent="."]
+handle_input_locally = false
+own_world_3d = true
+transparent_bg = true
+msaa_3d = 1
+size = Vector2i(1184,1184)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="Stage"]
+projection = 1
+position = Vector3(0, 358.125, 1040.07)
+rotation_degrees = Vector3(-19, 0, 0)
+size = 618.0
+far = 2600.0
+current = true
+
+[node name="Body" parent="Stage" instance=ExtResource("4_model")]
+position = Vector3(0, -29, 0)
+scale = Vector3(100, 100, 100)
