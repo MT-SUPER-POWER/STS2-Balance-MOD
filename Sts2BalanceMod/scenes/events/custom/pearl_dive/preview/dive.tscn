@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/default_event_layout.tscn" id="1_base"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/dive.gd" id="2_dive"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/minigame_background.gd" id="4_stage"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="5_art"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide.gdshader" id="6_tide"]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/colony.gd" id="7_shells"]
+
+[sub_resource type="Gradient" id="Depth"]
+colors = PackedColorArray(0.044, 0.08, 0.192, 1, 0.024, 0.044, 0.113, 1)
+
+[sub_resource type="GradientTexture2D" id="Pool"]
+gradient = SubResource("Depth")
+width = 1920
+height = 1080
+
+[sub_resource type="ShaderMaterial" id="Tide"]
+shader = ExtResource("6_tide")
+
+[node name="Diver" instance=ExtResource("1_base")]
+script = ExtResource("2_dive")
+
+[node name="Portrait" parent="DefaultEventLayout" index="0"]
+texture = SubResource("Pool")
+
+[node name="LowTide" type="Node2D" parent="DefaultEventLayout/Portrait" index="0"]
+position = Vector2(268, 49)
+script = ExtResource("4_stage")
+
+[node name="Illustration" type="Control" parent="DefaultEventLayout/Portrait/LowTide"]
+clip_contents = true
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("5_art")
+
+[node name="Background" type="Sprite2D" parent="DefaultEventLayout/Portrait/LowTide/Illustration"]
+material = SubResource("Tide")
+texture = SubResource("Pool")
+centered = false
+
+[node name="Colony" type="Node2D" parent="DefaultEventLayout/Portrait/LowTide/Illustration"]
+script = ExtResource("7_shells")

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0yoxrrqlu71s"]
+
+[ext_resource type="Script" uid="uid://dy4yu3ighh148" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/party.gd" id="1_session"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/dive.tscn" id="2_diver"]
+
+[node name="PearlDive" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_session")
+
+[node name="Player1" parent="." instance=ExtResource("2_diver")]
+layout_mode = 1
+grow_horizontal = 1
+grow_vertical = 1

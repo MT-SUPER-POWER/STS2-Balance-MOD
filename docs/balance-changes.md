@@ -7,6 +7,8 @@
 
 ## 最近完成
 
+- [x] **EVENT-PEARL-DIVE-PREVIEW** — 暗港「请勿敲击」[独立试玩](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/pearl_dive.tscn)支持 6×6 扫雷采珠和四个本地玩家视角。各自选拾荒或下水，各自承担中毒，每人只能结算一次。仅供试玩，未加入正式事件池。
+
 - [x] **EVENT-CLERIC-BEGGAR-VFX** — 牧师与老乞丐共用蓝焰净化。牧师治疗时金光散开，老乞丐收到施舍后甩开斗篷显露身份。可连续预览两个事件，游戏内各自的出场条件、费用与效果不变。
 
 - [x] **EVENT-AUGMENTER-VFX** — 「增益研究者」保留指定原图，加入流动药液、气泡和炉火。独立预览支持 J.A.X.、变化两张牌、突变之力和锁定状态。

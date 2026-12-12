@@ -1,0 +1,154 @@
+@tool
+extends "res://Sts2BalanceMod/scenes/events/preview/minigame_event.gd"
+
+const Shoal := preload("shoal.gd")
+const Board := preload("board.gd")
+const Removal := preload("removal.gd")
+const INTRO := "退潮了。栈桥下的淤泥里，散落着几十只下水道蚌。\n有几只露出了[gold]金灿灿的珍珠[/gold]。\n\n岸边的木牌上刻着两行小字。\n「死的随便拿。[green]活的会咬人。[/green]」"
+var slot := 1
+var board_seed := 0
+var settled := false
+var departed := false
+var field: Shoal
+var choices: Array[Callable] = []
+var next_poison := 0
+var banked := 0
+var removed_card := ""
+@onready var colony := $DefaultEventLayout/Portrait/LowTide/Illustration/Colony
+
+func _ready() -> void:
+	# Local preview copy only. The release localization and act pool stay untouched.
+	%Title.text = "请勿敲击"
+	%EventDescription.text = format_text(INTRO)
+	if Engine.is_editor_hint():
+		return
+	portrait.resized.connect(frame_art)
+
+func prepare(ui: GameAssets, number: int, game_seed: int) -> void:
+	assets = ui
+	colony.prepare()
+	slot = number
+	board_seed = game_seed
+	%Title.add_theme_font_override("font", assets.bold)
+	%EventDescription.add_theme_font_override("normal_font", assets.regular)
+	initial()
+
+func play_cue(cue: String) -> void:
+	if is_visible_in_tree():
+		get_parent().sound(cue)
+
+func _page(text: String) -> void:
+	choices.clear()
+	clear_options()
+	%EventDescription.text = format_text(text)
+	$DefaultEventLayout/VBoxContainer.show()
+	refresh()
+
+func _choice(title: String, detail: String, action: Callable) -> void:
+	choices.append(action)
+	add_option(title, detail, _choose.bind(action))
+
+func _choose(action: Callable) -> void:
+	if not is_visible_in_tree() or busy or not choices.has(action) or not $DefaultEventLayout/VBoxContainer.visible:
+		return
+	choices.clear()
+	action.call()
+
+func initial() -> void:
+	if settled or field != null:
+		return
+	_page(INTRO)
+	_choice("岸边拾荒", "获得 [gold]%d 金币[/gold]。" % Shoal.SHORE_GOLD, _settle.bind("你捡起几颗被浪冲上岸的珠子，鞋都没湿。", Shoal.SHORE_GOLD, 0))
+	_choice("下水采珠", "每只空蚌值 [gold]5 金币[/gold]。每次被咬，下场战斗开始时获得 [green]2 层中毒[/green]。", start_game)
+
+# An abandoned round (R / close) must not leave a suspended game or pay out.
+func _overlay(game: Control, complete: Callable) -> void:
+	busy = true
+	active_game = game
+	choices.clear()
+	clear_options()
+	effects.bind_game(game)
+	game.finished.connect(func():
+		game.tree_exited.connect(_resolve.bind(complete), CONNECT_ONE_SHOT)
+		game.queue_free(), CONNECT_ONE_SHOT)
+	add_child(game)
+	refresh()
+
+func _resolve(complete: Callable) -> void:
+	if not busy or not is_inside_tree():
+		return
+	active_game = null
+	busy = false
+	complete.call()
+
+func start_game() -> void:
+	if busy or settled or field != null:
+		return
+	field = Shoal.new(board_seed)
+	var board := Board.new(field, assets)
+	board.sound.connect(play_cue)
+	play_cue("splash")
+	_overlay(board, _after_dive)
+
+func _after_dive() -> void:
+	if field.safe_count() == Shoal.SAFE:
+		_black_pearl()
+	elif field.bites() == Shoal.MAX_BITES:
+		_settle("第三声脆响。\n你连滚带爬地上了岸，万幸，口袋还在。", field.gold(), field.poison())
+	else:
+		_settle("你把袋口扎紧，趁它们还没反应过来，退回栈桥。", field.gold(), field.poison())
+
+func _black_pearl() -> void:
+	play_cue("pearl")
+	colony.treasure = true
+	_page("最后一只空蚌也翻开了。\n那只最大的蚌缓缓张嘴，露出一颗[purple]漆黑的珍珠[/purple]。\n\n[jitter]它还活着。[/jitter]\n\n已收集 [gold]%d 金币[/gold]　·　下场战斗 [green]%d 层中毒[/green]" % [field.gold(),field.poison()])
+	_choice("满载而归", "卖掉全部收获，共获得 [gold]%d 金币[/gold]。" % Shoal.SELL_GOLD, _settle.bind("你朝巨蚌点点头。它也朝你点点头。", Shoal.SELL_GOLD, field.poison()))
+	_choice("夺取黑珍珠", "获得 [gold]%d 金币[/gold]，移除 [blue]1 张牌[/blue]。额外 [green]+2 层中毒[/green]，共 [green]%d 层[/green]。" % [field.gold(),field.poison()+Shoal.DOSE], _remove_card)
+
+func _remove_card() -> void:
+	play_cue("bite")
+	var selection := Removal.new(assets)
+	selection.chosen.connect(func(title: String):
+		removed_card = title
+		colony.taken = true
+		play_cue("remove"))
+	_overlay(selection, _after_removal)
+
+func _after_removal() -> void:
+	_settle("蚌壳咬住了你的手。珍珠却带走了一段记忆。\n\n已移除 [blue]「%s」[/blue]。" % removed_card, field.gold(), field.poison()+Shoal.DOSE)
+
+func _settle(story: String, amount: int, dose: int) -> void:
+	if settled:
+		return
+	settled = true
+	colony.treasure = false
+	banked = amount
+	next_poison = dose
+	if amount > 0:
+		story += "\n\n获得 [gold]%d 金币[/gold]。" % amount
+		if is_visible_in_tree():
+			get_parent().coins(amount)
+	if dose > 0:
+		story += "\n下场战斗开始时获得 [green]%d 层中毒[/green]。" % dose
+	_page(story)
+	_choice("离开", "", get_parent().leave.bind(slot))
+
+func event_key(keycode: Key) -> void:
+	if keycode >= KEY_1 and keycode <= KEY_2 and keycode - KEY_1 < choices.size():
+		_choose(choices[keycode - KEY_1])
+
+func key_hint() -> String:
+	if active_game is Removal:
+		return "选择要移除的牌"
+	if active_game is Board:
+		return "左键开蚌    右键插旗    方向键 / 回车 / F"
+	return "1  离开" if settled else "1–2  选择"
+
+func refresh() -> void:
+	if not is_visible_in_tree() or not assets.option_scene:
+		return
+	colony.animated = animated
+	colony.playing = busy
+	colony.modulate = Color("8799b9") if busy else Color.WHITE
+	effects.background.set_instance_shader_parameter("animated", animated)
+	get_window().title = "请勿敲击 · 玩家 %d   |   %s    F1–F4  切换玩家    R  重置试玩    M  %s    Esc  关闭" % [slot, key_hint(), "开启声音" if get_parent().muted else "静音"]

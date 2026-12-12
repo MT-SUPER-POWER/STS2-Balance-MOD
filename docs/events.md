@@ -20,6 +20,16 @@
 - [对对碰烛光](../Sts2BalanceMod/scenes/events/custom/match_and_keep/candlelight.gdshader) 在暗青色镜片上绘制两处烛火倒影和金框投影。底图保留 1672×940 原尺寸，镜片中心为（770, 321）。`Illustration/Flames` 下五支蜡烛和两盏壁灯各自缓慢摆动，镜片倒影与对应火苗共用 [运动和亮度函数](../Sts2BalanceMod/scenes/events/custom/match_and_keep/flame_motion.gdshaderinc)。翻开和翻回各用 0.12 秒，使用原版发牌声。两张牌一起翻回时只播放一次。
 - [转盘舞台灯](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/stage_lights.gdshader) 让拱门和桌沿的灯泡依次亮起。转盘角速度控制跑马灯，落点确定后灯光在原有的一秒停留时间内渐亮再回落。
 
+### 请勿敲击（暗港试玩）
+
+在 Godot 中打开[请勿敲击](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/pearl_dive.tscn)，按 **F6** 试玩。**F1–F4** 切换四个本地模拟玩家，各自选择、开盘和结算。每人每场只能领取一次，点「离开」后切换到尚未离场的玩家，最后一人离开时关闭试玩。**R** 清空整场试玩，包括其他玩家的进度。试玩沿用本机游戏资源，删牌使用样例牌组，不联网、不写入存档。
+
+场景参考暗港「沉没雕像」的水面构图。[水纹着色器](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide.gdshader)负责浅滩光纹，[蚌群](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/colony.gd)让上下壳围绕同一处开合。游戏资源包提供棋盘贝壳、中毒和珍珠图标。
+
+- 岸边拾荒得 60 金币。下水后在 6×6 浅滩找出 29 只空蚌，每只值 5 金币，开局亮出的安全格也计入。左键开蚌，右键插旗或拔旗。数字表示相邻八格中的活蚌数，标齐后点击数字可连开，已经咬过人的蚌也计入。
+- 每次被咬为下场战斗累积 2 层中毒。随时可收手，第三次被咬自动上岸，保留已得金币和中毒。标错时一次连开最多挨一口。
+- 开完全部空蚌后，满载而归共得 200 金币。夺取黑珍珠则得 145 金币，移除一张牌并额外累积 2 层中毒。两种选择都保留此前的中毒。
+
 ### 通用事件布局
 
 每个事件在 `Sts2BalanceMod/scenes/events/custom/<事件目录>/` 内管理自己的场景、着色器、特效和音效。底图统一从 `Sts2BalanceMod/images/events/` 引用。以 [大图书馆](../Sts2BalanceMod/scenes/events/custom/library/) 为例：
