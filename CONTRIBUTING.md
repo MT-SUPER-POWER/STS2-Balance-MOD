@@ -70,7 +70,7 @@ dotnet build
 ### 发布前准备与打包
 
 1. 确认游戏进程（`SlayTheSpire2.exe`）已关闭，且 Steam 客户端已登录（首次运行或依赖变更时先执行 `pnpm install`）。
-2. 如需递增版本号，先运行 `pnpm bump`（自增 patch；或 `pnpm bump minor` / `pnpm bump major` / `pnpm bump vX.X.X`），同步更新 `Sts2BalanceMod.json`、`workshop/workshop.json` 与 `package.json`，并在 `CHANGELOG.md` 补齐对应版本记录。
+2. 如需递增版本号，先运行 `pnpm bump`（自增 patch；或 `pnpm bump minor` / `pnpm bump major` / `pnpm bump vX.X.X`），或在发布测试包时使用 `pnpm bump beta` / `rc` / `preminor` / `release`（支持 `--dry-run` 预览）；正式版会同步更新 `Sts2BalanceMod.json`、`workshop/workshop.json` 与 `package.json`，预发布版会自动跳过工坊配置以免污染 Steam 商店信息，并在 `CHANGELOG.md` 中核对对应或回退版本记录。
 3. 执行一站式 Release 构建与工坊打包（自动运行 `dotnet publish -c Release`、校验版本号，并清空重建 `workshop/content/`）：
 
 ```powershell

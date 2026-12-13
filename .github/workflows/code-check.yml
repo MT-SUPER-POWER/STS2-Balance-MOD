@@ -20,6 +20,8 @@ on:
       - ".github/workflows/**"
       - ".github/actions/**"
       - ".github/scripts/**"
+      - "scripts/bump.ts"
+      - "scripts/bump.test.ts"
       - "scripts/verify-release-pck.mjs"
   pull_request:
     branches: [main, dev]
@@ -40,6 +42,8 @@ on:
       - ".github/workflows/**"
       - ".github/actions/**"
       - ".github/scripts/**"
+      - "scripts/bump.ts"
+      - "scripts/bump.test.ts"
       - "scripts/verify-release-pck.mjs"
   workflow_dispatch:
 
@@ -89,6 +93,7 @@ jobs:
           set -o pipefail
           {
             node --test .github/scripts/release-tags.test.js &&
+            node --test scripts/bump.test.ts &&
             dotnet run --project docs/tests/settings/SettingsChecks.csproj &&
             pnpm run check
           } 2>&1 | tee check-output.txt

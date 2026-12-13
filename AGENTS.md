@@ -121,7 +121,7 @@ uv run events                                 # 事件背景图（3440×1616）
 
 ## 发布流程
 
-1. 运行 `pnpm bump`（自增 patch）、`pnpm bump minor`、`pnpm bump major` 或 `pnpm bump vX.X.X`，脚本会自动同步更新 `Sts2BalanceMod.json`、`workshop/workshop.json` 及 `package.json` 中的版本号并核对 `CHANGELOG.md`。
+1. 运行 `pnpm bump`（自增 patch）、`pnpm bump minor`、`pnpm bump major` 或 `pnpm bump vX.X.X`；如需打测试版预发布号，可运行 `pnpm bump beta`、`pnpm bump preminor`（或 `pnpm bump minor beta`）、`pnpm bump rc`、`pnpm bump release`（毕业转正式版）及 `--dry-run` 预览。脚本会自动同步更新 `Sts2BalanceMod.json` 及 `package.json`（预发布自动跳过 `workshop/workshop.json`），并核对 `CHANGELOG.md`。
 2. 在 `CHANGELOG.md` 中以 `## vX.X.X` 的格式记录该版本的变更内容。
 3. 提交改动并打上对应版本号的 Git Tag，然后推送至远程仓库：
 
