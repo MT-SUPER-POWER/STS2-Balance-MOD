@@ -40,7 +40,6 @@
 
 - 🛠️ **[贡献指南 (CONTRIBUTING.md)](../CONTRIBUTING.md)** — 本机路径、DLL / Stub、构建调试与目录分层速览。
 - 📖 **[STS2 Mod 制作指南 (sts2-modding-guide.md)](sts2-modding-guide.md)** — 从零开始制作 STS2 Mod 的完整开发教程。
-- 💡 **[WatcherMod 参考代码 (references/WatcherMod/)](references/WatcherMod/)** — 社区优秀 Mod 参考（GitHub Submodule）。
 - 💡 **[ActsFromThePast 参考代码 (references/ActsFromThePast/)](references/ActsFromThePast/)** — STS1 内容移植参考 Mod（原上游仓库已停止维护，现作为本地只读归档保留，原提交 `8201dfe`）。
 
 ---

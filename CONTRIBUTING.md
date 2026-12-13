@@ -47,7 +47,7 @@ dotnet build
 | `pnpm check` | `check:format` + `check:ec` + `check:md` | 运行与 CI 一致的代码格式与文档 lint 检查 |
 
 - 修改后关闭并重新启动游戏。编译成功不等于运行正常，Windows 日志在 `%AppData%/SlayTheSpire2/logs/godot.log`。
-- 处理图片时才需要安装 `uv`，在 `image_gen/` 运行 `uv sync`。用到参考子模块时运行 `git submodule update --init --recursive`，子模块仅作只读参考。
+- 处理图片时才需要安装 `uv`，在 `image_gen/` 运行 `uv sync`。
 
 ## GitHub 测试包与正式版
 
