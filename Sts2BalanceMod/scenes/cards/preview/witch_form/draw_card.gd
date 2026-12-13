@@ -2,9 +2,9 @@ extends Node3D
 
 # A single card turns in space. Both faces come from Match and Keep's real
 # Flip node. The clear margin accommodates the title banner and energy icon.
-const Flight := preload("flight.gd")
+const Flight := preload("res://Sts2BalanceMod/scenes/cards/witch_form/flight.gd")
 const Hand := preload("combat_hand.gd")
-const Theatre := preload("theatre.gd")
+const Theatre := preload("res://Sts2BalanceMod/scenes/cards/witch_form/theatre.gd")
 const PRINT := preload("draw_card.gdshader")
 var bonus := MeshInstance3D.new()
 var material := ShaderMaterial.new()

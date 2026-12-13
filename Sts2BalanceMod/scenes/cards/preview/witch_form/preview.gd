@@ -1,10 +1,11 @@
 extends Control
 
 # F6 only. Mount the installation without loading a save or changing the card.
-const Effect := preload("witch_form_vfx.gd")
+const Effect := preload("res://Sts2BalanceMod/scenes/cards/witch_form/witch_form_vfx.gd")
 const Hand := preload("combat_hand.gd")
-const Flight := preload("flight.gd")
-const Attacks := preload("attack_plan.gd")
+const Flight := preload("res://Sts2BalanceMod/scenes/cards/witch_form/flight.gd")
+const Attacks := preload("res://Sts2BalanceMod/scenes/cards/witch_form/attack_plan.gd")
+const DrawCard := preload("draw_card.gd")
 const GameStage := preload("game_stage.gd")
 const PHASES := ["完整循环", "打出", "常驻", "攻击", "受击", "额外抽牌", "消散"]
 const LENGTHS := [15.0, 2.7, 8.0, 2.65, 2.6, 4.90, 2.32]
@@ -61,7 +62,9 @@ func _ready() -> void:
 	add_child(hand)
 	hand.setup(font,title_font)
 	hand.display(GameStage.HEROES[stage.hero_index])
-	fx.cards.bind(hand)
+	var draw_card := DrawCard.new()
+	draw_card.bind(hand)
+	fx.attach_draw_card(draw_card)
 	hand.face_ready.connect(func(): fx.theatre.redraw(fx.visible and fx.presence>0.0))
 	build_toolbar()
 	for arg in OS.get_cmdline_user_args():

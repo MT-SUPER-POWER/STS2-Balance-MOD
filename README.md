@@ -90,7 +90,7 @@ v0.5.8 修复了面具强盗、心灵绽放等事件战斗缺失的动画资源�
 
 [「呼唤」独立预览](Sts2BalanceMod/scenes/cards/preview/beckon.tscn)中，灵魂异鱼的眼睛会追视鼠标。左键模拟打出，右键模拟将牌留到回合结束。
 
-[「女巫形态」特效预览](Sts2BalanceMod/scenes/cards/preview/witch_form/witch_form.tscn)可在 Godot 中按 F6 运行。三只缝口幽灵环绕角色，按 M 切换多段攻击，点击抽牌堆查看翻牌入手。左右拖动调整角度，按 T 对照卡图。特效尚未接入游戏。
+[「女巫形态」特效预览](Sts2BalanceMod/scenes/cards/preview/witch_form/witch_form.tscn)可在 Godot 中按 F6 运行。三只缝口幽灵环绕角色，按 M 切换多段攻击，点击抽牌堆查看翻牌入手。左右拖动调整角度，按 T 对照卡图。该 3D 幽灵特效已同步接入正式战斗（含环绕、实战多段攻击、受击与额外抽牌幽灵伴飞）。
 
 | 卡牌 | 角色 | 类型 | 稀有度 | 原版 | MOD 改后 |
 | --- | :-: | :-: | :-: | --- | --- |
@@ -145,7 +145,7 @@ v0.5.8 修复了面具强盗、心灵绽放等事件战斗缺失的动画资源�
 | **猛撞 [Ram]** | <img src="Assets/profile/necrobinder.png" width="22" height="22" title="死灵缚者 (Necrobinder)"> | 攻击 | <img src="Assets/rarity/common.png" width="22" height="22" title="普通 (Common)"> | 2 | 奥斯提失去 **8 / 7** 点生命，对所有敌人造成 **20 / 26** 点伤害；奥斯提生命不足时无法触发效果。 |
 | **步步为营 [Step by Step]** | <img src="Assets/profile/silent.png" width="22" height="22" title="静默猎手 (Silent)"> | 技能 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | X | 消耗。接下来 X（升级：X+1）回合，每回合多抽 1 张牌并多获得 1 点能量。升级后额外获得保留词条。 |
 | **好友撞击 [Buddy Slam]** | <img src="Assets/profile/ironclad.png" width="22" height="22" title="铁甲战士 (Ironclad)"> | 攻击 | <img src="Assets/rarity/uncommon.png" width="22" height="22" title="罕见 (Uncommon)"> | 1（升级：0） | **仅多人模式出现**。造成等同于其他队友中最高格挡值的伤害。 |
-| **女巫形态 [Witch Form]** | <img src="Assets/profile/colorless.png" width="22" height="22" title="无色 (Colorless)"> | 能力 | <img src="Assets/rarity/special.png" width="22" height="22" title="先古 / 特殊 (Special)"> | 3（升级：2） | 每回合开始时额外多抽 1 张牌。打出时将手牌中所有的基础打击与防御蜕变为升级后的「巫术打击+」与「巫术防御+」。升级后获得固有。（由先古遗物「精致的玩偶」获得，可在 Mod 设置中开关联动） |
+| **女巫形态 [Witch Form]** | <img src="Assets/profile/colorless.png" width="22" height="22" title="无色 (Colorless)"> | 能力 | <img src="Assets/rarity/special.png" width="22" height="22" title="先古 / 特殊 (Special)"> | 3（升级：2） | 每回合开始时额外多抽 1 张牌。打出时将本场战斗中所有的基础打击与防御蜕变为升级后的「巫术打击+」与「巫术防御+」。升级后获得固有。（由先古遗物「精致的玩偶」获得，可在 Mod 设置中开关联动） |
 
 ### 能力调整
 

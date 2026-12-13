@@ -21,7 +21,7 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Cards;
 /// 先古卡：女巫形态 (Witch Form)
 /// 3 费（升级 2 费）| 能力 | 稀有度：先古 | 目标：自身
 /// 升级后获得固有。
-/// 打出时获得女巫形态（每回合多抽 1 张牌），并将手牌中所有的基础打击与防御蜕变为升级后的巫术打击+与巫术防御+。
+/// 打出时获得女巫形态（每回合多抽 1 张牌），并将本场战斗所有牌堆（手牌、抽牌堆、弃牌堆、消耗堆）中所有的基础打击与防御蜕变为升级后的巫术打击+与巫术防御+。
 /// </summary>
 [RegisterCard(typeof(EventCardPool), FullPublicEntry = "STS2_BALANCEMOD_WITCH_FORM")]
 public sealed class WitchForm : BalanceCardTemplate
@@ -50,8 +50,12 @@ public sealed class WitchForm : BalanceCardTemplate
         Owner.Creature,
         this);
 
-    var handCards = PileType.Hand.GetPile(Owner).Cards;
-    var targets = handCards.Where(c => c.IsTransformable && c.IsBasicStrikeOrDefend).ToList();
+    var combatCards = Owner.PlayerCombatState?.AllCards ?? PileType.Hand.GetPile(Owner).Cards;
+    var targets = combatCards
+        .Where(c => c.Pile?.Type is PileType.Hand or PileType.Draw or PileType.Discard or PileType.Exhaust
+            && c.IsTransformable
+            && c.IsBasicStrikeOrDefend)
+        .ToList();
     if (targets.Count > 0)
     {
       var transformations = new List<CardTransformation>();

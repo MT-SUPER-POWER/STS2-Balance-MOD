@@ -5,9 +5,8 @@ extends Node2D
 const Flight := preload("flight.gd")
 const Spirit := preload("spirit.gd")
 const Theatre := preload("theatre.gd")
-const DrawCard := preload("draw_card.gd")
 const POOL := preload("pool.gdshader")
-const ART := "res://Sts2BalanceMod/scenes/cards/preview/witch_form/art/"
+const ART := "res://Sts2BalanceMod/scenes/cards/witch_form/art/"
 const PINK := Color("ef8cc1")
 const LILAC := Color("bd84e6")
 const PEARL := Color("ffe5dc")
@@ -16,7 +15,8 @@ const EMBER := Color("ff756e")
 var flight := Flight.new()
 var theatre := Theatre.new()
 var spirits: Array[Spirit] = []
-var cards := DrawCard.new()
+var cards: Node3D = null
+var _front_host: Node2D = null
 var pool := Sprite2D.new()
 var haze_layer := Node2D.new()
 var lights := Node2D.new()
@@ -27,11 +27,14 @@ var ray: Texture2D
 var flare: Texture2D
 var presence := 0.0
 var power := 0.0
+var stack_pulse := 0.0
 
 static func texture(name: String) -> Texture2D:
 	var path := name if name.begins_with("res://") else ART + name
-	if ResourceLoader.exists(path) and FileAccess.file_exists(path + ".import"):
-		return load(path)
+	if ResourceLoader.exists(path):
+		var res := load(path)
+		if res is Texture2D:
+			return res
 	return ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path(path)))
 
 func _ready() -> void:
@@ -58,9 +61,11 @@ func _ready() -> void:
 
 	var source := ART + "thread_wisp.glb"
 	var model: Node3D
-	if FileAccess.file_exists(source+".import") and ResourceLoader.exists(source):
-		model = load(source).instantiate()
-	else:
+	if ResourceLoader.exists(source):
+		var packed := load(source)
+		if packed is PackedScene:
+			model = packed.instantiate()
+	if model == null:
 		var doc := GLTFDocument.new()
 		var state := GLTFState.new()
 		if doc.append_from_file(source, state) != OK:
@@ -72,12 +77,42 @@ func _ready() -> void:
 		theatre.stage.add_child(spirit)
 		spirit.setup(model if i==Flight.COUNT-1 else model.duplicate(),i)
 		spirits.append(spirit)
-	theatre.stage.add_child(cards)
+	if cards != null and cards.get_parent() == null:
+		theatre.stage.add_child(cards)
+
+func attach_draw_card(node: Node3D) -> void:
+	cards = node
+	if theatre.stage and node.get_parent() == null:
+		theatre.stage.add_child(node)
+
+func attach_front_host(host: Node) -> void:
+	if not is_instance_valid(host) or is_instance_valid(_front_host):
+		return
+	_front_host = Node2D.new()
+	_front_host.name = "WitchFormFront"
+	_front_host.z_index = 0
+	host.add_child(_front_host)
+	if theatre.screens.size() > 1:
+		theatre.screens[1].reparent(_front_host, false)
+		theatre.screens[1].z_index = 0
+	lights.reparent(_front_host, false)
+	lights.z_index = 0
+	sync_front_host()
+
+func sync_front_host() -> void:
+	if is_instance_valid(_front_host):
+		_front_host.global_transform = global_transform
+		_front_host.visible = is_visible_in_tree()
+
+func _exit_tree() -> void:
+	if is_instance_valid(_front_host):
+		_front_host.queue_free()
+		_front_host = null
 
 func pose(time: float, since_cast: float, since_draw: float, since_release: float, since_attack: float, since_hurt: float) -> void:
 	flight.update(time,since_cast,since_attack,since_hurt,since_draw,since_release)
 	presence = smoothstep(-0.04,0.47,flight.cast)*(1.0-smoothstep(0.37,1.28,flight.release))
-	power = maxf(Flight.pulse(flight.cast,0.42,0.28), Flight.pulse(flight.draw,1.61,0.27))
+	power = maxf(maxf(Flight.pulse(flight.cast,0.42,0.28), Flight.pulse(flight.draw,1.61,0.27)), stack_pulse)
 	var n := flight.plan.landed(flight.attack)
 	if n>0:
 		power = maxf(power,0.56*Flight.pulse(flight.attack,flight.plan.time(n-1),0.14))
@@ -90,7 +125,8 @@ func pose(time: float, since_cast: float, since_draw: float, since_release: floa
 	if active:
 		for spirit in spirits:
 			spirit.pose(flight)
-		cards.pose(flight)
+		if cards:
+			cards.pose(flight)
 	theatre.redraw(active)
 	haze_layer.queue_redraw()
 	lights.queue_redraw()

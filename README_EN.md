@@ -81,7 +81,7 @@ Open the [animated border preview](Sts2BalanceMod/scenes/cards/preview/card_bord
 
 In the [Beckon preview](Sts2BalanceMod/scenes/cards/preview/beckon.tscn), the Soul Fysh's eye follows your cursor. Left-click to simulate playing the card, or right-click to end the turn with it in hand.
 
-Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/witch_form/witch_form.tscn). Press M to cycle through multi-hit attacks or click the draw pile to watch the spirits bring a card into your hand. Drag horizontally to adjust their orbit or press T to compare them with the card art. The effect is still in preview.
+Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/witch_form/witch_form.tscn). Press M to cycle through multi-hit attacks or click the draw pile to watch the spirits bring a card into your hand. Drag horizontally to adjust their orbit or press T to compare them with the card art. The 3D spirit VFX is now live in combat (orbit, real attack hits, hurt flinch, and bonus-draw spirit escort).
 
 | Card | Character | Type | Rarity | Vanilla | MOD Rework |
 | --- | :-: | :-: | :-: | --- | --- |
@@ -132,7 +132,7 @@ Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/wi
 | --- | :-: | :-: | :-: | :-: | --- |
 | **Ram** | <img src="Assets/profile/necrobinder.png" width="22" height="22" title="Necrobinder"> | Attack | <img src="Assets/rarity/common.png" width="22" height="22" title="Common"> | 2 | Osty loses **8 / 7** HP, deal **20 / 26** damage to ALL enemies; cannot trigger if Osty HP is insufficient. |
 | **Step by Step** | <img src="Assets/profile/silent.png" width="22" height="22" title="Silent"> | Skill | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | X | Exhaust. For next X (Upgraded: X+1) turns, draw +1 card and gain +1 Energy each turn. Upgraded gains Retain. |
-| **Witch Form** | <img src="Assets/profile/colorless.png" width="22" height="22" title="Colorless"> | Power | <img src="Assets/rarity/special.png" width="22" height="22" title="Ancient"> | 3 | Ethereal. Gain 1 Witch Form. End your turn. Upgraded gains Innate. (Obtained via relic "Delicate Doll", toggleable in Mod Settings) |
+| **Witch Form** | <img src="Assets/profile/colorless.png" width="22" height="22" title="Colorless"> | Power | <img src="Assets/rarity/special.png" width="22" height="22" title="Ancient"> | 3 (Upgraded: 2) | At the start of your turn, draw 1 additional card. On play, transform all basic Strikes and Defends in combat into upgraded "Sorcery Strike+" and "Sorcery Defend+". Upgraded gains Innate. (Obtained via relic "Delicate Doll", toggleable in Mod Settings) |
 
 ### Powers & Status Adjustments
 
@@ -144,7 +144,7 @@ Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/wi
 | <img src="Assets/powers/electrodynamics_power.png" width="22" height="22" valign="middle"> **Electrodynamics** | Player Buff | Defect Card "Electrodynamics" | Lightning Orbs hit ALL enemies. |
 | <img src="Assets/powers/evolve_power.png" width="22" height="22" valign="middle"> **Evolve** | Player Buff | Ironclad Card "Evolve" | Whenever you draw a Status card, draw **1 / 2** card(s). |
 | <img src="Assets/powers/step_by_step_power.png" width="22" height="22" valign="middle"> **Step by Step** | Player Buff | Silent Card "Step by Step" | Draw +1 card and gain +1 Energy each turn for **X / X+1** turns. |
-| <img src="Sts2BalanceMod/images/powers/WitchFormPower.png" width="22" height="22" valign="middle"> **Witch Form** | Player Buff | Ancient Card "Witch Form" (Relic "Delicate Doll" / Tanx Event) | At turn start, transform up to 2 cards in hand into upgraded "Sorcery Strike+" and "Sorcery Defend+" (no additional card draw). |
+| <img src="Sts2BalanceMod/images/powers/WitchFormPower.png" width="22" height="22" valign="middle"> **Witch Form** | Player Buff | Ancient Card "Witch Form" (Relic "Delicate Doll" / Tanx Event) | At the start of your turn, draw 1 additional card. |
 | <img src="Assets/powers/sorcery_weak.png" width="22" height="22" valign="middle"> **Sorcery Weak** | Debuff | Ancient Card "Sorcery Defend" (Tanx) | Deals **40%** less attack damage. Decreases by 1 at turn end if attacking this turn. |
 | <img src="Assets/powers/sorcery_vulnerable.png" width="22" height="22" valign="middle"> **Sorcery Vulnerable** | Debuff | Ancient Card "Sorcery Strike" (Tanx) | Takes **75%** more attack damage. Decreases by 1 at turn end if attacked this turn. |
 | <img src="Assets/powers/infected_power.png" width="22" height="22" valign="middle"> **Infected** | Debuff | Infested Prism Boss | At turn end, lose **{Amount}** HP (applied by unblocked attacks). |

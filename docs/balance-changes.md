@@ -30,7 +30,7 @@
 - [x] **CARD-WITCH-FORM-PREVIEW** — [女巫形态特效预览](../Sts2BalanceMod/scenes/cards/preview/witch_form/witch_form.tscn)在 Godot 4.5.1 中加载本机游戏的五个角色和荣耀、密林、巢穴、暗港四组战斗背景。三只缝口幽灵绕角色飞行，经过身后时由角色遮挡。左右拖动调整环绕角度，双击复位，T 对照原卡图。
   - Windows 下通过 `Directory.Build.props` 的 `Sts2Path` 或 `STS2_GAME_PCK` 定位游戏资源包和同目录的 Spine 扩展。预览不读写存档。C 切换角色，B 切换场景，Z 切换战斗比例与放大视图，H 隐藏角色，V 隐藏特效。
   - 按 1–7 切换完整循环、打出、常驻、攻击、受击、额外抽牌和消散，空格暂停，R 重播，S 切换半速。
-  - 幽灵共用[可编辑的 Blender 模型](../Assets/cards/witch_form/ThreadWisp.blend)和[导出的 GLB](../Sts2BalanceMod/scenes/cards/preview/witch_form/art/thread_wisp.glb)。两个相机以角色所在平面为界，分层绘制同一个 3D 场景。衣摆沿先前的飞行轨迹弯曲。粒子纹理取自 [Kenney Particle Pack](https://opengameart.org/content/particle-pack-80-sprites)（CC0）。
+  - 幽灵共用[可编辑的 Blender 模型](../Assets/cards/witch_form/ThreadWisp.blend)和[导出的 GLB](../Sts2BalanceMod/scenes/cards/witch_form/art/thread_wisp.glb)。两个相机以角色所在平面为界，分层绘制同一个 3D 场景。衣摆沿先前的飞行轨迹弯曲。粒子纹理取自 [Kenney Particle Pack](https://opengameart.org/content/particle-pack-80-sprites)（CC0）。
   - 按 M 或使用顶部菜单切换单段、二连、三连、五连、八连、一次出招三段和四段换目标。每一段由一只幽灵接力俯冲，超过三段时绕回再出击。演示按命中时刻切换受击目标，模拟一次出招和逐段出招，间隔仅供预览。角色受击时，幽灵收拢再弹开。
   - 点左下角抽牌堆或按 6，查看额外抽牌。复用「对对碰」的红塔牌背、卡框与正面生成逻辑。取牌时抽牌堆由 12 减至 11，原有五张手牌展开，翻面的同一张牌落在第六个位置。移入鼠标查看完整牌面。示例牌随角色变化，预览不触发实际伤害或抽牌。
 
@@ -78,7 +78,7 @@
   - 眼睛会眨动并追视鼠标，魂火沿卡框游动。声波沿用灵魂异鱼的呼唤纹理。左键模拟花 1 点能量打出，眼睛闭合、魂火散开。右键模拟回合结束时留在手中，魂火汇入瞳孔，提示失去 6 点生命。
   - 在 Godot 4.5.1 中打开场景按 F6。空格切换自动演示，H 查看手牌，悬停可抬起「呼唤」，I 对照原版「感染」，V 切换原图，R 重置。预览不读写存档或结算战斗。
 
-- [ ] **CARD-WITCH-FORM-VFX** — 「女巫形态」游戏接入待定。若接入，需绑定能力生命周期、每段攻击的实际命中与目标、受击和额外抽牌事件。飞牌复用实际抽到的牌与手牌位置，保留其他形态的特效，移除能力或战斗结束时清理。抽牌和蜕变规则不变。
+- [x] **CARD-WITCH-FORM-VFX** — 「女巫形态」已接入正式战斗：打出时蜕变本场战斗所有牌堆（手牌/抽牌堆/弃牌堆/消耗堆）中的基础打击与防御；能力激活期间挂载 3D 幽灵环绕特效（保留其他形态特效），响应实际攻击多段命中与目标、受击退缩与回合开始额外抽牌幽灵伴飞（不重复绘制 3D 假牌），能力移除、角色死亡或战斗结束时消散清理。
 
 ### 遗物
 

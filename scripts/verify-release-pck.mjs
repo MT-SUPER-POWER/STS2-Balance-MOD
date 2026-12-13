@@ -33,6 +33,8 @@ const requiredResources = [
   "scenes/events/custom/wheel_of_change/vfx.tscn",
   "scenes/events/custom/wheel_of_change/stage_lights.gdshader",
   "scenes/events/custom/wheel_of_change/wheel.gd",
+  "scenes/cards/witch_form/vfx.tscn",
+  "scenes/cards/witch_form/art/thread_wisp.glb",
 ];
 const manifestName = "Sts2BalanceMod.json";
 
@@ -176,7 +178,7 @@ export async function verifyReleasePck(packPath) {
       entries.get(`${resource}.import`) ?? entries.get(`${resource}.remap`)
     )?.toString("utf8");
     if (!remap && entries.get(resource)?.length) continue;
-    const target = remap?.match(/^path="res:\/\/([^"]+)"/m)?.[1];
+    const target = remap?.match(/^path(?:\.\w+)?="res:\/\/([^"]+)"/m)?.[1];
     if (!target || !entries.get(target)?.length) {
       missing.push(resource);
     }

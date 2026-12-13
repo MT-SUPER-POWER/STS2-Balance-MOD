@@ -61,6 +61,33 @@ func fit(top_left: Vector2) -> void:
 		screens[i].position = rect.position
 		screens[i].scale = rect.size/Vector2(SCREEN)
 
+func fit_viewport() -> void:
+	var vp := get_viewport()
+	if vp == null:
+		return
+	var vr := vp.get_visible_rect()
+	var tl := to_local(vr.position)
+	var br := to_local(vr.end)
+	var rect := Rect2(tl, br - tl).abs()
+	if rect.size.x <= 1.0 or rect.size.y <= 1.0:
+		return
+	var target_size := Vector2i(clampi(roundi(1080.0 * rect.size.x / rect.size.y), 640, 3840), 1080)
+	var size_changed := views[0].size != target_size
+	if rect.is_equal_approx(last_rect) and not size_changed:
+		return
+	last_rect = rect
+	var center := rect.get_center()
+	for i in 2:
+		if size_changed:
+			views[i].size = target_size
+		var near_plane := 490.0 if i==1 else DISTANCE
+		var far_plane := DISTANCE if i==1 else 1760.0
+		var factor := near_plane/DISTANCE
+		var offset := Vector2(center.x,-center.y-MID)
+		cameras[i].set_frustum(rect.size.y*factor,offset*factor,near_plane,far_plane)
+		screens[i].position = rect.position
+		screens[i].scale = rect.size/Vector2(target_size)
+
 func point_at(global_point: Vector2, depth: float) -> Vector3:
 	return unproject(to_local(global_point),depth)
 
@@ -70,6 +97,8 @@ static func unproject(p: Vector2, depth: float) -> Vector3:
 
 func redraw(active: bool) -> void:
 	visible = active
+	for screen in screens:
+		screen.visible = active
 	if active:
 		for viewport in views:
 			viewport.render_target_update_mode = SubViewport.UPDATE_ONCE

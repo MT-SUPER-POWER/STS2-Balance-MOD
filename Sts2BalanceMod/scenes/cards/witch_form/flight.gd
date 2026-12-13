@@ -37,7 +37,7 @@ func update(t: float, birth: float, slash: float, damage: float, bonus: float, e
 	release = end
 	# Pick the spirit on the correct side at the start of the gesture. Keep
 	# that assignment through the return, even when skipping ahead or back.
-	if attack > -1.0 and attack < plan.span+3.0:
+	if plan.count > 0 and attack > -1.0 and attack < plan.span+3.0:
 		lead = closest(clock - attack - 0.14, Vector3(208,190,32))
 	if draw > -1.0 and draw < DRAW_LENGTH+1.5:
 		collector = closest(clock - draw, deck)
@@ -106,7 +106,7 @@ func position_at(i: int, offset := 0.0) -> Vector3:
 		var k := smoothstep(0.0,0.79,birth)
 		var radius := 0.45+0.55*k+0.16*sin(PI*k)
 		p = Vector3(p.x*radius,5.0+(p.y-5.0)*k+16*sin(k*PI),p.z*radius)
-	if slash >= -0.41 and slash < plan.span+1.68:
+	if plan.count > 0 and slash >= -0.41 and slash < plan.span+1.68:
 		p = sweep(i,p,slash)
 	if damage >= -0.19 and damage < 1.38:
 		p = flinch(i,p,damage)
@@ -129,6 +129,8 @@ func impact_position(hit: int) -> Vector3:
 	return Theatre.unproject(Theatre.project(plan.target(hit))+offset,28.0)
 
 func sweep(i: int, p: Vector3, t: float) -> Vector3:
+	if plan.count <= 0:
+		return p
 	var first := posmod(lead-i,COUNT)
 	if first>=plan.count:
 		var bend := plan.charge(lead,lead,t)
@@ -164,6 +166,8 @@ func sweep(i: int, p: Vector3, t: float) -> Vector3:
 	return arc(high,high+Vector3(-212,90-lane*33,-53),p+Vector3(96,53,-24),p,u)
 
 func attack_pose(i: int, angles: Vector3) -> Vector3:
+	if plan.count <= 0:
+		return angles
 	var first := posmod(lead-i,COUNT)
 	if first>=plan.count:
 		return angles
