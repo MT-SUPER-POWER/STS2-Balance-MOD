@@ -14,6 +14,7 @@ var choices: Array[Callable] = []
 var next_poison := 0
 var banked := 0
 var removed_card := ""
+var pearl_choice := -1
 @onready var wharf := $DefaultEventLayout/Portrait/LowTide/Illustration/Wharf
 @onready var colony := $DefaultEventLayout/Portrait/LowTide/Illustration/Colony
 
@@ -92,26 +93,32 @@ func start_game() -> void:
 	for key in table:
 		if key.begins_with("STS2_BALANCE_MOD_EVENT_PEARL_DIVE.board."):
 			labels[key.get_slice(".", 2)] = table[key]
+	labels["sell_title"] = table.get("STS2_BALANCE_MOD_EVENT_PEARL_DIVE.pages.PEARL.options.SELL.title", "")
+	labels["take_title"] = table.get("STS2_BALANCE_MOD_EVENT_PEARL_DIVE.pages.PEARL.options.TAKE.title", "")
+	labels["locked_title"] = table.get("STS2_BALANCE_MOD_EVENT_PEARL_DIVE.pages.PEARL.options.TAKE_LOCKED.title", "")
 	var board := Board.new()
 	board.configure(field, labels, assets.regular, assets.bold, true)
+	board.harvested.connect(func(opened: PackedInt32Array):
+		pearl_choice = -1
+		for value in opened:
+			if value == Board.PEARL_SELL or value == Board.PEARL_TAKE:
+				pearl_choice = value)
 	board.sound.connect(play_cue)
 	play_cue("splash")
 	_overlay(board, _after_dive)
 
 func _after_dive() -> void:
 	if field.safe_count() == Shoal.SAFE:
-		_black_pearl()
+		play_cue("pearl")
+		colony.treasure = true
+		if pearl_choice == Board.PEARL_TAKE:
+			_remove_card()
+		else:
+			_settle("你朝巨蚌点点头。它也朝你点点头。", Shoal.SELL_GOLD, field.poison())
 	elif field.bites() == Shoal.MAX_BITES:
 		_settle("第三声脆响。\n你连滚带爬地上了岸，万幸，口袋还在。", field.gold(), field.poison())
 	else:
 		_settle("你把袋口扎紧，趁它们还没反应过来，退回栈桥。", field.gold(), field.poison())
-
-func _black_pearl() -> void:
-	play_cue("pearl")
-	colony.treasure = true
-	_page("最后一只空蚌也翻开了。\n那只最大的蚌缓缓张嘴，露出一颗[purple]漆黑的珍珠[/purple]。\n\n[jitter]它还活着。[/jitter]\n\n已收集 [gold]%d 金币[/gold]　·　下场战斗 [green]%d 层中毒[/green]" % [field.gold(),field.poison()])
-	_choice("满载而归", "卖掉全部收获，共获得 [gold]%d 金币[/gold]。" % Shoal.SELL_GOLD, _settle.bind("你朝巨蚌点点头。它也朝你点点头。", Shoal.SELL_GOLD, field.poison()))
-	_choice("夺取黑珍珠", "获得 [gold]%d 金币[/gold]，移除 [blue]1 张牌[/blue]。额外 [green]+2 层中毒[/green]，共 [green]%d 层[/green]。" % [field.gold(),field.poison()+Shoal.DOSE], _remove_card)
 
 func _remove_card() -> void:
 	play_cue("bite")

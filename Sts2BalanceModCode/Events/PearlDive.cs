@@ -13,7 +13,7 @@ using Sts2BalanceMod.Sts2BalanceModCode.Runtime;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
 
-/// <summary>暗港 · 请勿敲击。每位玩家只采一次，结算只作用于该玩家。</summary>
+/// <summary>暗港 · 请勿敲击。多人需全员投同一选项方可推进；下水后共用同一棋盘各自采珠，满盘黑珍珠选择在棋盘内同步结算。</summary>
 [RegisterActEvent(typeof(Underdocks))]
 public sealed class PearlDive : BalanceEventTemplate
 {
@@ -21,6 +21,8 @@ public sealed class PearlDive : BalanceEventTemplate
   private const int Bite = 2;
   private const int ShoreGold = 60;
   private const int Sale = 200;
+  private const int PearlChoiceSell = 100;
+  private const int PearlChoiceTake = 101;
   private static readonly string[] BoardLabels =
   [
     "title", "controls", "loot", "safe", "flags", "rules", "poison", "bites", "loss",
@@ -31,6 +33,8 @@ public sealed class PearlDive : BalanceEventTemplate
   private bool _settled;
   private Node2D? Atmosphere => Node?.GetNodeOrNull<Node2D>("%Portrait/MinigameAtmosphere");
   private bool CanRemove => PileType.Deck.GetPile(Owner!).Cards.Any(card => card.IsRemovable);
+
+  public override bool IsShared => true;
 
   public override EventAssetProfile AssetProfile => new(
     InitialPortraitPath: ModAssetPaths.Resource("scenes", "events", "custom", Folder, "pool.tres"),
@@ -64,6 +68,9 @@ public sealed class PearlDive : BalanceEventTemplate
       var labels = new Godot.Collections.Dictionary<string, string>();
       foreach (string key in BoardLabels)
         labels[key] = L10NLookup($"{Id.Entry}.board.{key}").GetRawText();
+      labels["sell_title"] = L10NLookup($"{Id.Entry}.pages.PEARL.options.SELL.title").GetRawText();
+      labels["take_title"] = L10NLookup($"{Id.Entry}.pages.PEARL.options.TAKE.title").GetRawText();
+      labels["locked_title"] = L10NLookup($"{Id.Entry}.pages.PEARL.options.TAKE_LOCKED.title").GetRawText();
       var regular = Node!.GetNode<RichTextLabel>("%EventDescription").GetThemeFont("normal_font");
       var bold = Node.GetNode<Label>("%Title").GetThemeFont("font");
       board.Call("configure", field, labels, regular, bold, CanRemove);
@@ -72,40 +79,56 @@ public sealed class PearlDive : BalanceEventTemplate
       PlayCue("splash");
     });
 
-    if (!field.Call("accept_harvest", opened.ToArray()).AsBool())
+    var cellIndices = new List<int>(opened.Count);
+    int pearlChoice = -1;
+    foreach (int value in opened)
+    {
+      if (value is PearlChoiceSell or PearlChoiceTake)
+      {
+        if (pearlChoice != -1)
+          throw new InvalidOperationException("Duplicate pearl choice in pearl dive selection");
+        pearlChoice = value;
+      }
+      else
+      {
+        cellIndices.Add(value);
+      }
+    }
+
+    if (!field.Call("accept_harvest", cellIndices.ToArray()).AsBool())
       throw new InvalidOperationException("Invalid pearl dive selection");
 
     int gold = field.Call("gold").AsInt32();
     int poison = field.Call("poison").AsInt32();
     if (!field.Call("cleared").AsBool())
     {
+      if (pearlChoice != -1)
+        throw new InvalidOperationException("Unexpected pearl choice on uncleared board");
       await Settle(field.Call("finished").AsBool() ? "FORCED" : "STOP", gold, poison);
       return;
     }
 
     PlayCue("pearl");
     Atmosphere?.Call("reveal_pearl");
-    DynamicVars["Loot"].BaseValue = gold;
-    DynamicVars["Poison"].BaseValue = poison;
-    DynamicVars["TotalPoison"].BaseValue = poison + Bite;
-    SetEventState(PageDescription("PEARL"),
-    [
-      Option(Sell, "PEARL"),
-      CanRemove
-        ? Option(Take, "PEARL", HoverTipFactory.FromPower<PoisonPower>(poison + Bite))
-        : new EventOption(this, null, $"{Id.Entry}.pages.PEARL.options.TAKE_LOCKED", [])
-    ]);
-  }
+    if (pearlChoice == PearlChoiceTake)
+    {
+      if (!CanRemove)
+        throw new InvalidOperationException("Cannot take black pearl without removable cards");
+      PlayCue("bite");
+      var prefs = new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, 1);
+      var cards = await CardSelectCmd.FromDeckForRemoval(Owner!, prefs);
+      await CardPileCmd.RemoveFromDeck(cards.ToList());
+      await Settle("TAKE", gold, poison + Bite);
+      return;
+    }
 
-  private Task Sell() => Settle("SELL", Sale, DynamicVars["Poison"].IntValue);
+    if (pearlChoice == PearlChoiceSell)
+    {
+      await Settle("SELL", Sale, poison);
+      return;
+    }
 
-  private async Task Take()
-  {
-    PlayCue("bite");
-    var prefs = new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, 1);
-    var cards = await CardSelectCmd.FromDeckForRemoval(Owner!, prefs);
-    await CardPileCmd.RemoveFromDeck(cards.ToList());
-    await Settle("TAKE", DynamicVars["Loot"].IntValue, DynamicVars["TotalPoison"].IntValue);
+    throw new InvalidOperationException("Missing pearl choice on cleared board");
   }
 
   private async Task Settle(string page, int gold, int poison)

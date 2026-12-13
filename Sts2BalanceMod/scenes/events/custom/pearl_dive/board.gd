@@ -13,6 +13,8 @@ const PAPER := Color("ffefd2")
 const GOLD := Color("ffda68")
 const AQUA := Color("9fe8e9")
 const LIME := Color("bff278")
+const PEARL_SELL := 100
+const PEARL_TAKE := 101
 const NUMBERS := ["", "87dcff", "a7f689", "ff8971", "d39eff", "ffcc65", "88ffde", "f9eaba"]
 
 var field: Shoal
@@ -24,6 +26,10 @@ var shell: Texture2D
 var coin: Texture2D
 var venom: Texture2D
 var bank: Button
+var sell_button: Button
+var take_button: Button
+var awaiting_pearl_choice := false
+var pearl_choice := -1
 var hover := -1
 var pressed := -1
 var locked := false
@@ -46,28 +52,42 @@ func configure(model: Shoal, text: Dictionary, regular: Font, bold: Font, can_re
 	coin = load("res://images/atlases/ui_atlas.sprites/top_bar/top_bar_gold.tres")
 	venom = load("res://images/atlases/power_atlas.sprites/poison_power.tres")
 
-func _ready() -> void:
-	size = custom_minimum_size
-	position = (get_parent().size - size) / 2.0
-	bank = Button.new()
-	bank.name = "CashOut"
-	bank.size = Vector2(394,100)
-	bank.position = Vector2(LEDGER - 197,817)
-	bank.pivot_offset = bank.size * 0.5
-	bank.focus_mode = Control.FOCUS_NONE
-	bank.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+func _create_button(btn_name: String, pos: Vector2, sz: Vector2, tint: Color, action: Callable) -> Button:
+	var button := Button.new()
+	button.name = btn_name
+	button.size = sz
+	button.position = pos
+	button.pivot_offset = sz * 0.5
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var skin := StyleBoxTexture.new()
 	skin.texture = load("res://images/packed/common_ui/event_button.png")
 	skin.set_texture_margin_all(42)
-	bank.add_theme_stylebox_override("normal",skin)
-	bank.add_theme_stylebox_override("hover",skin)
-	bank.add_theme_stylebox_override("pressed",skin)
-	bank.add_theme_font_override("font",bold_font)
-	bank.add_theme_color_override("font_color",GOLD)
-	bank.mouse_entered.connect(func(): bank.scale = Vector2.ONE*1.025)
-	bank.mouse_exited.connect(func(): bank.scale = Vector2.ONE)
-	bank.pressed.connect(cash_out)
-	add_child(bank)
+	button.add_theme_stylebox_override("normal", skin)
+	button.add_theme_stylebox_override("hover", skin)
+	button.add_theme_stylebox_override("pressed", skin)
+	button.add_theme_stylebox_override("disabled", skin)
+	button.add_theme_font_override("font", bold_font)
+	button.add_theme_color_override("font_color", tint)
+	button.add_theme_color_override("font_hover_color", tint)
+	button.add_theme_color_override("font_pressed_color", tint)
+	button.add_theme_color_override("font_disabled_color", Color("7a8599"))
+	button.mouse_entered.connect(func():
+		if not button.disabled:
+			button.scale = Vector2.ONE * 1.025)
+	button.mouse_exited.connect(func(): button.scale = Vector2.ONE)
+	button.pressed.connect(action)
+	add_child(button)
+	return button
+
+func _ready() -> void:
+	size = custom_minimum_size
+	position = (get_parent().size - size) / 2.0
+	bank = _create_button("CashOut", Vector2(LEDGER - 197, 817), Vector2(394, 100), GOLD, cash_out)
+	sell_button = _create_button("SellPearl", Vector2(LEDGER - 197, 804), Vector2(394, 96), GOLD, _choose_pearl.bind(PEARL_SELL))
+	sell_button.hide()
+	take_button = _create_button("TakePearl", Vector2(LEDGER - 197, 916), Vector2(394, 96), Color("d8a7ff"), _choose_pearl.bind(PEARL_TAKE))
+	take_button.hide()
 	mouse_exited.connect(func(): _focus_cell(-1))
 	_refresh_bank()
 	_splash(field.start, 0)
@@ -82,6 +102,45 @@ func _refresh_bank() -> void:
 func _fitted_size(font: Font, text: String, px: int, width: float) -> int:
 	var measured := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	return px if measured <= width else maxi(14, floori(px*width/measured))
+
+func _fitted_multiline_size(font: Font, text: String, px: int, width: float) -> int:
+	var best := px
+	for line in text.split("\n"):
+		best = mini(best, _fitted_size(font, line, px, width))
+	return best
+
+func _show_pearl_choices() -> void:
+	var sell_title := str(labels.get("sell_title", ""))
+	var sell_desc: String = labels.sell % Shoal.SELL_GOLD
+	sell_button.text = ("%s\n%s" % [sell_title, sell_desc]) if not sell_title.is_empty() else sell_desc
+	sell_button.add_theme_font_size_override("font_size", _fitted_multiline_size(bold_font, sell_button.text, 22, 316))
+	sell_button.show()
+
+	if allow_removal:
+		var take_title := str(labels.get("take_title", ""))
+		var take_desc: String = labels.take % [field.gold(), Shoal.DOSE]
+		take_button.text = ("%s\n%s" % [take_title, take_desc]) if not take_title.is_empty() else take_desc
+		take_button.disabled = false
+		take_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	else:
+		var locked_title := str(labels.get("locked_title", ""))
+		var locked_desc := str(labels.locked)
+		take_button.text = ("%s\n%s" % [locked_title, locked_desc]) if not locked_title.is_empty() else locked_desc
+		take_button.disabled = true
+		take_button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	take_button.add_theme_font_size_override("font_size", _fitted_multiline_size(bold_font, take_button.text, 21, 316))
+	take_button.show()
+
+func _choose_pearl(choice: int) -> void:
+	if not awaiting_pearl_choice:
+		return
+	if choice == PEARL_TAKE and not allow_removal:
+		return
+	awaiting_pearl_choice = false
+	pearl_choice = choice
+	sell_button.hide()
+	take_button.hide()
+	_finish()
 
 func _process(dt: float) -> void:
 	time += dt
@@ -122,7 +181,16 @@ func _gui_input(event: InputEvent) -> void:
 			mark(i)
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if locked or not is_visible_in_tree() or not event.is_pressed() or event.is_echo():
+	if not is_visible_in_tree() or not event.is_pressed() or event.is_echo():
+		return
+	if awaiting_pearl_choice:
+		match event.keycode:
+			KEY_1: _choose_pearl(PEARL_SELL)
+			KEY_2: _choose_pearl(PEARL_TAKE)
+			_: return
+		get_viewport().set_input_as_handled()
+		return
+	if locked:
 		return
 	var i := maxi(0, hover)
 	match event.keycode:
@@ -168,11 +236,20 @@ func open_shell(i: int) -> void:
 		locked = true
 		bank.hide()
 		_focus_cell(-1)
-		message = labels.forced if bitten else labels.found
-		message_until = time + 1.3
-		queue_redraw()
-		await get_tree().create_timer(1.15).timeout
-		_finish()
+		if bitten:
+			message = labels.forced
+			message_until = time + 1.3
+			queue_redraw()
+			await get_tree().create_timer(1.15).timeout
+			_finish()
+		else:
+			message = labels.found
+			message_color = Color("d8a7ff")
+			message_until = INF
+			sound.emit("pearl")
+			awaiting_pearl_choice = true
+			_show_pearl_choices()
+			queue_redraw()
 
 func cash_out() -> void:
 	if locked or not is_visible_in_tree():
@@ -185,6 +262,8 @@ func _finish() -> void:
 	for i in Shoal.SIZE:
 		if field.opened & (1 << i):
 			revealed.append(i)
+	if pearl_choice >= 0:
+		revealed.append(pearl_choice)
 	harvested.emit(revealed)
 	finished.emit()
 
