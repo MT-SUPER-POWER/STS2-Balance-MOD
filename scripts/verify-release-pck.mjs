@@ -5,7 +5,14 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const monsterRoot = fileURLToPath(
   new URL("../Sts2BalanceMod/monsters/", import.meta.url),
 );
-const minigameResources = [
+const requiredResources = [
+  "vfx/vfx.atlas",
+  "scenes/events/custom/pearl_dive/minigame.tscn",
+  "scenes/events/custom/pearl_dive/vfx.tscn",
+  "scenes/events/custom/pearl_dive/board.gd",
+  "scenes/events/custom/pearl_dive/shoal.gd",
+  "scenes/events/custom/pearl_dive/clam.tscn",
+  "scenes/events/custom/pearl_dive/tide_clam.glb",
   "images/event_extras/cardui4.png",
   "images/event_extras/wheel.png",
   "images/event_extras/wheelArrow.png",
@@ -72,15 +79,99 @@ function readPackDirectory(pack) {
   return entries;
 }
 
+function verifyLocalizations(entries) {
+  const read = (lang, table) => {
+    const key = `Sts2BalanceMod/localization/${lang}/${table}`;
+    if (!entries.has(key)) throw new Error(`Missing translation table: ${key}`);
+    return JSON.parse(
+      entries
+        .get(key)
+        .toString("utf8")
+        .replace(/^\uFEFF/, ""),
+    );
+  };
+  const variables = (text) =>
+    [
+      ...new Set([...text.matchAll(/\{(\w+)[:}]/g)].map((m) => m[1])),
+      ...(text.match(/%d/g) ?? []),
+    ]
+      .sort()
+      .join(",");
+  const tables = [...entries.keys()]
+    .filter((p) => /^Sts2BalanceMod\/localization\/eng\/[^/]+\.json$/.test(p))
+    .map((p) => path.basename(p));
+  if (!tables.includes("events.json") || !tables.includes("settings_ui.json"))
+    throw new Error("Missing event or settings localization.");
+  for (const table of tables) {
+    const en = read("eng", table);
+    for (const lang of ["zhs", "ita", "rus"]) {
+      const localized = read(lang, table);
+      for (const key of new Set([
+        ...Object.keys(en),
+        ...Object.keys(localized),
+      ])) {
+        if (
+          typeof en[key] !== "string" ||
+          typeof localized[key] !== "string" ||
+          variables(en[key]) !== variables(localized[key]) ||
+          (en[key] && !localized[key])
+        ) {
+          throw new Error(
+            `Invalid translation or placeholders: ${lang}/${table} ${key}`,
+          );
+        }
+      }
+    }
+  }
+}
+
 export async function verifyReleasePck(packPath) {
   const entries = readPackDirectory(await readFile(packPath));
   const spinePaths = (await readdir(monsterRoot, { recursive: true }))
     .filter((name) => /\.(spatlas|spskel)$/.test(name))
     .map((name) => `Sts2BalanceMod/monsters/${name.split(path.sep).join("/")}`);
 
+  const resources = new Set(
+    requiredResources.map((p) => `Sts2BalanceMod/${p}`),
+  );
+  const sceneRoot = fileURLToPath(
+    new URL("../Sts2BalanceMod/scenes/", import.meta.url),
+  );
+  for (const file of await readdir(sceneRoot, { recursive: true })) {
+    const name = file.split(path.sep).join("/");
+    if (
+      /^(encounters\/[^/]+|events\/custom\/[^/]+\/(vfx|minigame))\.tscn$/.test(
+        name,
+      )
+    )
+      resources.add(`Sts2BalanceMod/scenes/${name}`);
+  }
+  for (const [name, data] of entries) {
+    if (!name.startsWith("Sts2BalanceMod/")) continue;
+    if (
+      name.includes("/preview/") ||
+      name.startsWith("Sts2BalanceMod/scenes/events/default_event_layout.")
+    )
+      throw new Error(`Preview-only resource in PCK: ${name}`);
+    // Type-based lookups are case-sensitive in the pack, even on Windows.
+    if (
+      /^Sts2BalanceMod\/images\/(events|relics|powers|card_portraits)\/.*\.png(\.import)?$/.test(
+        name,
+      ) &&
+      /^[a-z]/.test(path.basename(name))
+    )
+      throw new Error(`Expected a PascalCase asset name: ${name}`);
+    if (/\.(tscn|tres|gdshader)$/.test(name)) {
+      for (const [, ref] of data
+        .toString("utf8")
+        .matchAll(/"res:\/\/(Sts2BalanceMod\/[^"]+)"/g))
+        resources.add(ref);
+    } else if (/\.(import|remap)$/.test(name)) {
+      resources.add(name.replace(/\.(import|remap)$/, ""));
+    }
+  }
   const missing = spinePaths.filter((name) => !entries.get(name)?.length);
-  for (const name of minigameResources) {
-    const resource = `Sts2BalanceMod/${name}`;
+  for (const resource of resources) {
     const remap = (
       entries.get(`${resource}.import`) ?? entries.get(`${resource}.remap`)
     )?.toString("utf8");
@@ -96,6 +187,7 @@ export async function verifyReleasePck(packPath) {
     );
   }
 
+  verifyLocalizations(entries);
   const embeddedManifest = entries.get(manifestName);
   if (!embeddedManifest) {
     throw new Error(`PCK is missing ${manifestName}.`);
@@ -115,7 +207,7 @@ export async function verifyReleasePck(packPath) {
   }
 
   console.log(
-    `Verified PCK manifest, ${spinePaths.length} Spine files and ${minigameResources.length} minigame resources.`,
+    `Verified PCK manifest, ${spinePaths.length} Spine files, ${resources.size} resources and 4 locales.`,
   );
 }
 

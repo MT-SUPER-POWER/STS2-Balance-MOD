@@ -49,6 +49,19 @@ dotnet build
 - 修改后关闭并重新启动游戏。编译成功不等于运行正常，Windows 日志在 `%AppData%/SlayTheSpire2/logs/godot.log`。
 - 处理图片时才需要安装 `uv`，在 `image_gen/` 运行 `uv sync`。用到参考子模块时运行 `git submodule update --init --recursive`，子模块仅作只读参考。
 
+## GitHub 测试包与正式版
+
+| 用途 | 触发方式 | 产物 |
+| --- | --- | --- |
+| Nightly 测试 | 推送 `dev` 或在 Actions 手动运行 Nightly。手动运行总是构建最新的 `dev` | 固定预发布 `nightly`，文件名 `Sts2BalanceMod-nightly.zip` |
+| 正式版 | 在 `main` 准备正式版本并推送 `vX.X.X` 标签 | 独立正式 Release |
+
+Nightly 首次发布成功后，下载地址固定为 [Sts2BalanceMod-nightly.zip](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/releases/download/nightly/Sts2BalanceMod-nightly.zip)。构建记录保留 ZIP 和 SHA-256 校验文件 7 天。测试版只在构建目录写入下一补丁版本的预发布号，包含运行编号、重试次数和提交短哈希。源码版本、正式版 Latest 和 Steam 工坊保持不变。
+
+首次启用时，将工作流和配套脚本同步到默认分支，GitHub 才会显示[手动运行入口](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)。如果 `dev` 相对默认分支改动了 `.github/workflows/`，GitHub 的[发布接口](https://docs.github.com/en/rest/releases/releases#create-a-release)还要求工作流写权限。可先同步工作流，或仅为本仓库配置有 Contents 和 Workflows 写权限的 `NIGHTLY_RELEASE_TOKEN`。只有发布步骤读取此密钥，常规发布使用内置令牌。
+
+两种构建共用 [build-mod](.github/actions/build-mod/action.yml)，从干净的资源目录导出 PCK，验证采珠棋盘、四语占位符、Spine、场景和 ZIP。运行 `node --test .github/scripts/nightly.test.js` 可离线验证发布、过期构建跳过和失败回滚。
+
 ## 用 Node.js 更新 Steam 创意工坊
 
 上传需要 Windows x64、x64 版 Node.js 22.18+（推荐 24+，原生支持直接运行 `.mts`）和已登录的 Steam 客户端，且 Steam 账号须有权更新 `workshop/mod_id.txt` 指向的条目。脚本通过仓库已有的 Steamworks DLL 提交。

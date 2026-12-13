@@ -7,6 +7,8 @@
 
 ## 最近完成
 
+- [x] **CI-NIGHTLY** — `dev` 推送或手动触发测试包构建，校验资源、清单和 ZIP 后更新固定的 `nightly` 预发布。`main` 保留正式发布流程。
+
 - [x] **ENCOUNTER-SCENES** — 竞技场两战、心灵绽放史莱姆 Boss 与红面具强盗的站位移入 [scenes/encounters](../Sts2BalanceMod/scenes/encounters/)。七个遭遇模型统一通过 `ModAssetPaths.EncounterScene` 定位六份场景，保留节点名和坐标。
 
 - [x] **EVENT-PEARL-DIVE** — 暗港「请勿敲击」已加入游戏事件池，保留[独立试玩](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/pearl_dive.tscn)。每人一盘，分开结算金币、删牌与下一战中毒。读档保留待结算的中毒。

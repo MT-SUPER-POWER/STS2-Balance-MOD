@@ -16,7 +16,6 @@ permissions:
 
 env:
   MOD_NAME: Sts2BalanceMod
-  GODOT_VERSION: 4.5.1
   RELEASE_TAG: ${{ github.event.inputs.tag_name || github.ref_name }}
 
 jobs:
@@ -26,6 +25,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check stable release tag
+        shell: bash
+        run: |
+          [[ "$RELEASE_TAG" == v* && "$RELEASE_TAG" != *-nightly* ]] || {
+            echo "Use the Nightly workflow for test builds." >&2
+            exit 1
+          }
 
       - name: Extract Changelog
         id: changelog_reader
@@ -35,29 +48,14 @@ jobs:
           script: |
             return require('./.github/scripts/extract-changelog.js')({
               context,
-              tagOverride: '${{ env.RELEASE_TAG }}'
+              tagOverride: process.env.RELEASE_TAG
             });
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+      - name: Build and verify
+        uses: ./.github/actions/build-mod
         with:
-          dotnet-version: "9.0.x"
-
-      - name: Setup Godot Mono and Export Templates
-        run: bash .github/scripts/setup-godot.sh ${{ env.GODOT_VERSION }}
-
-      - name: Update version in mod json
-        run: node .github/scripts/update-mod-version.js ${{ env.RELEASE_TAG }}
-
-      - name: Compile & Publish
-        run: dotnet publish -c Release /p:ContinuousIntegrationBuild=true /p:SkipGodotExport=true
-
-      - name: Export PCK
-        continue-on-error: true
-        run: ./godot --headless --export-pack "Sts2BalanceMod" "$(pwd)/dist/Sts2BalanceMod/Sts2BalanceMod.pck" 2>&1
-
-      - name: Verify and Package
-        run: bash .github/scripts/package-release.sh ${{ env.RELEASE_TAG }}
+          version: ${{ env.RELEASE_TAG }}
+          archive: ${{ env.RELEASE_TAG }}
 
       - name: Create GitHub Release and Upload Asset
         uses: softprops/action-gh-release@v2

@@ -1,0 +1,24 @@
+name: Build mod package
+description: Build the Release DLL, export the Godot pack, and verify the installable ZIP.
+inputs:
+  version:
+    description: Version to embed in the manifest and Godot pack
+    required: true
+  archive:
+    description: ZIP filename suffix
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: "9.0.x"
+    - name: Setup Godot Mono and export templates
+      shell: bash
+      run: bash .github/scripts/setup-godot.sh 4.5.1
+    - name: Build and verify mod package
+      shell: bash
+      env:
+        MOD_VERSION: ${{ inputs.version }}
+        ARCHIVE_SUFFIX: ${{ inputs.archive }}
+      run: bash .github/scripts/build-mod.sh "$MOD_VERSION" "$ARCHIVE_SUFFIX"

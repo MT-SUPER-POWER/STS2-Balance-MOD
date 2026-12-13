@@ -18,9 +18,11 @@ on:
       - "pnpm-lock.yaml"
       - "Sts2BalanceMod.json"
       - ".github/workflows/**"
+      - ".github/actions/**"
       - ".github/scripts/**"
+      - "scripts/verify-release-pck.mjs"
   pull_request:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - "**.cs"
       - "**.csproj"
@@ -36,7 +38,9 @@ on:
       - "pnpm-lock.yaml"
       - "Sts2BalanceMod.json"
       - ".github/workflows/**"
+      - ".github/actions/**"
       - ".github/scripts/**"
+      - "scripts/verify-release-pck.mjs"
   workflow_dispatch:
 
 concurrency:
@@ -79,18 +83,26 @@ jobs:
       - name: Build project
         run: dotnet build --no-restore -c Debug /p:ContinuousIntegrationBuild=true /p:SkipGodotExport=true
 
-      - name: Run code & format check
+      - name: Test publishing, multiplayer settings and formatting
         id: check
         run: |
           set -o pipefail
-          pnpm run check 2>&1 | tee check-output.txt
+          {
+            node --test .github/scripts/nightly.test.js &&
+            dotnet run --project docs/tests/settings/SettingsChecks.csproj &&
+            pnpm run check
+          } 2>&1 | tee check-output.txt
 
       - name: Save report files on failure
         if: failure() && github.event_name == 'pull_request'
         run: |
           mkdir -p report
           echo "${{ github.event.pull_request.number }}" > report/pr_number.txt
-          cp check-output.txt report/check-output.txt
+          if [[ -s check-output.txt ]]; then
+            cp check-output.txt report/check-output.txt
+          else
+            echo "The job failed before checks ran. See the Actions log." > report/check-output.txt
+          fi
 
       - name: Upload check report artifact
         if: failure() && github.event_name == 'pull_request'
