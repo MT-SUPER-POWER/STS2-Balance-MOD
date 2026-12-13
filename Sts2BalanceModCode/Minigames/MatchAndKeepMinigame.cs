@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.UI;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.HoverTips;
@@ -140,8 +141,20 @@ public sealed class MatchAndKeepMinigame
       board.Connect("hover_card", Callable.From<Control, int>((slot, index) =>
       {
         NHoverTipSet.Remove(slot);
-        if (index >= 0)
-          NHoverTipSet.CreateAndShow(slot, Cards[index].HoverTips);
+        if (index < 0)
+        {
+          return;
+        }
+
+        NHoverTipSet? tip = NHoverTipSet.CreateAndShow(slot, Cards[index].HoverTips);
+        if (tip is null)
+        {
+          return;
+        }
+
+        Rect2 rect = slot.GetGlobalRect().GrowIndividual(10f, 0f, 10f, 0f);
+        tip.SetAlignment(rect, HoverTip.GetHoverTipAlignment(slot, 0.55f));
+        tip.SetFollowOwner();
       }));
       board.Call("configure", identities, labels, Callable.From<int, Control>(CreateFace));
     });

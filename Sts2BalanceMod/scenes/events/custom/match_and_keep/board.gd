@@ -81,8 +81,10 @@ func _highlight(i: int, active: bool) -> void:
 	slot.scale = Vector2.ONE * (1.05 if active else 1.0)
 	slot.z_index = int(active)
 	slot.get_node("Flip/Back").modulate = Color(1.13, 1.1, 1.0) if active else Color.WHITE
-	if slot.get_node("Flip/Face").visible and not slot.disabled:
-		hover_card.emit(slot, i if active else -1)
+	if active and slot.get_node("Flip/Face").visible and not slot.disabled:
+		hover_card.emit(slot, i)
+	else:
+		hover_card.emit(slot, -1)
 
 func _flip(i: int, up: bool) -> void:
 	var slot := _slot(i)
@@ -160,5 +162,4 @@ func _choose(i: int) -> void:
 
 func _exit_tree() -> void:
 	for slot in $Grid.get_children():
-		if slot.get_node("Flip/Face").visible and not slot.disabled:
-			hover_card.emit(slot, -1)
+		hover_card.emit(slot, -1)
