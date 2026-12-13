@@ -173,7 +173,7 @@ uv run events                                 # 事件背景图（3440×1616）
 
 ## 约束
 
-- **子模块只读**（`docs/references/WatcherMod`、`docs/references/ActsFromThePast`），不要提交改动
+- **参考代码只读**（`docs/references/WatcherMod` 子模块、`docs/references/ActsFromThePast` 本地归档快照），不要修改或提交业务改动
 - `.gitignore` 中的目录（`bin/`、`dist/`、`.godot/`、`*.uid`、`*.import`）不要提交
 - 修改现有卡牌/遗物/能力/怪物 → 用 Harmony Patch，不要新建替代品（除非明确要求新增）
 - 注释标签：`TODO` `FIXME` `WARNING` `NOTE` `BUG` 等用于标记非显而易见的决策
