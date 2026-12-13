@@ -18,6 +18,10 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Powers;
 [RegisterPower]
 public sealed class AsleepLagavulinPower() : BalancePowerTemplate(PowerType.Buff, PowerStackType.Counter)
 {
+  public override PowerAssetProfile AssetProfile => new(
+    IconPath: ModAssetPaths.PowerIcon("AsleepLagavulinPower.png"),
+    BigIconPath: "res://images/powers/asleep_power.png");
+
   public override async Task AfterDamageReceived(
     PlayerChoiceContext choiceContext,
     Creature target,

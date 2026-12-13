@@ -32,7 +32,7 @@ public sealed class MindBloomHexaghost : BalanceEncounterTemplate
       ModAssetPaths.Resource("monsters", "hexaghost", "plasma2.png"),
       ModAssetPaths.Resource("monsters", "hexaghost", "plasma3.png"),
       ModAssetPaths.Resource("monsters", "hexaghost", "shadow.png"),
-      ModAssetPaths.Resource("vfx", "vfx.atlas"),
+      // LibGdxAtlas reads the text index via FileAccess. Only preload its textures.
       ModAssetPaths.Resource("vfx", "vfx.png"),
       ModAssetPaths.Resource("vfx", "vfx2.png"),
     ]);

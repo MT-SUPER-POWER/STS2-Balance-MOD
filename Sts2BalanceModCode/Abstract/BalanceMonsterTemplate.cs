@@ -19,6 +19,10 @@ public abstract class BalanceMonsterTemplate : ModMonsterTemplate
 
   public override LocString Title => MonsterLoc("name");
 
+  // Vanilla derives a death event from the monster ID. Our IDs have no FMOD
+  // bank entries, so use the monster's existing impact sound instead.
+  public override string DeathSfx => TakeDamageSfx;
+
   /// <summary>
   /// 获取当前怪物的本地化文本（key 格式为 {LocalizationEntry}.{subKey}）。
   /// </summary>

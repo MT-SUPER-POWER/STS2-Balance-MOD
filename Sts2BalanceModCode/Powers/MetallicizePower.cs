@@ -16,6 +16,10 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Powers;
 [RegisterPower]
 public sealed class MetallicizePower() : BalancePowerTemplate(PowerType.Buff, PowerStackType.Counter)
 {
+  public override PowerAssetProfile AssetProfile => new(
+    IconPath: "res://images/atlases/power_atlas.sprites/plating_power.tres",
+    BigIconPath: "res://images/powers/plating_power.png");
+
   public override bool ShouldScaleInMultiplayer => true;
 
   public override async Task BeforeSideTurnEndEarly(
