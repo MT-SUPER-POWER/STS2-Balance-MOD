@@ -20,23 +20,44 @@ dotnet publish Sts2BalanceMod.csproj -c Release -p:ContinuousIntegrationBuild=tr
 
 # Export from a clean resource project. This excludes build outputs, reference
 # assets and workshop files from both the import scan and the PCK.
-project=$(mktemp -d .godot/ci-export.XXXXXXXX)
-cp -R Sts2BalanceMod Sts2BalanceMod.json project.godot export_presets.cfg "$project/"
-# The vanilla editor lacks the game's Spine extension. Preserve text scenes
-# so the game resolves those classes with its own runtime at load time.
-printf '\n[editor]\nexport/convert_text_resources_to_binary=false\n' >> "$project/project.godot"
+prepare_project() {
+  project=$(mktemp -d .godot/ci-export.XXXXXXXX)
+  cp -R Sts2BalanceMod Sts2BalanceMod.json project.godot export_presets.cfg "$project/"
+  # The vanilla editor lacks the game's Spine extension. Preserve text scenes
+  # so the game resolves those classes with its own runtime at load time.
+  printf '\n[editor]\nexport/convert_text_resources_to_binary=false\n' >> "$project/project.godot"
+}
+
+prepare_project
 echo "==> Checking pearl dive boards and payouts..."
 "${GODOT_BIN:-./godot}" --headless --path "$project" --script "$PWD/docs/tests/events/pearl_dive.gd" --quit-after 10 \
   > dist/pearl-dive.log 2>&1 || { cat dist/pearl-dive.log; exit 1; }
 cat dist/pearl-dive.log
 grep -q '^PASS:' dist/pearl-dive.log
-log=dist/export-pack.log
-status=0
-"${GODOT_BIN:-./godot}" --headless --path "$project" --export-pack Sts2BalanceMod "$PWD/$pack" > "$log" 2>&1 || status=$?
-cat "$log"
-if (( status != 0 )) || grep -Eq '^(SCRIPT |SHADER )?ERROR:' "$log"; then
-  echo "Godot export failed (exit $status). See $log" >&2
-  exit 1
-fi
+
+for attempt in 1 2; do
+  log="dist/export-pack-$attempt.log"
+  candidate="$PWD/$project.pck"
+  status=0
+  "${GODOT_BIN:-./godot}" --headless --path "$project" --export-pack Sts2BalanceMod "$candidate" > "$log" 2>&1 || status=$?
+  cat "$log"
+  if grep -Eq '^(SCRIPT |SHADER )?ERROR:' "$log"; then
+    echo "Godot reported resource errors. See $log" >&2
+    exit 1
+  fi
+  # Godot 4.5.1 can segfault during first import. Never reuse the partial
+  # pack or import cache, and never retry ordinary validation failures.
+  if (( status == 139 && attempt == 1 )); then
+    echo "Godot crashed during import. Retrying once in a fresh project." >&2
+    prepare_project
+    continue
+  fi
+  if (( status != 0 )) || [[ ! -s "$candidate" ]]; then
+    echo "Godot export failed (exit $status). See $log" >&2
+    exit 1
+  fi
+  mv "$candidate" "$pack"
+  break
+done
 
 bash .github/scripts/package-release.sh "$archive" "$version"
