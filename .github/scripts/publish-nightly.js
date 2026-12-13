@@ -13,13 +13,18 @@ async function optional(request) {
   }
 }
 
-function readBuild() {
-  const data = readFileSync(`dist/${name}`);
+function verifyChecksum(data, checksum) {
   const digest = createHash('sha256').update(data).digest('hex');
-  const checksum = readFileSync(`dist/${name}.sha256`, 'utf8').trim();
-  if (!data.length || checksum !== `${digest}  ${name}`) {
+  // sha256sum uses a space for text mode and '*' for binary mode (Git Bash).
+  if (!data.length || ![`${digest}  ${name}`, `${digest} *${name}`].includes(checksum.trimEnd())) {
     throw new Error('Nightly artifact checksum mismatch');
   }
+  return digest;
+}
+
+function readBuild() {
+  const data = readFileSync(`dist/${name}`);
+  const digest = verifyChecksum(data, readFileSync(`dist/${name}.sha256`, 'utf8'));
   return { data, digest, sha: process.env.DEV_SHA, version: process.env.NIGHTLY_VERSION };
 }
 
@@ -114,3 +119,4 @@ async function publishNightly({ github, context, core }, build = readBuild()) {
 }
 
 module.exports = publishNightly;
+module.exports.verifyChecksum = verifyChecksum;

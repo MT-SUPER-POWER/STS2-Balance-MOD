@@ -11,6 +11,14 @@ const data = Buffer.from('test archive');
 const digest = createHash('sha256').update(data).digest('hex');
 const build = { sha, version: nightlyVersion('v0.5.8', sha, '23', '2'), data, digest };
 
+test('verify sha256sum text and binary markers without accepting another file or payload', () => {
+  assert.equal(publish.verifyChecksum(data, `${digest}  ${name}\n`), digest);
+  assert.equal(publish.verifyChecksum(data, `${digest} *${name}\r\n`), digest);
+  assert.throws(() => publish.verifyChecksum(Buffer.from('changed'), `${digest} *${name}`), /checksum/);
+  assert.throws(() => publish.verifyChecksum(data, `${digest}  other.zip`), /checksum/);
+  assert.throws(() => publish.verifyChecksum(data, `${digest} *${name}\nextra`), /checksum/);
+});
+
 // Exercise the writer without an authenticated client or any GitHub mutations.
 function fixture({ existing = true, fail, corrupt, advance, head = sha } = {}) {
   const state = {
