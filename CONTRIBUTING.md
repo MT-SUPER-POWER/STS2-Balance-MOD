@@ -53,14 +53,12 @@ dotnet build
 
 | 用途 | 触发方式 | 产物 |
 | --- | --- | --- |
-| Nightly 测试 | 推送 `dev` 或在 Actions 手动运行 Nightly。手动运行总是构建最新的 `dev` | 固定预发布 `nightly`，文件名 `Sts2BalanceMod-nightly.zip` |
-| 正式版 | 在 `main` 准备正式版本并推送 `vX.X.X` 标签 | 独立正式 Release |
+| 预发布测试包 | 推送 `vX.Y.Z-beta.1` / `vX.Y.Z-rc.1` 等 `v*-*` 预发布标签，或在 Actions 手动运行 `Prerelease Mod` | 独立 GitHub Pre-release（不设为 Latest），文件名 `Sts2BalanceMod-vX.Y.Z-*.zip` |
+| 正式版 | 在 `main` 准备正式版本并推送 `vX.Y.Z` 标签（或在 Actions 手动运行 `Release Mod`） | 独立正式 Release（设为 Latest），文件名 `Sts2BalanceMod-vX.Y.Z.zip` |
 
-Nightly 首次发布成功后，下载地址固定为 [Sts2BalanceMod-nightly.zip](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/releases/download/nightly/Sts2BalanceMod-nightly.zip)。构建记录保留 ZIP 和 SHA-256 校验文件 7 天。测试版只在构建目录写入下一补丁版本的预发布号，包含运行编号、重试次数和提交短哈希。源码版本、正式版 Latest 和 Steam 工坊保持不变。
+日常推送 `dev` 仅运行代码检查，不再自动触发打包。推送预发布标签时，[prerelease.yml](.github/workflows/prerelease.yml) 会将对应标签写入构建产物的 `Sts2BalanceMod.json` 并附带 `.sha256` 校验文件，源码版本、正式版 Latest 和 Steam 工坊保持不变；[extract-changelog.js](.github/scripts/extract-changelog.js) 会优先匹配精确标签段落，未命中时回退至基础版本（如 `v0.6.0`）或 `Unreleased`。
 
-首次启用时，将工作流和配套脚本同步到默认分支，GitHub 才会显示[手动运行入口](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)。如果 `dev` 相对默认分支改动了 `.github/workflows/`，GitHub 的[发布接口](https://docs.github.com/en/rest/releases/releases#create-a-release)还要求工作流写权限。可先同步工作流，或仅为本仓库配置有 Contents 和 Workflows 写权限的 `NIGHTLY_RELEASE_TOKEN`。只有发布步骤读取此密钥，常规发布使用内置令牌。
-
-两种构建共用 [build-mod](.github/actions/build-mod/action.yml)，从干净的资源目录导出 PCK，验证采珠棋盘、四语占位符、Spine、场景和 ZIP。运行 `node --test .github/scripts/nightly.test.js` 可离线验证发布、过期构建跳过和失败回滚。
+两种构建共用 [build-mod](.github/actions/build-mod/action.yml)，从干净的资源目录导出 PCK，验证采珠棋盘、四语占位符、Spine、场景和 ZIP。运行 `node --test .github/scripts/release-tags.test.js` 可离线验证标签互斥规则与更新日志提取逻辑。如需在 GitHub 网页端使用 `workflow_dispatch` 手动触发，需先将工作流同步到默认分支；直接推送标签则对任意已打标签的提交立即生效。
 
 ## 用 Node.js 更新 Steam 创意工坊
 

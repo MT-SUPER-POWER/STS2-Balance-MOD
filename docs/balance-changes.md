@@ -7,7 +7,7 @@
 
 ## 最近完成
 
-- [x] **CI-NIGHTLY** — `dev` 推送或手动触发测试包构建，校验资源、清单和 ZIP 后更新固定的 `nightly` 预发布。`main` 保留正式发布流程。
+- [x] **CI-PRERELEASE** — 推送 `v*-*` 预发布标签（如 `v0.6.0-beta.1`）或手动触发测试包构建，校验资源、清单和 ZIP 后发布独立 GitHub Pre-release（不设为 Latest）；`release.yml` 仅响应 `vX.Y.Z` 正式标签。
 
 - [x] **ENCOUNTER-SCENES** — 竞技场两战、心灵绽放史莱姆 Boss 与红面具强盗的站位移入 [scenes/encounters](../Sts2BalanceMod/scenes/encounters/)。七个遭遇模型统一通过 `ModAssetPaths.EncounterScene` 定位六份场景，保留节点名和坐标。
 

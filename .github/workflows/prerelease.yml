@@ -1,0 +1,76 @@
+name: Prerelease Mod
+
+on:
+  push:
+    tags:
+      - "v*-*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "预发布版本标签 (例如 v0.6.0-beta.1 或 v0.6.0-rc.1)"
+        required: true
+        type: string
+
+concurrency:
+  group: prerelease-${{ github.event.inputs.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  MOD_NAME: Sts2BalanceMod
+  RELEASE_TAG: ${{ github.event.inputs.tag_name || github.ref_name }}
+
+jobs:
+  build-and-prerelease:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check pre-release tag
+        run: node .github/scripts/release-tags.js prerelease "$RELEASE_TAG"
+
+      - name: Extract Changelog
+        id: changelog_reader
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const notes = require('./.github/scripts/extract-changelog.js')({
+              context,
+              tagOverride: process.env.RELEASE_TAG
+            });
+            const notice = [
+              '> **测试版 / Pre-release**：此版本为预发布测试包，不会设为正式版 Latest。',
+              '> 下载 ZIP 后将其中三个文件解压到游戏的 `mods/Sts2BalanceMod/`，并安装 `STS2-RitsuLib`。联机时请确保所有玩家使用相同版本。',
+            ].join('\n');
+            core.setOutput('body', notes ? `${notice}\n\n${notes}` : notice);
+            core.setOutput('has_notes', notes ? 'true' : 'false');
+
+      - name: Build and verify
+        uses: ./.github/actions/build-mod
+        with:
+          version: ${{ env.RELEASE_TAG }}
+          archive: ${{ env.RELEASE_TAG }}
+
+      - name: Create GitHub Pre-release and Upload Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ env.MOD_NAME }} ${{ env.RELEASE_TAG }} (Pre-release)
+          body: ${{ steps.changelog_reader.outputs.body }}
+          files: |
+            dist/Sts2BalanceMod-${{ env.RELEASE_TAG }}.zip
+            dist/Sts2BalanceMod-${{ env.RELEASE_TAG }}.zip.sha256
+          prerelease: true
+          make_latest: false
+          generate_release_notes: ${{ steps.changelog_reader.outputs.has_notes != 'true' }}

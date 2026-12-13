@@ -4,10 +4,11 @@ on:
   push:
     tags:
       - "v*"
+      - "!v*-*"
   workflow_dispatch:
     inputs:
       tag_name:
-        description: "发布版本标签 (例如 v0.3.8)"
+        description: "发布版本标签 (例如 v0.6.0)"
         required: true
         type: string
 
@@ -33,12 +34,7 @@ jobs:
           node-version: 22
 
       - name: Check stable release tag
-        shell: bash
-        run: |
-          [[ "$RELEASE_TAG" == v* && "$RELEASE_TAG" != *-nightly* ]] || {
-            echo "Use the Nightly workflow for test builds." >&2
-            exit 1
-          }
+        run: node .github/scripts/release-tags.js stable "$RELEASE_TAG"
 
       - name: Extract Changelog
         id: changelog_reader
