@@ -1,7 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-// Coordinates on WheelOfChange.png. TextureRect handles the viewport crop.
+// Preserve the 3440 x 1616 stage and all lamp positions. Only the floor and
+// the shadows beyond the curtains extend past the illustration's edges.
 uniform float marquee : hint_range(0.0, 1.5) = 1.0;
 uniform float spotlights : hint_range(0.0, 1.5) = 1.0;
 instance uniform float chase = 0.0;
@@ -17,9 +18,13 @@ const vec2 ARCH[8] = {
 	vec2(1350,201), vec2(1419,321), vec2(1426,470), vec2(1425,644)
 };
 varying vec4 tint;
+varying vec2 stage_pixel;
 
 void vertex() {
 	tint = COLOR;
+	vec2 center = 0.5 / TEXTURE_PIXEL_SIZE;
+	VERTEX = center + (VERTEX - center) * 1.8;
+	stage_pixel = VERTEX;
 }
 
 float pool(vec2 d, vec2 radius) {
@@ -54,8 +59,19 @@ vec3 beam(vec2 p, vec2 source, float slope, vec3 lamp) {
 }
 
 void fragment() {
-	vec2 p = UV / TEXTURE_PIXEL_SIZE;
-	vec3 paint = texture(TEXTURE, UV).rgb;
+	vec2 p = stage_pixel;
+	vec2 size = 1.0 / TEXTURE_PIXEL_SIZE;
+	vec2 sample_pixel = p;
+	// Ease into the floor extension below the brass rim. Keep the reflections
+	// under their lamps and preserve the slope where the painted tiles meet it.
+	float depth = max(p.y - 1490.0, 0.0);
+	if (depth > 0.0) {
+		float reach = size.y - 1491.0;
+		sample_pixel.y = 1490.0 + reach * depth / length(vec2(depth, reach));
+		sample_pixel.x += (size.x * 0.5 - p.x) * (p.y - sample_pixel.y) / (p.y + 3700.0);
+	}
+	vec2 uv = clamp(sample_pixel, vec2(0.5), size - 0.5) * TEXTURE_PIXEL_SIZE;
+	vec3 paint = texture(TEXTURE, uv).rgb;
 	float phase = TIME * 2.25 + chase;
 	vec3 light = vec3(0.0);
 	if (p.x < 1690.0 && p.y < 850.0) {
@@ -91,5 +107,7 @@ void fragment() {
 		lit += stage * spotlights * smoothstep(1450.0, 1760.0, p.x);
 	}
 	if (!playing) { lit *= 1.0 - 0.45 * pool(p - vec2(2370, 761), vec2(772, 471)); }
-	COLOR = vec4(lit, 1.0) * tint;
+	float edge = max(max(-p.x, p.x - size.x), -p.y);
+	float darkness = max(smoothstep(-48.0, 225.0, edge), smoothstep(0.0, 445.0, depth));
+	COLOR = vec4(mix(lit, vec3(0.021, 0.011, 0.039), darkness), 1.0) * tint;
 }

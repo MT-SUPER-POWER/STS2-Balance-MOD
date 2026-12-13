@@ -38,6 +38,9 @@ public sealed class MaskedBandits : BalanceEventTemplate
 
   public override EventLayoutType LayoutType => EventLayoutType.Combat;
 
+  // The embedded combat room draws the three bandits. There is no event portrait.
+  public override EventAssetProfile AssetProfile => new();
+
   public override EncounterModel CanonicalEncounter => ModelDb.Encounter<RedMaskBandits>();
 
   /// <summary>
@@ -55,7 +58,7 @@ public sealed class MaskedBandits : BalanceEventTemplate
     return
     [
       Option(Pay),
-      Option(Fight),
+      Option(Fight, "INITIAL", HoverTipFactory.FromRelic<RedMask>()),
     ];
   }
 

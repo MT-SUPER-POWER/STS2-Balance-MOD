@@ -1,6 +1,6 @@
 # Sts2BalanceMod — 事件与遭遇手册 (Events Guide)
 
-本文档归纳整理了 **Sts2BalanceMod** 中所有调整的原版事件以及新增回归的 1 代经典事件。
+本文档介绍 **Sts2BalanceMod** 的原创事件、原版调整和一代回归事件。
 
 ## 自定义事件场景
 
@@ -13,26 +13,28 @@
 | [对对碰](../Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn) | 点击「继续」查看规则，再点「开始小游戏」。4×3 暗牌，5 次机会。预览用固定的 6 对样例牌，游戏中使用事件实际抽取的卡牌。 |
 | [大转盘](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/wheel_of_change.tscn) | 点击「转动」进入小游戏，点弯箭头或按回车旋转。预览随机展示六种落点，游戏中由事件先确定结果，场景只控制旋转和停靠。 |
 
-两个场景共用 `NMinigameOverlay` 连接游戏的弹层栈。C# 负责卡池、随机结果与发奖，Godot 负责布局、输入和动画。对对碰的暗牌使用普通按钮，首次翻开时才创建正面，翻回或移除时清理悬停提示。
+对对碰、大转盘与请勿敲击共用 `NMinigameOverlay` 接入游戏弹层。对对碰首次翻开时才创建原版卡牌，翻回或移除时清理悬浮提示。联机时同步配对位置，每位玩家每配成一对获得一张牌。
 
 每个事件的 `vfx.tscn` 挂在原版 `Portrait` 下，初始选项、小游戏和结算共用一个背景。进入小游戏时收起正文和选项，只加载 `minigame.tscn` 前景。退出时恢复事件内容。替换底图时需核对灯芯、灯泡和舞台射灯的位置。
 
 - [对对碰烛光](../Sts2BalanceMod/scenes/events/custom/match_and_keep/candlelight.gdshader) 在暗青色镜片上绘制两处烛火倒影和金框投影。底图保留 1672×940 原尺寸，镜片中心为（770, 321）。`Illustration/Flames` 下五支蜡烛和两盏壁灯各自缓慢摆动，镜片倒影与对应火苗共用 [运动和亮度函数](../Sts2BalanceMod/scenes/events/custom/match_and_keep/flame_motion.gdshaderinc)。翻开和翻回各用 0.12 秒，使用原版发牌声。两张牌一起翻回时只播放一次。
-- [转盘舞台灯](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/stage_lights.gdshader) 让拱门和桌沿的灯泡依次亮起。转盘角速度控制跑马灯，落点确定后灯光在原有的一秒停留时间内渐亮再回落。
+- [转盘舞台灯](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/stage_lights.gdshader) 让拱门和桌沿的灯泡依次亮起。转盘转速控制跑马灯，开奖时光线渐亮再回落。舞台下沿延伸地砖和倒影，保留原图构图。抽到遗物时，悬浮提示和领奖共用同一次抽取。
 
-### 请勿敲击（暗港试玩）
+### 请勿敲击（暗港）
+
+[游戏事件](../Sts2BalanceModCode/Events/PearlDive.cs)只在暗港出现。联机时每位玩家独立选择，金币、删牌和中毒都只影响本人。棋盘使用事件种子生成，客户端同步开过的格子，各自核算奖励。事件结束后由游戏显示「继续」。
 
 在 Godot 中打开[请勿敲击](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/pearl_dive.tscn)，按 **F6** 试玩。**F1–F4** 切换四个本地模拟玩家，各自选择、开盘和结算。每人每场只能领取一次，点「离开」后切换到尚未离场的玩家，最后一人离开时关闭试玩。**R** 清空整场试玩，包括其他玩家的进度。试玩沿用本机游戏资源，删牌使用样例牌组，不联网、不写入存档。
 
-场景设在退潮后的栈桥下。[木桩和横梁](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/jetty.svg)、[警告牌](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/warning.svg)与[泥滩](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/mudflat.svg)可在 Godot 中分层调整。按 **F6** 后，[栈桥脚本](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/wharf.gd)从本机游戏资源包加载暗港拱门与渔网，[水面着色器](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide.gdshader)在拱门下绘制倒影。
+场景设在退潮后的栈桥下。[木桩和横梁](../Sts2BalanceMod/scenes/events/custom/pearl_dive/jetty.svg)、[警告牌](../Sts2BalanceMod/scenes/events/custom/pearl_dive/warning.svg)与[泥滩](../Sts2BalanceMod/scenes/events/custom/pearl_dive/mudflat.svg)可在 Godot 中分层调整。按 **F6** 后，[栈桥脚本](../Sts2BalanceMod/scenes/events/custom/pearl_dive/wharf.gd)从本机游戏资源包加载暗港拱门与渔网，[水面着色器](../Sts2BalanceMod/scenes/events/custom/pearl_dive/tide.gdshader)在拱门下绘制倒影。
 
-[Blender 源文件](../Assets/events/pearl_dive/TideClam.blend)内嵌外壳和内壁贴图，时间线第 1、27、77 帧分别对应待机、咬合和露出黑珍珠。[巨蚌场景](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/clam.tscn)加载 [GLB](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide_clam.glb)，朝玩家偏右 16°，可在检查器中调整 `Facing`。下壳固定，上壳绕后缘开合。三只小蚌沿用手绘图层。
+[Blender 源文件](../Assets/events/pearl_dive/TideClam.blend)内嵌外壳和内壁贴图，时间线第 1、27、77 帧分别对应待机、咬合和露出黑珍珠。[巨蚌场景](../Sts2BalanceMod/scenes/events/custom/pearl_dive/clam.tscn)加载 [GLB](../Sts2BalanceMod/scenes/events/custom/pearl_dive/tide_clam.glb)，朝玩家偏右 16°，可在检查器中调整 `Facing`。下壳固定，上壳绕后缘开合。三只小蚌沿用手绘图层。
 
-模型的 `Paint` UV 对应[外壳](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shell_blue.png)和[内壁](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shell_lining.png)，`Growth` UV 让[分色着色器](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/valve.gdshader)沿九道褶绘制暗线和高光。重新导出时保留两组 UV、铰链原点和材质槽名称。按 **V** 对比[水雾](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shallows.gdshader)、[湿面反光](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/brine.gdshader)和动态水纹。
+模型的 `Paint` UV 对应[外壳](../Sts2BalanceMod/scenes/events/custom/pearl_dive/shell_blue.png)和[内壁](../Sts2BalanceMod/scenes/events/custom/pearl_dive/shell_lining.png)，`Growth` UV 让[分色着色器](../Sts2BalanceMod/scenes/events/custom/pearl_dive/valve.gdshader)沿九道褶绘制暗线和高光。重新导出时保留两组 UV、铰链原点和材质槽名称。按 **V** 对比[水雾](../Sts2BalanceMod/scenes/events/custom/pearl_dive/shallows.gdshader)、[湿面反光](../Sts2BalanceMod/scenes/events/custom/pearl_dive/brine.gdshader)和动态水纹。
 
 - 岸边拾荒得 60 金币。下水后在 6×6 浅滩找出 29 只空蚌，每只值 5 金币，开局亮出的安全格也计入。左键开蚌，右键插旗或拔旗。数字表示相邻八格中的活蚌数，标齐后点击数字可连开，已经咬过人的蚌也计入。
-- 每次被咬为下场战斗累积 2 层中毒。随时可收手，第三次被咬自动上岸，保留已得金币和中毒。标错时一次连开最多挨一口。
-- 开完全部空蚌后，满载而归共得 200 金币。夺取黑珍珠则得 145 金币，移除一张牌并额外累积 2 层中毒。两种选择都保留此前的中毒。
+- 按 **C** 或点击「收手」保留当前金币。标错时一次连开最多挨一口，第三次被咬自动上岸。每次被咬给下一场战斗累积 2 层中毒，读档保留。中毒按原版规则在自己的回合开始时结算，例如 6 层会在首回合出牌前扣 6 点生命，随后降为 5 层。
+- 开完全部空蚌后，满载而归共得 200 金币。夺取黑珍珠则得 145 金币，移除一张牌并额外累积 2 层中毒。两种选择都保留此前的中毒。没有可移除的牌时，只能卖掉收获。
 
 ### 战斗站位场景
 
@@ -179,4 +181,4 @@ Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本
 | <img src="../Assets/events/tomb_of_lord_red_mask.png" width="120"> | **红面具大人之墓 [Tomb of Lord Red Mask]**<br>`TombOfLordRedMask` | Act 3，队伍中至少一人持有红面具 | • **【缅怀罗密欧】**：获得 222 金币。<br>• **【缅怀点点】**：获得 <img src="../Assets/relics/pointys_twin_blades.png" width="18" height="18" valign="middle"> **点点的双刺**（第 1 回合将 2 张具备保留且能施加虚弱的小刀+加入手牌）。<br>• **【缅怀熊】**：获得 <img src="../Assets/relics/bears_pelt.png" width="18" height="18" valign="middle"> **熊的皮甲**（拾起时获得 8 点最大生命；第 1 回合获得 10 点格挡，并对所有敌人施加 1 层虚弱）。<br>• **【离开】**：不打扰昔日同伴的安息。未持有红面具的玩家只能离开。 |
 | <img src="../Assets/events/the_library.png" width="120"> | **大图书馆 [The Library]**<br>`TheLibrary` | Act 3 | • **【阅读】**：从 20 张跨职业卡牌中选择 1 张加入牌组。<br>• **【睡觉】**：回复 33% 最大生命值。 |
 | <img src="../Sts2BalanceMod/images/events/Colosseum.png" width="120"> | **竞技场 [Colosseum]**<br>`Colosseum` | Act 3（荣耀境） | 跌入地下角斗场，面临两阶段残酷决斗：<br>• **第一阶段**：迎击**蓝奴隶贩子 + 红奴隶贩子**，获胜无战利品。<br>• **中场抉择**：<br>　- **【胜利】**：挑战二阶段（**奴隶贩子头目 + 地精大块头**），获胜斩获 100 金币 + 1 稀有遗物 + 1 罕见遗物 + 卡牌奖励。<br>　- **【懦弱】**：趁乱逃离竞技场（无奖励直接离开）。 |
-| <img src="../Sts2BalanceMod/images/events/MatchAndKeep.png" width="120"> | **对对碰 [Match and Keep]**<br>`MatchAndKeep` | 全局共享神龛事件 | 经典 1 代 4×3 翻牌配对小游戏（共 5 次尝试机会）：<br>• 每次翻开两张牌，若相同直接获得该卡牌。<br>• **暗牌防偷窥与提示隔离**：未翻开的盖牌及已配对卡牌绝对禁止显示悬浮提示（HoverTips），防止通过词条介绍偷看暗牌作弊；界面退出或翻回背面时自动清理悬浮窗。 |
+| <img src="../Sts2BalanceMod/images/events/MatchAndKeep.png" width="120"> | **对对碰 [Match and Keep]**<br>`MatchAndKeep` | 全局共享神龛事件 | 经典 1 代 4×3 翻牌配对小游戏（共 5 次尝试机会）：<br>• 每次翻开两张牌，若相同，将其中一张加入自己的牌组。<br>• **暗牌防偷窥与提示隔离**：未翻开的盖牌及已配对卡牌绝对禁止显示悬浮提示（HoverTips），防止通过词条介绍偷看暗牌作弊；界面退出或翻回背面时自动清理悬浮窗。 |

@@ -1,5 +1,6 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Runs;
@@ -88,7 +89,7 @@ public sealed class BalanceModSettings
       {
         "新增卡牌" => 0,
         "新增普通遗物" => 1,
-        "回归事件" => 2,
+        "回归事件" or "新增事件" => 2,
         "原版卡牌调整" => 3,
         "原版普通遗物调整" => 4,
         "先古之民调整" => 5,
@@ -133,7 +134,7 @@ public sealed class BalanceModSettings
                     s.Choices[change.Id] = value;
                     _lastEditedId = change.Id;
                   }),
-                ModSettingsText.Dynamic(() => $"{State(change.Id)} · {change.LocalizedDescription}"));
+                ModSettingsText.Dynamic(() => $"{State(change.Id)} · {Loc(change.DescriptionKey, change.Description)}"));
               section.WithEntryVisibleWhen(change.Id, () => Visible(change.Id));
               // Keep one contextual action beside the last edit instead of requiring a scroll to the top.
               string restartId = change.Id + "-restart";
@@ -156,7 +157,20 @@ public sealed class BalanceModSettings
   private static ModSettingsText LocText(string key, string fallback) =>
     ModSettingsText.LocString("settings_ui", key, fallback);
 
-  private static string Loc(string key, string fallback) => BalanceCatalog.Loc(key, fallback);
+  internal static string Loc(string key, string fallback)
+  {
+    if (string.IsNullOrEmpty(key)) return fallback;
+    try
+    {
+      if (LocManager.Instance == null) return fallback;
+      var loc = new LocString("settings_ui", key);
+      return loc.Exists() ? loc.GetFormattedText() : fallback;
+    }
+    catch
+    {
+      return fallback;
+    }
+  }
 
   private static string OverviewStatus()
   {

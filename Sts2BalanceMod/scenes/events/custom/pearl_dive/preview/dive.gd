@@ -1,8 +1,8 @@
 @tool
 extends "res://Sts2BalanceMod/scenes/events/preview/minigame_event.gd"
 
-const Shoal := preload("shoal.gd")
-const Board := preload("board.gd")
+const Shoal := preload("../shoal.gd")
+const Board := preload("../board.gd")
 const Removal := preload("removal.gd")
 const INTRO := "退潮了。栈桥下的淤泥里，散落着几十只下水道蚌。\n有几只露出了[gold]金灿灿的珍珠[/gold]。\n\n岸边的木牌上刻着两行小字。\n「死的随便拿。[green]活的会咬人。[/green]」"
 var slot := 1
@@ -18,7 +18,6 @@ var removed_card := ""
 @onready var colony := $DefaultEventLayout/Portrait/LowTide/Illustration/Colony
 
 func _ready() -> void:
-	# Local preview copy only. The release localization and act pool stay untouched.
 	%Title.text = "请勿敲击"
 	%EventDescription.text = format_text(INTRO)
 	if Engine.is_editor_hint():
@@ -27,10 +26,9 @@ func _ready() -> void:
 
 func prepare(ui: GameAssets, number: int, game_seed: int) -> void:
 	assets = ui
-	wharf.prepare()
-	colony.prepare()
 	slot = number
 	board_seed = game_seed
+	effects.call("prepare")
 	%Title.add_theme_font_override("font", assets.bold)
 	%EventDescription.add_theme_font_override("normal_font", assets.regular)
 	initial()
@@ -89,7 +87,13 @@ func start_game() -> void:
 	if busy or settled or field != null:
 		return
 	field = Shoal.new(board_seed)
-	var board := Board.new(field, assets)
+	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://Sts2BalanceMod/localization/zhs/events.json"))
+	var labels := {}
+	for key in table:
+		if key.begins_with("STS2_BALANCE_MOD_EVENT_PEARL_DIVE.board."):
+			labels[key.get_slice(".", 2)] = table[key]
+	var board := Board.new()
+	board.configure(field, labels, assets.regular, assets.bold, true)
 	board.sound.connect(play_cue)
 	play_cue("splash")
 	_overlay(board, _after_dive)

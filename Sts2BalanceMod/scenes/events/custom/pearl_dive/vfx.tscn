@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/pool.tres" id="3_pool"]
+
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/atmosphere.gd" id="4_stage"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/event_illustration.gd" id="5_art"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/tide.gdshader" id="6_tide"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/colony.gd" id="7_shells"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/jetty.svg" id="8_jetty"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/mudflat.svg" id="9_bank"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/warning.svg" id="10_warning"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/wharf.gd" id="11_wharf"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/clam.tscn" id="12_giant"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/shallows.gdshader" id="13_mist"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/brine.gdshader" id="14_light"]
+
+[sub_resource type="ShaderMaterial" id="Mist"]
+shader = ExtResource("13_mist")
+
+[sub_resource type="ShaderMaterial" id="Brine"]
+shader = ExtResource("14_light")
+
+[sub_resource type="ShaderMaterial" id="Tide"]
+shader = ExtResource("6_tide")
+
+[node name="MinigameAtmosphere" type="Node2D"]
+script = ExtResource("4_stage")
+
+[node name="Illustration" type="Control" parent="."]
+clip_contents = true
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("5_art")
+
+[node name="Background" type="Sprite2D" parent="Illustration"]
+material = SubResource("Tide")
+texture = ExtResource("3_pool")
+centered = false
+
+[node name="SeaMist" type="ColorRect" parent="Illustration"]
+material = SubResource("Mist")
+offset_left = 154.0
+offset_top = 64.0
+offset_right = 1154.0
+offset_bottom = 606.0
+mouse_filter = 2
+
+[node name="Jetty" type="Sprite2D" parent="Illustration"]
+material = SubResource("Brine")
+texture = ExtResource("8_jetty")
+centered = false
+
+[node name="Wharf" type="Node2D" parent="Illustration"]
+script = ExtResource("11_wharf")
+
+[node name="Warning" type="Sprite2D" parent="Illustration"]
+modulate = Color(0.91, 0.86, 0.84, 1)
+position = Vector2(231, 130)
+rotation = -0.082
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("10_warning")
+offset = Vector2(-180, -12)
+centered = false
+
+[node name="Mudflat" type="Sprite2D" parent="Illustration"]
+material = SubResource("Brine")
+instance_shader_parameters/bank = true
+texture = ExtResource("9_bank")
+centered = false
+
+[node name="Colony" type="Node2D" parent="Illustration"]
+script = ExtResource("7_shells")
+
+[node name="GiantClam" parent="Illustration/Colony" instance=ExtResource("12_giant")]
+offset_left = 155.0
+offset_top = 341.0
+offset_right = 1339.0
+offset_bottom = 1525.0
+
+[node name="ShoreMist" type="ColorRect" parent="Illustration"]
+material = SubResource("Mist")
+instance_shader_parameters/bank = true
+offset_top = 605.0
+offset_right = 1080.0
+offset_bottom = 1040.0
+mouse_filter = 2
+
+[node name="Net" type="Sprite2D" parent="Illustration"]
+position = Vector2(0, 227)
+scale = Vector2(0.9375, 0.9375)
+centered = false

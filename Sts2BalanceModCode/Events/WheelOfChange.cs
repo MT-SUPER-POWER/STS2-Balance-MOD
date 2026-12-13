@@ -95,15 +95,22 @@ public sealed class WheelOfChange : BalanceEventTemplate
       _ => ("DAMAGE", "PRIZE_DAMAGE"),
     };
 
-    SetEventState(PageDescription(pageKey),
-    [
-      new EventOption(this, () => ApplyResult(result),
-        $"{Id.Entry}.pages.RESULT.options.{optionKey}",
-        []),
-    ]);
+    RelicReward? reward = result == 1 ? new RelicReward(Owner!) : null;
+    reward?.Populate();
+    IEnumerable<IHoverTip> tips = result switch
+    {
+      1 => HoverTipFactory.FromRelic(reward!.Relic!),
+      3 => HoverTipFactory.FromCardWithCardHoverTips<Decay>(),
+      _ => []
+    };
+    var option = new EventOption(this, () => ApplyResult(result, reward),
+      $"{Id.Entry}.pages.RESULT.options.{optionKey}", tips);
+    if (result == 5)
+      option.ThatDoesDamage(DynamicVars["HpLoss"].BaseValue);
+    SetEventState(PageDescription(pageKey), [option]);
   }
 
-  private async Task ApplyResult(int result)
+  private async Task ApplyResult(int result, RelicReward? reward)
   {
     Player? owner = Owner;
     if (owner?.Creature == null)
@@ -115,10 +122,7 @@ public sealed class WheelOfChange : BalanceEventTemplate
         await PlayerCmd.GainGold(DynamicVars["GoldAmount"].IntValue, owner);
         break;
       case 1:
-        await RewardsCmd.OfferCustom(owner,
-        [
-          new RelicReward(owner),
-        ]);
+        await RewardsCmd.OfferCustom(owner, [reward!]);
         break;
       case 2:
         await CreatureCmd.Heal(owner.Creature, owner.Creature.MaxHp);

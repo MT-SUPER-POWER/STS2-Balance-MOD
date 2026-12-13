@@ -1,6 +1,6 @@
 extends Control
 
-signal matched(index: int)
+signal matched(first_index: int, second_index: int)
 signal flip_sound(face_up: bool)
 signal hover_card(slot: Control, index: int)
 signal finished
@@ -135,7 +135,7 @@ func _choose(i: int) -> void:
 			collect.tween_property(flip, "modulate:a", 0.0, 0.18).set_delay(0.32)
 		await collect.finished
 		matches += 1
-		matched.emit(a)
+		matched.emit(a, i)
 		_update_neighbors()
 		var next := default_focus()
 		if next:

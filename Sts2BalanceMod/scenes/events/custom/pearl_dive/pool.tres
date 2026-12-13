@@ -1,0 +1,9 @@
+[gd_resource type="GradientTexture2D" format=3]
+
+[sub_resource type="Gradient" id="Depth"]
+colors = PackedColorArray(0.044, 0.08, 0.192, 1, 0.024, 0.044, 0.113, 1)
+
+[resource]
+gradient = SubResource("Depth")
+width = 1920
+height = 1080

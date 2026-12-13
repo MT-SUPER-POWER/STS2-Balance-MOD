@@ -24,8 +24,10 @@ internal static class BalanceConfigDiagnostics
 
   internal static string[] MismatchLines(
     string? language, IEnumerable<string> ids,
-    IReadOnlyDictionary<string, bool> host, IReadOnlyDictionary<string, bool> client, bool localIsHost)
+    IReadOnlyDictionary<string, bool> host, IReadOnlyDictionary<string, bool> client, bool localIsHost,
+    Func<string, string, string>? localize = null)
   {
+    localize ??= static (_, fallback) => fallback;
     bool isChinese = IsChinese(language);
     string hostRole = isChinese ? (localIsHost ? "你（房主）" : "房主") : (localIsHost ? "You (Host)" : "Host");
     string clientRole = isChinese ? (localIsHost ? "加入者" : "你") : (localIsHost ? "Joining player" : "You");
@@ -42,7 +44,7 @@ internal static class BalanceConfigDiagnostics
       BalanceChange? change = BalanceCatalog.All.FirstOrDefault(c => c.Id == id);
       string name = change == null
         ? id
-        : $"{id} {change.LocalizedLabel} ({Category(change, isChinese)})";
+        : $"{id} {localize(change.LabelKey, change.Label)} ({Category(change, isChinese, localize)})";
       return $"• {name}\n  {hostRole} = {Value(host, id)} / {clientRole} = {Value(client, id)}";
     }).ToArray();
   }
@@ -78,13 +80,14 @@ internal static class BalanceConfigDiagnostics
       $"{detail}\n\nMake sure both players use the same build of STS2 Balance Mod and restart the game before retrying.");
   }
 
-  private static string Category(BalanceChange change, bool isChinese)
+  private static string Category(BalanceChange change, bool isChinese, Func<string, string, string> localize)
   {
     string fallbackGroup = isChinese ? change.Group : change.Group switch
     {
       "新增卡牌" => "New Cards",
       "新增普通遗物" => "New Relics",
       "回归事件" => "Returning Events",
+      "新增事件" => "New Events",
       "原版卡牌调整" => "Vanilla Cards",
       "原版普通遗物调整" => "Vanilla Relics",
       "原版事件调整" => "Vanilla Events",
@@ -110,10 +113,10 @@ internal static class BalanceConfigDiagnostics
       "其他" => "Other",
       _ => change.Subgroup
     };
-    string group = BalanceCatalog.Loc(BalanceCatalog.GroupKey(change.Group), fallbackGroup);
+    string group = localize(BalanceCatalog.GroupKey(change.Group), fallbackGroup);
     string subgroup = string.IsNullOrEmpty(change.Subgroup)
       ? string.Empty
-      : BalanceCatalog.Loc(BalanceCatalog.SubgroupKey(change.Subgroup), fallbackSubgroup);
+      : localize(BalanceCatalog.SubgroupKey(change.Subgroup), fallbackSubgroup);
     return subgroup.Length == 0 ? group : $"{group} / {subgroup}";
   }
 }

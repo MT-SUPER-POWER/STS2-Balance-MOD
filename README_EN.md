@@ -39,12 +39,9 @@
 
 ### Installation Steps
 
-1. Download the latest release package (`.zip`) from the [Releases](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/releases) page.
-2. Extract the **entire folder** into the STS2 mods directory:
-   - **Windows**: `%AppData%/SlayTheSpire2/mods/`
-   - **macOS**: `~/Library/Application Support/SlayTheSpire2/mods/`
-   - **Linux**: `~/.local/share/SlayTheSpire2/mods/`
-3. Ensure `STS2-RitsuLib` is also installed in the same `mods` directory.
+1. Download the ZIP from the [latest stable release](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/releases/latest).
+2. Open the game installation folder. Extract the DLL, PCK and JSON files into `mods/Sts2BalanceMod/` next to the game executable.
+3. Install RitsuLib in `mods/STS2-RitsuLib/`.
 4. Launch the game and confirm `Sts2BalanceMod` is checked in the Mod Manager menu.
 
 ---
@@ -168,6 +165,10 @@ Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/wi
 | <img src="Assets/map/slime_boss.png" width="22" height="22" valign="middle"> **Slime Boss** | AFP-BOSS-03 | - | Ported from Acts From the Past v1.0.5 with Boss, Acid/Spike Slime L/M units, and 2-stage split chain; 7-slot Mind Bloom encounter exclusive. |
 
 ### Events & Encounters
+
+| New event | How to play |
+| --- | --- |
+| [Do Not Tap](docs/events.md#请勿敲击暗港) | In the Underdocks, take 60 Gold or dive for pearls on a Minesweeper board. Each bite adds 2 Poison next combat. Each player gets one board. |
 
 > [!tip]
 > For complete event branch options and trigger conditions, see **[docs/events.md](docs/events.md)**.

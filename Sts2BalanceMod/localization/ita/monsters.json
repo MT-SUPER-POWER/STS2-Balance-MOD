@@ -82,5 +82,15 @@
   "STS2_BALANCE_MOD_MONSTER_POINTY.moves.STAB.title": "Pugnalata",
   "STS2_BALANCE_MOD_MONSTER_ROMEO.moves.AGONIZING_SLASH.title": "Squarcio straziante",
   "STS2_BALANCE_MOD_MONSTER_ROMEO.moves.CROSS_SLASH.title": "Squarcio incrociato",
-  "STS2_BALANCE_MOD_MONSTER_ROMEO.moves.MOCK.title": "Scherno"
+  "STS2_BALANCE_MOD_MONSTER_ROMEO.moves.MOCK.title": "Scherno",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.name": "Lagavulin",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.dialog.WAKE": "[red]CHI OSA SVEGLIARMI?![/red]",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.dialog.SLEEP_1": "[sine]Zzz…[/sine]",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.dialog.SLEEP_2": "[sine]Zzz… Zzz…[/sine]",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.moves.ATTACK.title": "Attacco",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.moves.DEBUFF.title": "Risucchio dell’anima",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.moves.SLEEP.title": "Dormi",
+  "STS2_BALANCE_MOD_MONSTER_SENTRY.name": "Sentinella",
+  "STS2_BALANCE_MOD_MONSTER_SENTRY.moves.BOLT.title": "Scarica",
+  "STS2_BALANCE_MOD_MONSTER_SENTRY.moves.BEAM.title": "Raggio"
 }

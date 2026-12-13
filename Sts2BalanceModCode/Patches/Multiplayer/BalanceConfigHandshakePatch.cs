@@ -175,7 +175,7 @@ internal static class BalanceConfigErrorPopupPatch
   {
     string title = BalanceConfigDiagnostics.MismatchTitle(language);
     string[] lines = BalanceConfigDiagnostics.MismatchLines(language,
-      mismatch.DifferenceIds, mismatch.HostValues, mismatch.ClientValues, mismatch.localIsHost);
+      mismatch.DifferenceIds, mismatch.HostValues, mismatch.ClientValues, mismatch.localIsHost, BalanceModSettings.Loc);
     string summary = $"{BalanceConfigDiagnostics.MismatchSummary(language, lines.Length)}\n\n{lines[0]}";
     NErrorPopup? popup = NErrorPopup.Create(title, summary, false);
     if (popup == null) return null;
@@ -226,7 +226,7 @@ internal static class BalanceConfigErrorTextPatch
         break;
       case BalanceConfigMismatchInfo mismatch:
         __result = string.Join("\n", BalanceConfigDiagnostics.MismatchLines(language,
-          mismatch.DifferenceIds.Take(3), mismatch.HostValues, mismatch.ClientValues, mismatch.localIsHost));
+          mismatch.DifferenceIds.Take(3), mismatch.HostValues, mismatch.ClientValues, mismatch.localIsHost, BalanceModSettings.Loc));
         break;
     }
   }

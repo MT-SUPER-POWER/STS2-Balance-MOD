@@ -2,6 +2,7 @@ using System.Reflection;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
+using Sts2BalanceMod.Sts2BalanceModCode.Runtime;
 using Sts2BalanceMod.Sts2BalanceModCode.Settings;
 using STS2RitsuLib;
 using STS2RitsuLib.Interop;
@@ -24,6 +25,7 @@ public partial class BalanceModEntry : Node
     // RitsuLib needs the assembly association before content can be auto-registered.
     ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
     RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
+    PearlDivePoison.Register();
 
     BalanceModSettings.Register();
 

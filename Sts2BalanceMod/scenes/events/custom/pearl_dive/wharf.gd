@@ -7,8 +7,7 @@ const HARBOR := "res://images/rooms/underdocks/underdocks_"
 var elapsed := 0.0
 var animated := true
 
-# The native pack is only available in the preview process. In the editor
-# the shader supplies the arch silhouette and the SVG layers stay editable.
+# In the editor the shader supplies the arch silhouette without the game's pack.
 func prepare() -> void:
 	if ResourceLoader.exists(HARBOR + "01_a.png"):
 		water.material.set_shader_parameter("drains", load(HARBOR + "01_a.png"))

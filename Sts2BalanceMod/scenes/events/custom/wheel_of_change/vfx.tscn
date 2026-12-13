@@ -12,7 +12,6 @@ shader = ExtResource("4_light")
 script = ExtResource("1_stage")
 
 [node name="Illustration" type="Control" parent="."]
-clip_contents = true
 offset_right = 3440.0
 offset_bottom = 1616.0
 mouse_filter = 2

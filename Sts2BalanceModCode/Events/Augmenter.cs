@@ -80,7 +80,7 @@ public sealed class Augmenter : BalanceEventTemplate
 
     var options = new List<EventOption>
     {
-      Option(Jax, "INITIAL", HoverTipFactory.FromCard(ModelDb.Card<Jax>())),
+      Option(Jax, "INITIAL", HoverTipFactory.FromCardWithCardHoverTips<Jax>()),
     };
 
     if (owner.Deck.Cards.Count(c => c.IsRemovable) >= 2)

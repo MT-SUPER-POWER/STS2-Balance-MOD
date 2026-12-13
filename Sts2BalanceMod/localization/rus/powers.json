@@ -18,7 +18,7 @@
   "STS2_BALANCE_MOD_POWER_SPLIT_POWER.description": "При здоровье [gold]50%[/gold] или менее разделяется на 2 слизней.",
   "STS2_BALANCE_MOD_POWER_SPLIT_POWER.smartDescription": "Разделяется при здоровье [gold]50%[/gold] или менее.",
   "STS2_BALANCE_MOD_POWER_STEP_BY_STEP_POWER.title": "Шаг за шагом",
-  "STS2_BALANCE_MOD_POWER_STEP_BY_STEP_POWER.description": "В начале каждого хода добирайте [blue]1[/blue] карту и получайте [blue]1[/blue] {energyPrefix:energyIcons(1)}.",
+  "STS2_BALANCE_MOD_POWER_STEP_BY_STEP_POWER.description": "В начале хода вы берёте ещё [blue]1[/blue] карту и получаете дополнительно {energyPrefix:energyIcons(1)}. Осталось ходов: {Amount}.",
   "STS2_BALANCE_MOD_POWER_STEP_BY_STEP_POWER.smartDescription": "В начале хода добирайте [blue]1[/blue] карту и получайте [blue]1[/blue] {energyPrefix:energyIcons(1)}. Осталось ходов: {Amount}.",
   "STS2_BALANCE_MOD_POWER_EVOLVE_POWER.title": "Эволюция",
   "STS2_BALANCE_MOD_POWER_EVOLVE_POWER.description": "Каждый раз, когда вы добираете карту Статуса, вы добираете {Amount} карт.",
@@ -44,5 +44,11 @@
   "STS2_BALANCE_MOD_POWER_WITCH_FORM_POWER.smartDescription": "Вы добираете [blue]{Amount}[/blue] {Amount:plural(ru):дополнительную карту|дополнительные карты|дополнительных карт} в начале хода.",
   "STS2_BALANCE_MOD_POWER_LOCK_ON_POWER.title": "Захват цели",
   "STS2_BALANCE_MOD_POWER_LOCK_ON_POWER.description": "Получает на [blue]50%[/blue] больше урона от [gold]Сфер[/gold].\nСферы [gold]Молнии[/gold] и [gold]Тьмы[/gold] выбирают эту цель в приоритете.\nУменьшается на 1 в конце хода.",
-  "STS2_BALANCE_MOD_POWER_LOCK_ON_POWER.smartDescription": "Получает на [blue]50%[/blue] больше урона от [gold]Сфер[/gold].\nСферы [gold]Молнии[/gold] и [gold]Тьмы[/gold] выбирают эту цель в приоритете.\nУменьшается на 1 в конце хода."
+  "STS2_BALANCE_MOD_POWER_LOCK_ON_POWER.smartDescription": "Получает на [blue]50%[/blue] больше урона от [gold]Сфер[/gold].\nСферы [gold]Молнии[/gold] и [gold]Тьмы[/gold] выбирают эту цель в приоритете.\nУменьшается на 1 в конце хода.",
+  "STS2_BALANCE_MOD_POWER_ASLEEP_LAGAVULIN_POWER.title": "Сон",
+  "STS2_BALANCE_MOD_POWER_ASLEEP_LAGAVULIN_POWER.description": "Существо спит. Незаблокированный урон сразу его разбудит. Осталось ходов до пробуждения: {Amount}.",
+  "STS2_BALANCE_MOD_POWER_ASLEEP_LAGAVULIN_POWER.smartDescription": "Незаблокированный урон разбудит существо. Осталось ходов до пробуждения: {Amount}.",
+  "STS2_BALANCE_MOD_POWER_METALLICIZE_POWER.title": "Металлизация",
+  "STS2_BALANCE_MOD_POWER_METALLICIZE_POWER.description": "В конце каждого раунда существо получает {Amount} [gold]защиты[/gold].",
+  "STS2_BALANCE_MOD_POWER_METALLICIZE_POWER.smartDescription": "В конце каждого раунда существо получает {Amount} [gold]защиты[/gold]."
 }

@@ -101,7 +101,7 @@ public sealed class TombOfLordRedMask : BalanceEventTemplate
     {
       options.Add(new EventOption(this, null,
         $"{Id.Entry}.pages.INITIAL.options.TRIBUTE_ROMEO_LOCKED",
-        []));
+        HoverTipFactory.FromRelic<RedMask>()));
     }
 
     options.Add(Option(Leave));

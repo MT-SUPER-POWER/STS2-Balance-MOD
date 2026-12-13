@@ -1,5 +1,3 @@
-using MegaCrit.Sts2.Core.Localization;
-
 namespace Sts2BalanceMod.Sts2BalanceModCode.Settings;
 
 internal sealed record BalanceChange(string Id, string Group, string Subgroup, string Label, string Description)
@@ -7,8 +5,6 @@ internal sealed record BalanceChange(string Id, string Group, string Subgroup, s
   public bool AffectsGameplay => Id != "C02";
   public string LabelKey => $"STS2BALANCEMOD.settings.change.{Id}.label";
   public string DescriptionKey => $"STS2BALANCEMOD.settings.change.{Id}.desc";
-  public string LocalizedLabel => BalanceCatalog.Loc(LabelKey, Label);
-  public string LocalizedDescription => BalanceCatalog.Loc(DescriptionKey, Description);
 }
 
 /// <summary>Stable IDs shared by settings, startup patch selection and the handshake.</summary>
@@ -112,6 +108,9 @@ internal static class BalanceCatalog
     new("E17", "原版事件调整", "", "旋转漩涡：回响附魔", "将选项 1 替换为自选卡牌回响附魔（每回合能够重放 1 次）"),
     new("E18", "原版事件调整", "", "显秘瀑布：诅咒减 1", "暴打选项获得的「内疚」诅咒由 2 张减少至 1 张"),
     new("E19", "原版事件调整", "", "诺奴佩普温泉：诅咒减 1", "痛饮泉水选项获得的「内疚」诅咒由 3 张减少至 2 张"),
+    new("E20", "新增事件", "", "请勿敲击", "暗港采珠事件，包含岸边拾荒、下水采珠与黑珍珠奖励"),
+    new("E21", "回归事件", "", "冒险者尸体", "搜查尸体、精英遭遇及战利品"),
+    new("E22", "回归事件", "", "对对碰", "翻牌配对小游戏及卡牌奖励"),
 
     new("M01", "怪物调整", "", "永世沙漏：凋萎调整", "可打出、消耗及每 2 次升级费用 +1"),
     new("M02", "怪物调整", "", "感染棱柱重做", "新行动循环、移除活力火花及感染能力"),
@@ -166,6 +165,7 @@ internal static class BalanceCatalog
     "新增卡牌" => "STS2BALANCEMOD.settings.group.new_cards",
     "新增普通遗物" => "STS2BALANCEMOD.settings.group.new_relics",
     "回归事件" => "STS2BALANCEMOD.settings.group.returning_events",
+    "新增事件" => "STS2BALANCEMOD.settings.group.new_events",
     "原版卡牌调整" => "STS2BALANCEMOD.settings.group.vanilla_cards",
     "原版普通遗物调整" => "STS2BALANCEMOD.settings.group.vanilla_relics",
     "先古之民调整" => "STS2BALANCEMOD.settings.group.ancients",
@@ -193,19 +193,4 @@ internal static class BalanceCatalog
     "涅奥" => "STS2BALANCEMOD.settings.subgroup.neow",
     _ => string.Empty
   };
-
-  internal static string Loc(string key, string fallback)
-  {
-    if (string.IsNullOrEmpty(key)) return fallback;
-    try
-    {
-      if (LocManager.Instance == null) return fallback;
-      var loc = new LocString("settings_ui", key);
-      return loc.Exists() ? loc.GetFormattedText() : fallback;
-    }
-    catch
-    {
-      return fallback;
-    }
-  }
 }

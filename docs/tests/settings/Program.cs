@@ -65,6 +65,11 @@ choices["C13"] = true; choices["C16"] = false;
 Check(BalanceCatalog.Effective(choices, "C13") && !BalanceCatalog.Effective(choices, "C16"), "removed vanilla and new replacement remain independent");
 var wire = BalanceCatalog.All.Where(c => c.AffectsGameplay).ToDictionary(c => c.Id, c => BalanceCatalog.Effective(active, c.Id));
 Check(!wire.ContainsKey("C02") && wire.Count == catalogIds.Length - 1, "only the cosmetic setting is excluded");
+foreach (string id in new[] { "E20", "E21", "E22" })
+{
+  var other = new Dictionary<string, bool>(wire) { [id] = false };
+  Check(wire[id] && BalanceConfigWire.Differences(wire, other).SequenceEqual([id]), $"independent event setting {id}");
+}
 byte[] encoded = BalanceConfigWire.Encode(wire);
 Check(BalanceConfigWire.Differences(wire, BalanceConfigWire.Decode(encoded)).Length == 0, "wire round trip");
 Check(encoded.SequenceEqual(BalanceConfigWire.Encode(wire.Reverse().ToDictionary())), "wire order deterministic");
@@ -91,6 +96,10 @@ Check(chineseDetails[1].Contains("G99") && chineseDetails[1].Contains("房主 = 
 string[] englishDetails = BalanceConfigDiagnostics.MismatchLines("eng", diffIds, host, guest, localIsHost: true);
 Check(englishDetails[0].Contains("New Cards / Defect") &&
   englishDetails[0].Contains("You (Host) = Enabled / Joining player = Disabled"), "host sees the same values with host-side labels");
+var localizedDive = BalanceConfigDiagnostics.MismatchLines("eng", ["E20"], wire,
+  new Dictionary<string, bool>(wire) { ["E20"] = false }, false,
+  (key, fallback) => key == catalog["E20"].LabelKey ? "Do Not Tap" : fallback);
+Check(localizedDive.Single().Contains("E20 Do Not Tap (New Events)"), "localized event label and fallback group");
 Check(BalanceConfigDiagnostics.MismatchSummary("zhs", diffIds.Length).Contains("3 项"), "popup summary includes the total");
 Check(BalanceConfigDiagnostics.ReadFailure("zhs", BalanceConfigReadError.MissingHeader, false).Body.Contains("未收到房主"),
   "missing configuration is reported as a missing packet from the host");

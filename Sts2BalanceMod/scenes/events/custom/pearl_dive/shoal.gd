@@ -1,6 +1,5 @@
 extends RefCounted
 
-# 试玩问题：知道下一口会叠多少中毒时，玩家会收手还是继续找黑珍珠？
 # Each bit represents one shell, left to right, top to bottom.
 const SIDE := 6
 const SIZE := SIDE * SIDE
@@ -132,8 +131,25 @@ func gold() -> int:
 func poison() -> int:
 	return bites() * DOSE
 
+func cleared() -> bool:
+	return safe_count() == SAFE
+
 func finished() -> bool:
-	return safe_count() == SAFE or bites() >= MAX_BITES
+	return cleared() or bites() >= MAX_BITES
+
+# All peers rebuild the same field from the event seed. Only shell indices
+# travel over the network. Derive the payout and bites here on every peer.
+func accept_harvest(indices: PackedInt32Array) -> bool:
+	var mask := 0
+	for i in indices:
+		if i < 0 or i >= SIZE or mask & (1 << i):
+			return false
+		mask |= 1 << i
+	var hits := count(mask & clams)
+	if (mask & start) != start or hits > MAX_BITES or (hits == MAX_BITES and count(mask & ~clams) == SAFE):
+		return false
+	opened = mask
+	return true
 
 func mark(i: int) -> bool:
 	if i < 0 or i >= SIZE or finished() or opened & (1 << i):

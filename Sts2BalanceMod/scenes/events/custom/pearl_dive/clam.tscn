@@ -1,13 +1,13 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/clam.gd" id="1_clam"]
-[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/clam.gdshader" id="2_ink"]
-[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/nacre.gdshader" id="3_gem"]
-[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/tide_clam.glb" id="4_model"]
-[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shell_blue.png" id="5_outer"]
-[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/shell_lining.png" id="6_inner"]
-[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/valve.gdshader" id="7_valve"]
-[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/brush.svg" id="8_brush"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/clam.gd" id="1_clam"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/clam.gdshader" id="2_ink"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/nacre.gdshader" id="3_gem"]
+[ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/tide_clam.glb" id="4_model"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/shell_blue.png" id="5_outer"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/shell_lining.png" id="6_inner"]
+[ext_resource type="Shader" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/valve.gdshader" id="7_valve"]
+[ext_resource type="Texture2D" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/brush.svg" id="8_brush"]
 
 [sub_resource type="ShaderMaterial" id="Ink"]
 shader = ExtResource("2_ink")

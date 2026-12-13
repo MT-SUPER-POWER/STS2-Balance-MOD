@@ -2,6 +2,7 @@ extends Control
 
 signal finished
 signal sound(cue: String)
+signal harvested(opened: PackedInt32Array)
 const Shoal := preload("shoal.gd")
 const FLAG := preload("marker.svg")
 const PITCH := 134.0
@@ -15,11 +16,14 @@ const LIME := Color("bff278")
 const NUMBERS := ["", "87dcff", "a7f689", "ff8971", "d39eff", "ffcc65", "88ffde", "f9eaba"]
 
 var field: Shoal
-var assets: RefCounted
+var labels: Dictionary
+var regular_font: Font
+var bold_font: Font
+var allow_removal := true
 var shell: Texture2D
 var coin: Texture2D
 var venom: Texture2D
-var bank: Control
+var bank: Button
 var hover := -1
 var pressed := -1
 var locked := false
@@ -29,9 +33,12 @@ var message := ""
 var message_until := 0.0
 var message_color := GOLD
 
-func _init(model: Shoal, ui: RefCounted) -> void:
+func configure(model: Shoal, text: Dictionary, regular: Font, bold: Font, can_remove: bool) -> void:
 	field = model
-	assets = ui
+	labels = text
+	regular_font = regular
+	bold_font = bold
+	allow_removal = can_remove
 	name = "TidePool"
 	shell = load("res://images/atlases/power_atlas.sprites/hardened_shell_power.tres")
 	custom_minimum_size = Vector2(1920, 1080)
@@ -42,26 +49,39 @@ func _init(model: Shoal, ui: RefCounted) -> void:
 func _ready() -> void:
 	size = custom_minimum_size
 	position = (get_parent().size - size) / 2.0
-	bank = assets.make_option("", cash_out)
+	bank = Button.new()
 	bank.name = "CashOut"
-	add_child(bank)
-	bank.custom_minimum_size = Vector2(394, 100)
-	bank.update_minimum_size()
-	bank.reset_size()
-	bank.position = Vector2(LEDGER - 197, 817)
-	bank.pivot_offset = bank.size / 2.0
-	var text := bank.get_node("%Text") as RichTextLabel
-	text.size.x = 318
-	text.position.x = 38
-	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	text.add_theme_font_size_override("bold_font_size", 29)
+	bank.size = Vector2(394,100)
+	bank.position = Vector2(LEDGER - 197,817)
+	bank.pivot_offset = bank.size * 0.5
 	bank.focus_mode = Control.FOCUS_NONE
+	bank.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var skin := StyleBoxTexture.new()
+	skin.texture = load("res://images/packed/common_ui/event_button.png")
+	skin.set_texture_margin_all(42)
+	bank.add_theme_stylebox_override("normal",skin)
+	bank.add_theme_stylebox_override("hover",skin)
+	bank.add_theme_stylebox_override("pressed",skin)
+	bank.add_theme_font_override("font",bold_font)
+	bank.add_theme_color_override("font_color",GOLD)
+	bank.mouse_entered.connect(func(): bank.scale = Vector2.ONE*1.025)
+	bank.mouse_exited.connect(func(): bank.scale = Vector2.ONE)
+	bank.pressed.connect(cash_out)
+	add_child(bank)
 	mouse_exited.connect(func(): _focus_cell(-1))
 	_refresh_bank()
 	_splash(field.start, 0)
 
+func default_focus() -> Control:
+	return self
+
 func _refresh_bank() -> void:
-	bank.get_node("%Text").text = "[b][color=#ffda68]收手[/color][/b]　带走 %d 金币" % field.gold()
+	bank.text = labels.cash % field.gold()
+	bank.add_theme_font_size_override("font_size", _fitted_size(bold_font, bank.text, 25, 305))
+
+func _fitted_size(font: Font, text: String, px: int, width: float) -> int:
+	var measured := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	return px if measured <= width else maxi(14, floori(px*width/measured))
 
 func _process(dt: float) -> void:
 	time += dt
@@ -112,6 +132,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_DOWN: _focus_cell(i + Shoal.SIDE if i < Shoal.SIZE - Shoal.SIDE else i)
 		KEY_ENTER, KEY_SPACE: open_shell(hover)
 		KEY_F: mark(hover)
+		KEY_C: cash_out()
 		_: return
 	get_viewport().set_input_as_handled()
 
@@ -134,11 +155,11 @@ func open_shell(i: int) -> void:
 	_splash(changed, i)
 	var bitten := (changed & field.clams) != 0
 	if bitten:
-		message = "被咬了！  中毒 +%d" % Shoal.DOSE
+		message = labels.bitten % Shoal.DOSE
 		message_color = LIME
 		sound.emit("bite")
 	else:
-		message = "+%d 金币" % (Shoal.count(changed) * Shoal.PER_SHELL)
+		message = labels.gained % (Shoal.count(changed) * Shoal.PER_SHELL)
 		message_color = GOLD
 		sound.emit("splash")
 	message_until = time + (1.2 if bitten else 0.72)
@@ -147,21 +168,33 @@ func open_shell(i: int) -> void:
 		locked = true
 		bank.hide()
 		_focus_cell(-1)
-		message = "快上岸！" if bitten else "发现了黑珍珠！"
+		message = labels.forced if bitten else labels.found
 		message_until = time + 1.3
 		queue_redraw()
 		await get_tree().create_timer(1.15).timeout
-		finished.emit()
+		_finish()
 
 func cash_out() -> void:
 	if locked or not is_visible_in_tree():
 		return
 	locked = true
+	_finish()
+
+func _finish() -> void:
+	var revealed := PackedInt32Array()
+	for i in Shoal.SIZE:
+		if field.opened & (1 << i):
+			revealed.append(i)
+	harvested.emit(revealed)
 	finished.emit()
 
 # The board is drawn in the same 1920 × 1080 coordinate space as the event.
 func _label(text: String, center: Vector2, px: int, tint := PAPER, bold := false) -> void:
-	var font: Font = assets.bold if bold else assets.regular
+	var font: Font = bold_font if bold else regular_font
+	if center.x > GRID.end.x:
+		px = _fitted_size(font, text, px, 392.0 - absf(center.x-LEDGER)*2.0)
+	elif center.y > GRID.end.y:
+		px = _fitted_size(font, text, px, GRID.size.x + 92.0)
 	var pos := (center + Vector2(-font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * 0.5,
 		(font.get_ascent(px) - font.get_descent(px)) * 0.5)).round()
 	draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 5, Color("030915ec"))
@@ -188,7 +221,7 @@ func _sprite(icon: Texture2D, center: Vector2, width: float, tint := Color.WHITE
 	draw_texture_rect(icon, Rect2(center - extent * 0.5, extent), false, tint)
 
 func _draw() -> void:
-	_label("下水采珠", Vector2(990, 57), 43, GOLD, true)
+	_label(labels.title, Vector2(990, 57), 43, GOLD, true)
 	_ornament(Vector2(990, 101), 207)
 	_slab(GRID.grow(21), 28, Color("061627ed"), Color("091024"), 9)
 	_slab(GRID.grow(19), 25, Color("2a4354"), Color("c99a53"), 4)
@@ -199,7 +232,7 @@ func _draw() -> void:
 		draw_circle(corner - Vector2(1,2), 3, Color("ffde99"))
 	for i in Shoal.SIZE:
 		_draw_shell(i)
-	_label("左键开蚌　·　右键插旗　·　标齐后点数字连开", Vector2(990, 1012), 26, PAPER)
+	_label(labels.controls, Vector2(990, 1012), 26, PAPER)
 	_draw_status()
 
 func _draw_shell(i: int) -> void:
@@ -248,24 +281,24 @@ func _draw_shell(i: int) -> void:
 func _draw_status() -> void:
 	var x := LEDGER
 	var poison := field.poison()
-	_label("本次收获", Vector2(x,185), 32, PAPER, true)
+	_label(labels.loot, Vector2(x,185), 32, PAPER, true)
 	_ornament(Vector2(x,222), 160)
 	draw_texture_rect(coin, Rect2(x-95,252,60,60), false)
 	_label(str(field.gold()), Vector2(x+34,278), 54, GOLD, true)
-	_label("空蚌  %d / %d    ·    每只 %d 金币" % [field.safe_count(), Shoal.SAFE, Shoal.PER_SHELL], Vector2(x,351), 25)
+	_label(labels.safe % [field.safe_count(), Shoal.SAFE, Shoal.PER_SHELL], Vector2(x,351), 25)
 	_sprite(FLAG, Vector2(x-126,423), 33)
-	_label("活蚌 %d　插旗 %d　咬伤 %d" % [Shoal.LIVE,Shoal.count(field.flags),field.bites()], Vector2(x+23,420), 23, AQUA)
-	_label("数字表示周围八格的活蚌数", Vector2(x,478), 24, AQUA)
+	_label(labels.flags % [Shoal.LIVE,Shoal.count(field.flags),field.bites()], Vector2(x+23,420), 23, AQUA)
+	_label(labels.rules, Vector2(x,478), 24, AQUA)
 	_ornament(Vector2(x,528), 160)
 	draw_texture_rect(venom, Rect2(x-150,559,56,56), false)
-	_label("下场战斗   %d 层中毒" % poison, Vector2(x+32,584), 28, LIME, true)
-	_label("每次被咬 +2 层，第三次上岸", Vector2(x,647), 24)
+	_label(labels.poison % poison, Vector2(x+32,584), 28, LIME, true)
+	_label(labels.bites, Vector2(x,647), 24)
 	if poison:
-		_label("自然消退共失去 %d 点生命" % (poison * (poison+1) >> 1), Vector2(x,705), 24, Color("ffb18e"))
+		_label(labels.loss % (poison * (poison+1) >> 1), Vector2(x,705), 24, Color("ffb18e"))
 	else:
-		_label("随时收手，保留当前金币", Vector2(x,705), 24, AQUA)
+		_label(labels.stop, Vector2(x,705), 24, AQUA)
 	if time < message_until:
 		_label(message, Vector2(x,767), 29, message_color, true)
 	if not locked:
-		_label("找齐空蚌可选 %d 金币" % Shoal.SELL_GOLD, Vector2(x,960), 23, GOLD)
-		_label("或 %d 金币、删牌、中毒 +%d 层" % [Shoal.SAFE * Shoal.PER_SHELL,Shoal.DOSE], Vector2(x,1000), 22, PAPER)
+		_label(labels.sell % Shoal.SELL_GOLD, Vector2(x,960), 23, GOLD)
+		_label(labels.take % [Shoal.SAFE * Shoal.PER_SHELL,Shoal.DOSE] if allow_removal else labels.locked, Vector2(x,1000), 22, PAPER)

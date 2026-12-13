@@ -21,6 +21,7 @@ internal static class BalanceContent
     ["OldBeggar"] = "E03", ["Cleric"] = "E04", ["CursedTome"] = "E05", ["MaskedBandits"] = "E06",
     ["Augmenter"] = "E07", ["TheDivineFountain"] = "E08", ["MindBloom"] = "E09", ["WheelOfChange"] = "E10",
     ["TombOfLordRedMask"] = "E11", ["TheLibrary"] = "E12", ["Colosseum"] = "E13",
+    ["PearlDive"] = "E20", ["DeadAdventurer"] = "E21", ["MatchAndKeep"] = "E22",
     ["Necronomicurse"] = "E05", ["Necronomicon"] = "E05", ["NilrysCodex"] = "E05", ["Enchiridion"] = "E05",
     ["Jax"] = "E07", ["MutagenicStrength"] = "E07", ["MarkOfTheBloom"] = "E09",
     ["Consume"] = "C34", ["Inserter"] = "R28", ["Fission"] = "C37",

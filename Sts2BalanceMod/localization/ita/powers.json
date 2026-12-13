@@ -44,5 +44,11 @@
   "STS2_BALANCE_MOD_POWER_WITCH_FORM_POWER.smartDescription": "All'inizio del tuo turno, peschi [blue]{Amount}[/blue] {Amount:plural:carta|carte} in più.",
   "STS2_BALANCE_MOD_POWER_LOCK_ON_POWER.title": "Puntamento",
   "STS2_BALANCE_MOD_POWER_LOCK_ON_POWER.description": "Subisce il [blue]50%[/blue] di danni in più dalle [gold]Sfere[/gold].\nLe Sfere [gold]Fulmine[/gold] e [gold]Oscurità[/gold] danno priorità a questo bersaglio.\nDiminuisce di 1 alla fine del turno.",
-  "STS2_BALANCE_MOD_POWER_LOCK_ON_POWER.smartDescription": "Subisce il [blue]50%[/blue] di danni in più dalle [gold]Sfere[/gold].\nLe Sfere [gold]Fulmine[/gold] e [gold]Oscurità[/gold] danno priorità a questo bersaglio.\nDiminuisce di 1 alla fine del turno."
+  "STS2_BALANCE_MOD_POWER_LOCK_ON_POWER.smartDescription": "Subisce il [blue]50%[/blue] di danni in più dalle [gold]Sfere[/gold].\nLe Sfere [gold]Fulmine[/gold] e [gold]Oscurità[/gold] danno priorità a questo bersaglio.\nDiminuisce di 1 alla fine del turno.",
+  "STS2_BALANCE_MOD_POWER_ASLEEP_LAGAVULIN_POWER.title": "Sonnolenza",
+  "STS2_BALANCE_MOD_POWER_ASLEEP_LAGAVULIN_POWER.description": "Questa creatura dorme. I danni non bloccati la svegliano subito. Si risveglierà tra {Amount} turni.",
+  "STS2_BALANCE_MOD_POWER_ASLEEP_LAGAVULIN_POWER.smartDescription": "I danni non bloccati svegliano questa creatura. Si risveglierà tra {Amount} turni.",
+  "STS2_BALANCE_MOD_POWER_METALLICIZE_POWER.title": "Metallizzazione",
+  "STS2_BALANCE_MOD_POWER_METALLICIZE_POWER.description": "Alla fine di ogni round, ottiene {Amount} [gold]Blocco[/gold].",
+  "STS2_BALANCE_MOD_POWER_METALLICIZE_POWER.smartDescription": "Alla fine di ogni round, ottiene {Amount} [gold]Blocco[/gold]."
 }

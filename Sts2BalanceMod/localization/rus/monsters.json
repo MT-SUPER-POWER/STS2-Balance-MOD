@@ -82,5 +82,15 @@
   "STS2_BALANCE_MOD_MONSTER_GREMLIN_NOB.name": "Знатный гоблин",
   "STS2_BALANCE_MOD_MONSTER_GREMLIN_NOB.moves.BELLOW.title": "Рёв",
   "STS2_BALANCE_MOD_MONSTER_GREMLIN_NOB.moves.SKULL_BASH.title": "Размозжение черепа",
-  "STS2_BALANCE_MOD_MONSTER_GREMLIN_NOB.moves.RUSH.title": "Рывок"
+  "STS2_BALANCE_MOD_MONSTER_GREMLIN_NOB.moves.RUSH.title": "Рывок",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.name": "Лагавулин",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.dialog.WAKE": "[red]КТО МЕНЯ РАЗБУДИЛ?![/red]",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.dialog.SLEEP_1": "[sine]Хр-р-р…[/sine]",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.dialog.SLEEP_2": "[sine]Хр-р-р… Хр-р-р…[/sine]",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.moves.ATTACK.title": "Атака",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.moves.DEBUFF.title": "Иссушение души",
+  "STS2_BALANCE_MOD_MONSTER_LAGAVULIN.moves.SLEEP.title": "Сон",
+  "STS2_BALANCE_MOD_MONSTER_SENTRY.name": "Часовой",
+  "STS2_BALANCE_MOD_MONSTER_SENTRY.moves.BOLT.title": "Разряд",
+  "STS2_BALANCE_MOD_MONSTER_SENTRY.moves.BEAM.title": "Луч"
 }

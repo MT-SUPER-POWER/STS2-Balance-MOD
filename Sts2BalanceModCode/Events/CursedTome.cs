@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
@@ -73,7 +74,7 @@ public sealed class CursedTome : BalanceEventTemplate
     ShowPage("PAGE_1");
     SetEventState(PageDescription("PAGE_1"),
     [
-      new EventOption(this, Page1Continue, $"{Id.Entry}.pages.PAGE_1.options.CONTINUE", []),
+      new EventOption(this, Page1Continue, $"{Id.Entry}.pages.PAGE_1.options.CONTINUE", []).ThatDoesDamage(_dmgPage1),
     ]);
     return Task.CompletedTask;
   }
@@ -84,7 +85,7 @@ public sealed class CursedTome : BalanceEventTemplate
     ShowPage("PAGE_2");
     SetEventState(PageDescription("PAGE_2"),
     [
-      new EventOption(this, Page2Continue, $"{Id.Entry}.pages.PAGE_2.options.CONTINUE", []),
+      new EventOption(this, Page2Continue, $"{Id.Entry}.pages.PAGE_2.options.CONTINUE", []).ThatDoesDamage(_dmgPage2),
     ]);
   }
 
@@ -94,7 +95,7 @@ public sealed class CursedTome : BalanceEventTemplate
     ShowPage("PAGE_3");
     SetEventState(PageDescription("PAGE_3"),
     [
-      new EventOption(this, Page3Continue, $"{Id.Entry}.pages.PAGE_3.options.CONTINUE", []),
+      new EventOption(this, Page3Continue, $"{Id.Entry}.pages.PAGE_3.options.CONTINUE", []).ThatDoesDamage(_dmgPage3),
     ]);
   }
 
@@ -102,22 +103,23 @@ public sealed class CursedTome : BalanceEventTemplate
   {
     await DamageOwner(_dmgPage3);
     ShowPage("LAST_PAGE");
+    // Use a single draw for the hover preview, animated cover and reward.
+    var book = GetRandomBook();
     SetEventState(PageDescription("LAST_PAGE"),
     [
-      new EventOption(this, Obtain, $"{Id.Entry}.pages.LAST_PAGE.options.OBTAIN", []),
-      new EventOption(this, Stop, $"{Id.Entry}.pages.LAST_PAGE.options.STOP", []),
+      new EventOption(this, () => Obtain(book), $"{Id.Entry}.pages.LAST_PAGE.options.OBTAIN",
+        HoverTipFactory.FromRelic(book)).ThatDoesDamage(_dmgObtain),
+      new EventOption(this, Stop, $"{Id.Entry}.pages.LAST_PAGE.options.STOP", []).ThatDoesDamage(_dmgStop),
     ]);
   }
 
-  private async Task Obtain()
+  private async Task Obtain(RelicModel book)
   {
     Player? owner = Owner;
     if (owner == null)
       return;
 
     await DamageOwner(_dmgObtain);
-    // Reveal the exact reward on the cover without making a second random draw.
-    var book = GetRandomBook();
     await Cmd.Wait(ShowPage("OBTAIN", book));
     await RewardsCmd.OfferCustom(owner,
     [

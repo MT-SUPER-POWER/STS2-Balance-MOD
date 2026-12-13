@@ -39,12 +39,9 @@
 
 ### 安装步骤
 
-1. 下载本 Mod 的最新发布包（从 [Releases](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/releases) 页面获取 `.zip`）
-2. 将解压后的 **整个文件夹** 放入 STS2 的 Mod 目录：
-   - **Windows**: `%AppData%/SlayTheSpire2/mods/`
-   - **macOS**: `~/Library/Application Support/SlayTheSpire2/mods/`
-   - **Linux**: `~/.local/share/SlayTheSpire2/mods/`
-3. 确保 `STS2-RitsuLib` 也已安装在同一目录
+1. 从 [最新正式版](https://github.com/MT-SUPER-POWER/STS2-Balance-MOD/releases/latest) 下载 ZIP。
+2. 打开游戏安装目录，在游戏可执行文件旁的 `mods/Sts2BalanceMod/` 下解压出同名的 `.dll`、`.pck` 和 `.json` 三个文件。
+3. 将 RitsuLib 安装到 `mods/STS2-RitsuLib/`。
 4. 启动游戏，在 Mod 管理页面确认 `Sts2BalanceMod` 已勾选
 
 维护者可用 [Node.js 工坊发布脚本](CONTRIBUTING.md#用-nodejs-更新-steam-创意工坊) 预览和上传本地发布包。
@@ -67,7 +64,7 @@ v0.5.8 修复了面具强盗、心灵绽放等事件战斗缺失的动画资源�
 | 分区 | 控制内容 |
 | --- | --- |
 | 新增卡牌 / 新增普通遗物 | 每张卡牌、每件普通遗物独立开关 |
-| 回归事件 | 11 个事件独立开关；专属奖励和配套机制跟随事件 |
+| 新增事件 / 回归事件 | 每个事件独立开关，专属奖励和配套机制跟随事件 |
 | 原版卡牌 / 普通遗物 / 事件调整 | 逐项恢复或启用调整，三个事件的离开选项分别控制 |
 | 先古之民调整 | 独立于普通遗物，按先古之民分组；玩偶联动归探克斯，咖啡杯等归达尔夫 |
 | 怪物 / 通用规则 | 凋萎、感染棱柱、商店删牌与诅咒钥匙单人跳过宝箱 |
@@ -184,9 +181,9 @@ v0.5.8 修复了面具强盗、心灵绽放等事件战斗缺失的动画资源�
 
 ### 事件与遭遇
 
-| 配图调整 | 说明 |
+| 新增事件 | 玩法 |
 | --- | --- |
-| 自制事件图重画 | 配图采用宽幅构图；简化牧师与书本背景，修正石台与竞技场透视，改造师使用最终选定原图。见[事件配图说明](docs/events.md#事件配图)。 |
+| [请勿敲击](docs/events.md#请勿敲击暗港) | 暗港限定。拾荒得 60 金币，或下水扫雷采珠。每次被咬，下场战斗获得 2 层中毒。联机时每人一盘。 |
 
 > [!tip]
 > 完整的事件选择分支、触发条件与详细逻辑请查阅 **[docs/events.md](docs/events.md)**。

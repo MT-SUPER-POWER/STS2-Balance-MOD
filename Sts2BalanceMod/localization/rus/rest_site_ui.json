@@ -1,5 +1,5 @@
 {
   "OPTION_SMOKE.name": "Покурить",
-  "OPTION_SMOKE.description": "Удалите [blue]1[/blue] карту из вашей колоды.",
+  "OPTION_SMOKE.description": "Удалите [blue]{Cards}[/blue] карту из колоды.",
   "OPTION_SMOKE.descriptionDisabled": "В вашей колоде нет карт, доступных для удаления."
 }

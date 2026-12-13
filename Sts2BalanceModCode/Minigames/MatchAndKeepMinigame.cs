@@ -115,11 +115,7 @@ public sealed class MatchAndKeepMinigame
 
   public async Task PlayMinigame(Control? layout)
   {
-    if (!LocalContext.IsMe(Owner))
-      return;
-
-    var rewards = new List<Task>();
-    await NMinigameOverlay.Play("match_and_keep", layout, board =>
+    var pairs = await NMinigameOverlay.PlayForPlayer(Owner, "match_and_keep", layout, (board, indices) =>
     {
       board.Connect("flip_sound", Callable.From<bool>(faceUp =>
       {
@@ -136,7 +132,11 @@ public sealed class MatchAndKeepMinigame
 
       // Two different draws can produce the same curse. Match by card ID, as before.
       int[] identities = Cards.Select(card => Array.FindIndex(Cards, c => c.Id == card.Id)).ToArray();
-      board.Connect("matched", Callable.From<int>(index => rewards.Add(AwardCard(index))));
+      board.Connect("matched", Callable.From<int, int>((first, second) =>
+      {
+        indices.Add(first);
+        indices.Add(second);
+      }));
       board.Connect("hover_card", Callable.From<Control, int>((slot, index) =>
       {
         NHoverTipSet.Remove(slot);
@@ -145,7 +145,14 @@ public sealed class MatchAndKeepMinigame
       }));
       board.Call("configure", identities, labels, Callable.From<int, Control>(CreateFace));
     });
-    await Task.WhenAll(rewards);
+
+    if (pairs.Count % 2 != 0 || pairs.Count > MaxAttempts * 2 ||
+        pairs.Any(i => i < 0 || i >= Cards.Length) || pairs.Distinct().Count() != pairs.Count ||
+        pairs.Chunk(2).Any(pair => Cards[pair[0]].Id != Cards[pair[1]].Id))
+      throw new InvalidOperationException("Invalid Match and Keep selection");
+
+    for (int i = 0; i < pairs.Count; i += 2)
+      await AwardCard(pairs[i]);
   }
 
   private Control CreateFace(int index)
@@ -161,6 +168,7 @@ public sealed class MatchAndKeepMinigame
   {
     CardModel card = Owner.RunState.CreateCard(Canonicals[PairIndices[index]], Owner);
     var result = await CardPileCmd.Add(card, PileType.Deck);
-    CardCmd.PreviewCardPileAdd([result]);
+    if (LocalContext.IsMe(Owner))
+      CardCmd.PreviewCardPileAdd([result]);
   }
 }

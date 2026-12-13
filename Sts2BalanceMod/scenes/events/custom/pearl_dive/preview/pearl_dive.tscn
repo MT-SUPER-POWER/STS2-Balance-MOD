@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b0yoxrrqlu71s"]
 
-[ext_resource type="Script" uid="uid://dy4yu3ighh148" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/party.gd" id="1_session"]
+[ext_resource type="Script" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/party.gd" id="1_session"]
 [ext_resource type="PackedScene" path="res://Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/dive.tscn" id="2_diver"]
 
 [node name="PearlDive" type="Control"]

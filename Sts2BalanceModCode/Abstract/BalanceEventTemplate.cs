@@ -1,5 +1,7 @@
 using MegaCrit.Sts2.Core.Events;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Runs;
 using Sts2BalanceMod.Sts2BalanceModCode.Extensions;
 using STS2RitsuLib.Content;
 using STS2RitsuLib.Scaffolding.Content;
@@ -18,6 +20,18 @@ public abstract class BalanceEventTemplate : ModEventTemplate
 
   public override EventAssetProfile AssetProfile => new(
     InitialPortraitPath: ModAssetPaths.EventImage(PortraitFileName));
+
+  public override IEnumerable<string> GetAssetPaths(IRunState runState)
+  {
+    var paths = base.GetAssetPaths(runState);
+    if (AssetProfile.VfxScenePath is not { } scene)
+      return paths;
+
+    // RitsuLib supplies HasVfx, but the native preloader still adds its private
+    // VfxPath. Resolve that one entry to the same scene CreateVfx will use.
+    var vanilla = SceneHelper.GetScenePath($"vfx/events/{Id.Entry.ToLowerInvariant()}_vfx");
+    return paths.Select(path => path == vanilla ? scene : path).Distinct();
+  }
 
   protected EventOption Option(Func<Task> action) => Option(action, "INITIAL", []);
 
