@@ -77,9 +77,7 @@ This Mod is integrated into RitsuLib's Mod Settings UI. Settings are persisted a
 
 ### Card Adjustments
 
-Open the [animated border preview](Sts2BalanceMod/scenes/cards/preview/card_borders.tscn) in Godot and press F6. Click Wither to see its grip change with upgrades, or click Normality to tighten the chains with each simulated play. Press I to compare both with Infection. The preview is separate from the playable mod.
-
-In the [Beckon preview](Sts2BalanceMod/scenes/cards/preview/beckon.tscn), the Soul Fysh's eye follows your cursor. Left-click to simulate playing the card, or right-click to end the turn with it in hand.
+Animated frames for Wither, Normality and Beckon are available separately in [STS2 Dynamic Cards](https://github.com/MT-SUPER-POWER/STS2-Dynamic-Cards).
 
 Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/witch_form/witch_form.tscn). Press M to cycle through multi-hit attacks or click the draw pile to watch the spirits bring a card into your hand. Drag horizontally to adjust their orbit or press T to compare them with the card art. The 3D spirit VFX is now live in combat (orbit, real attack hits, hurt flinch, and bonus-draw spirit escort).
 

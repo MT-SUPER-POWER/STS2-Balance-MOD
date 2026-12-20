@@ -5,7 +5,8 @@ signal face_ready
 # Preview-only RunState substitute. The draw button, hand, holders, card faces
 # and Match and Keep flip slot are the same PackedScenes used by the game/mod.
 const Samples := preload("res://Sts2BalanceMod/scenes/events/preview/sample_cards.gd")
-const CardPreview := preload("res://Sts2BalanceMod/scenes/cards/preview/card_preview.gd")
+const FIVE := [Vector3(-340,10,-8),Vector3(-170,-30,-4),Vector3(0,-50,0),
+	Vector3(170,-30,4),Vector3(340,10,8)]
 const Slot := "res://Sts2BalanceMod/scenes/events/custom/match_and_keep/card_slot.tscn"
 const Atlas := "res://Sts2BalanceMod/images/event_extras/cardui4.png"
 const START_COUNT := 12
@@ -191,7 +192,7 @@ func pose(t: float, take: float, arrive: float) -> void:
 	var spread := smoothstep(arrive-0.51,arrive-0.08,t)
 	for i in holders.size():
 		var there: Vector3 = SIX[i]
-		var here: Vector3 = CardPreview.HAND[BASE][i] if i<BASE else there
+		var here: Vector3 = FIVE[i] if i<BASE else there
 		var pos := here.lerp(there,spread)
 		var holder := holders[i]
 		var selected := focused==i

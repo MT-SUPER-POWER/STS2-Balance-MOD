@@ -7,6 +7,8 @@
 
 ## 最近完成
 
+- [x] **CARD-VFX-SPLIT**（CARD-BORDER-01 / CARD-BORDER-02）— 「凋萎」「凡庸」「呼唤」动态卡框与独立预览已迁至 [STS2 Dynamic Cards](https://github.com/MT-SUPER-POWER/STS2-Dynamic-Cards)。保留 M01 数值调整和「女巫形态」战斗特效与预览。
+
 - [x] **CI-PRERELEASE** — 推送 `v*-*` 预发布标签（如 `v0.6.0-beta.1`）或手动触发测试包构建，校验资源、清单和 ZIP 后发布独立 GitHub Pre-release（不设为 Latest）；`release.yml` 仅响应 `vX.Y.Z` 正式标签。
 
 - [x] **ENCOUNTER-SCENES** — 竞技场两战、心灵绽放史莱姆 Boss 与红面具强盗的站位移入 [scenes/encounters](../Sts2BalanceMod/scenes/encounters/)。七个遭遇模型统一通过 `ModAssetPaths.EncounterScene` 定位六份场景，保留节点名和坐标。
@@ -67,16 +69,6 @@
 ### Mod 设置
 
 ### 卡牌
-
-- [ ] **CARD-BORDER-01** — 「凋萎」与「凡庸」已完成[Godot 独立预览](../Sts2BalanceMod/scenes/cards/preview/card_borders.tscn)，游戏接入待定。
-  - 「凋萎」的双手沿用对应立绘的指骨、指甲与腕骨纹理。四指依次扣住卡边，靠近正文时收拢。每次强化都会掀起一波枯纹。+2 后沿用第三幅立绘，强化仍可继续，费用和伤害遵循 M01。
-  - 「凡庸」借用女王「魂缚锁链」的卡面特效。前两次出牌各拉紧一条斜链，第三次在交点落锁并保留手牌红光，新回合解锁。仅模拟视觉变化，不施加魂缚。
-  - 在 Godot 4.5.1 中按 F6 预览。通过 `Directory.Build.props` 的 `Sts2Path` 或环境变量 `STS2_GAME_PCK` 读取本机素材。左键点牌推进，右键回退。上下键调整强化次数，左右键调整出牌数，空格切换自动演示，停在当前阶段时卡框仍会动。H 切换手牌视图，I 对照原版「感染」，V 切换动效，R 重置。
-  - 用命令行启动场景时可追加 `-- --wither=38`，直接查看 +38 的抓握细节。此时强化与出牌次数固定，待机动画继续播放。
-
-- [ ] **CARD-BORDER-02** — 灵魂异鱼的「呼唤」已完成[Godot 独立预览](../Sts2BalanceMod/scenes/cards/preview/beckon.tscn)，游戏接入待定。
-  - 眼睛会眨动并追视鼠标，魂火沿卡框游动。声波沿用灵魂异鱼的呼唤纹理。左键模拟花 1 点能量打出，眼睛闭合、魂火散开。右键模拟回合结束时留在手中，魂火汇入瞳孔，提示失去 6 点生命。
-  - 在 Godot 4.5.1 中打开场景按 F6。空格切换自动演示，H 查看手牌，悬停可抬起「呼唤」，I 对照原版「感染」，V 切换原图，R 重置。预览不读写存档或结算战斗。
 
 - [x] **CARD-WITCH-FORM-VFX** — 「女巫形态」已接入正式战斗：打出时蜕变本场战斗所有牌堆（手牌/抽牌堆/弃牌堆/消耗堆）中的基础打击与防御；能力激活期间挂载 3D 幽灵环绕特效（保留其他形态特效），响应实际攻击多段命中与目标、受击退缩与回合开始额外抽牌幽灵伴飞（不重复绘制 3D 假牌），能力移除、角色死亡或战斗结束时消散清理。
 
