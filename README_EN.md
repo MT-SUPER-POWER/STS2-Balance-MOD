@@ -166,7 +166,7 @@ Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/wi
 
 | New event | How to play |
 | --- | --- |
-| [Do Not Tap](docs/events.md#请勿敲击暗港) | In the Underdocks, take 60 Gold or dive for pearls on a Minesweeper board. Each bite adds 2 Poison next combat. Each player gets one board. |
+| [Do Not Tap](docs/events.md#请勿敲击暗港) | Take 60 Gold or dive for pearls. Each bite adds 2 Poison next combat. Clear every board to choose 200 Gold or 145 Gold, one card removal and 4 extra Poison on the event page. Multiplayer votes must be unanimous. |
 
 > [!tip]
 > For complete event branch options and trigger conditions, see **[docs/events.md](docs/events.md)**.

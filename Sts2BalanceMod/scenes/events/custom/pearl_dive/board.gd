@@ -13,23 +13,16 @@ const PAPER := Color("ffefd2")
 const GOLD := Color("ffda68")
 const AQUA := Color("9fe8e9")
 const LIME := Color("bff278")
-const PEARL_SELL := 100
-const PEARL_TAKE := 101
 const NUMBERS := ["", "87dcff", "a7f689", "ff8971", "d39eff", "ffcc65", "88ffde", "f9eaba"]
 
 var field: Shoal
 var labels: Dictionary
 var regular_font: Font
 var bold_font: Font
-var allow_removal := true
 var shell: Texture2D
 var coin: Texture2D
 var venom: Texture2D
 var bank: Button
-var sell_button: Button
-var take_button: Button
-var awaiting_pearl_choice := false
-var pearl_choice := -1
 var hover := -1
 var pressed := -1
 var locked := false
@@ -39,12 +32,11 @@ var message := ""
 var message_until := 0.0
 var message_color := GOLD
 
-func configure(model: Shoal, text: Dictionary, regular: Font, bold: Font, can_remove: bool) -> void:
+func configure(model: Shoal, text: Dictionary, regular: Font, bold: Font) -> void:
 	field = model
 	labels = text
 	regular_font = regular
 	bold_font = bold
-	allow_removal = can_remove
 	name = "TidePool"
 	shell = load("res://images/atlases/power_atlas.sprites/hardened_shell_power.tres")
 	custom_minimum_size = Vector2(1920, 1080)
@@ -84,10 +76,6 @@ func _ready() -> void:
 	size = custom_minimum_size
 	position = (get_parent().size - size) / 2.0
 	bank = _create_button("CashOut", Vector2(LEDGER - 197, 817), Vector2(394, 100), GOLD, cash_out)
-	sell_button = _create_button("SellPearl", Vector2(LEDGER - 197, 804), Vector2(394, 96), GOLD, _choose_pearl.bind(PEARL_SELL))
-	sell_button.hide()
-	take_button = _create_button("TakePearl", Vector2(LEDGER - 197, 916), Vector2(394, 96), Color("d8a7ff"), _choose_pearl.bind(PEARL_TAKE))
-	take_button.hide()
 	mouse_exited.connect(func(): _focus_cell(-1))
 	_refresh_bank()
 	_splash(field.start, 0)
@@ -102,45 +90,6 @@ func _refresh_bank() -> void:
 func _fitted_size(font: Font, text: String, px: int, width: float) -> int:
 	var measured := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	return px if measured <= width else maxi(14, floori(px*width/measured))
-
-func _fitted_multiline_size(font: Font, text: String, px: int, width: float) -> int:
-	var best := px
-	for line in text.split("\n"):
-		best = mini(best, _fitted_size(font, line, px, width))
-	return best
-
-func _show_pearl_choices() -> void:
-	var sell_title := str(labels.get("sell_title", ""))
-	var sell_desc: String = labels.sell % Shoal.SELL_GOLD
-	sell_button.text = ("%s\n%s" % [sell_title, sell_desc]) if not sell_title.is_empty() else sell_desc
-	sell_button.add_theme_font_size_override("font_size", _fitted_multiline_size(bold_font, sell_button.text, 22, 316))
-	sell_button.show()
-
-	if allow_removal:
-		var take_title := str(labels.get("take_title", ""))
-		var take_desc: String = labels.take % [field.gold(), Shoal.DOSE]
-		take_button.text = ("%s\n%s" % [take_title, take_desc]) if not take_title.is_empty() else take_desc
-		take_button.disabled = false
-		take_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	else:
-		var locked_title := str(labels.get("locked_title", ""))
-		var locked_desc := str(labels.locked)
-		take_button.text = ("%s\n%s" % [locked_title, locked_desc]) if not locked_title.is_empty() else locked_desc
-		take_button.disabled = true
-		take_button.mouse_default_cursor_shape = Control.CURSOR_ARROW
-	take_button.add_theme_font_size_override("font_size", _fitted_multiline_size(bold_font, take_button.text, 21, 316))
-	take_button.show()
-
-func _choose_pearl(choice: int) -> void:
-	if not awaiting_pearl_choice:
-		return
-	if choice == PEARL_TAKE and not allow_removal:
-		return
-	awaiting_pearl_choice = false
-	pearl_choice = choice
-	sell_button.hide()
-	take_button.hide()
-	_finish()
 
 func _process(dt: float) -> void:
 	time += dt
@@ -182,13 +131,6 @@ func _gui_input(event: InputEvent) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or not event.is_pressed() or event.is_echo():
-		return
-	if awaiting_pearl_choice:
-		match event.keycode:
-			KEY_1: _choose_pearl(PEARL_SELL)
-			KEY_2: _choose_pearl(PEARL_TAKE)
-			_: return
-		get_viewport().set_input_as_handled()
 		return
 	if locked:
 		return
@@ -236,20 +178,14 @@ func open_shell(i: int) -> void:
 		locked = true
 		bank.hide()
 		_focus_cell(-1)
-		if bitten:
-			message = labels.forced
-			message_until = time + 1.3
-			queue_redraw()
-			await get_tree().create_timer(1.15).timeout
-			_finish()
-		else:
-			message = labels.found
+		message = labels.forced if bitten else labels.found
+		if not bitten:
 			message_color = Color("d8a7ff")
-			message_until = INF
 			sound.emit("pearl")
-			awaiting_pearl_choice = true
-			_show_pearl_choices()
-			queue_redraw()
+		message_until = time + 1.3
+		queue_redraw()
+		await get_tree().create_timer(1.15).timeout
+		_finish()
 
 func cash_out() -> void:
 	if locked or not is_visible_in_tree():
@@ -262,13 +198,12 @@ func _finish() -> void:
 	for i in Shoal.SIZE:
 		if field.opened & (1 << i):
 			revealed.append(i)
-	if pearl_choice >= 0:
-		revealed.append(pearl_choice)
 	harvested.emit(revealed)
 	finished.emit()
 
 # The board is drawn in the same 1920 × 1080 coordinate space as the event.
-func _label(text: String, center: Vector2, px: int, tint := PAPER, bold := false) -> void:
+# Return the fitted text's left edge so an adjacent icon can follow the localized label.
+func _label(text: String, center: Vector2, px: int, tint := PAPER, bold := false) -> float:
 	var font: Font = bold_font if bold else regular_font
 	if center.x > GRID.end.x:
 		px = _fitted_size(font, text, px, 392.0 - absf(center.x-LEDGER)*2.0)
@@ -278,6 +213,7 @@ func _label(text: String, center: Vector2, px: int, tint := PAPER, bold := false
 		(font.get_ascent(px) - font.get_descent(px)) * 0.5)).round()
 	draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 5, Color("030915ec"))
 	draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, tint)
+	return pos.x
 
 func _ornament(center: Vector2, length: float) -> void:
 	var v := Vector2(8, 0)
@@ -369,8 +305,10 @@ func _draw_status() -> void:
 	_label(labels.flags % [Shoal.LIVE,Shoal.count(field.flags),field.bites()], Vector2(x+23,420), 23, AQUA)
 	_label(labels.rules, Vector2(x,478), 24, AQUA)
 	_ornament(Vector2(x,528), 160)
-	draw_texture_rect(venom, Rect2(x-150,559,56,56), false)
-	_label(labels.poison % poison, Vector2(x+32,584), 28, LIME, true)
+	const ICON_SIZE := 56.0
+	const ICON_SPACE := ICON_SIZE + 16.0
+	var text_left := _label(labels.poison % poison, Vector2(x + ICON_SPACE * 0.5, 584), 28, LIME, true)
+	draw_texture_rect(venom, Rect2(text_left - ICON_SPACE, 559, ICON_SIZE, ICON_SIZE), false)
 	_label(labels.bites, Vector2(x,647), 24)
 	if poison:
 		_label(labels.loss % (poison * (poison+1) >> 1), Vector2(x,705), 24, Color("ffb18e"))
@@ -378,6 +316,3 @@ func _draw_status() -> void:
 		_label(labels.stop, Vector2(x,705), 24, AQUA)
 	if time < message_until:
 		_label(message, Vector2(x,767), 29, message_color, true)
-	if not locked:
-		_label(labels.sell % Shoal.SELL_GOLD, Vector2(x,960), 23, GOLD)
-		_label(labels.take % [Shoal.SAFE * Shoal.PER_SHELL,Shoal.DOSE] if allow_removal else labels.locked, Vector2(x,1000), 22, PAPER)

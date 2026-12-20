@@ -13,7 +13,7 @@
 
 - [x] **ENCOUNTER-SCENES** — 竞技场两战、心灵绽放史莱姆 Boss 与红面具强盗的站位移入 [scenes/encounters](../Sts2BalanceMod/scenes/encounters/)。七个遭遇模型统一通过 `ModAssetPaths.EncounterScene` 定位六份场景，保留节点名和坐标。
 
-- [x] **EVENT-PEARL-DIVE** — 暗港「请勿敲击」已加入游戏事件池，保留[独立试玩](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/pearl_dive.tscn)。每人一盘，分开结算金币、删牌与下一战中毒。读档保留待结算的中毒。
+- [x] **EVENT-PEARL-DIVE** — 暗港「请勿敲击」和[独立试玩](../Sts2BalanceMod/scenes/events/custom/pearl_dive/preview/pearl_dive.tscn)已将奖励选择移回事件页。棋盘退出后再显示选项，确保入场动画结束后两个按钮仍分行排列。全员清盘后投票选卖出或删牌，删牌额外增加 4 层中毒。未全清时各自结算并一致离开。半途逃跑有单独文案，四语中毒图标与文字留有间距。
 
 - [x] **EVENT-RUNTIME** — 校验四语事件文本与遭遇名称，接入原版悬浮提示、选牌和删牌，修复对对碰联机发牌、小游戏弹层与大转盘背景留边。
 

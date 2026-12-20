@@ -1,6 +1,6 @@
 extends Control
 
-# Standalone playtest. F1–F4 view independent local players in the same event.
+# Standalone playtest. F1–F4 add players before the first vote, then switch between their boards.
 # One pack mount and audio mixer per window. Each diver owns its own board.
 const Diver := preload("dive.tscn")
 const GameAssets := preload("res://Sts2BalanceMod/scenes/events/preview/game_assets.gd")
@@ -18,6 +18,8 @@ var purse := GoldSound.new()
 var clips := {}
 var seats := {}
 var current := 1
+var started := false
+var votes := {}
 var run_seed := randi()
 var muted := false
 
@@ -80,6 +82,8 @@ func _input(event: InputEvent) -> void:
 				remove_child(diver)
 				diver.queue_free()
 			seats.clear()
+			started = false
+			votes.clear()
 			run_seed = randi()
 			view_player(1)
 		_:
@@ -87,7 +91,7 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func view_player(slot: int) -> void:
-	if seats.has(slot) and seats[slot].departed:
+	if started and not seats.has(slot):
 		return
 	if seats.has(current):
 		var previous: Control = seats[current]
@@ -100,19 +104,33 @@ func view_player(slot: int) -> void:
 		diver.name = "Player%d" % slot
 		seats[slot] = diver
 		add_child(diver)
-		diver.prepare(assets, slot, run_seed + slot - 1)
+		diver.prepare(assets, slot, run_seed)
 	var active: Control = seats[current]
 	active.process_mode = Node.PROCESS_MODE_INHERIT
 	active.show()
 	active.refresh()
 
-# In the standalone window each open seat stands in for a separate client.
-func leave(slot: int) -> void:
-	if slot != current or not seats[slot].settled or seats[slot].departed:
+func vote_hint() -> String:
+	if not started:
+		return "F2–F4 加入同伴"
+	return "投票 %s" % str(votes) if not votes.is_empty() else ""
+
+func vote(slot: int, choice: int) -> void:
+	started = true
+	votes[slot] = choice
+	if votes.size() < seats.size() or not votes.values().all(func(v): return v == choice):
+		seats[current].refresh()
 		return
-	seats[slot].departed = true
-	for other in seats:
-		if not seats[other].departed:
-			view_player(other)
-			return
-	get_tree().quit()
+	votes.clear()
+	if seats[current].settled:
+		seats[current].choices[choice].call()
+		return
+	for diver in seats.values():
+		diver.choices[choice].call()
+
+func check_boards() -> void:
+	var divers := seats.values()
+	if divers.all(func(d): return d.returned):
+		var all_clear := divers.all(func(d): return d.field.cleared())
+		for diver in divers:
+			diver.show_result(all_clear)

@@ -61,7 +61,13 @@ public partial class NMinigameOverlay : Control, IOverlayScreen
       if (!pushed)
         overlay.QueueFree();
       else if (IsInstanceValid(overlay) && overlay.IsInsideTree() && !overlay.IsQueuedForDeletion())
+      {
+        // Remove queues the overlay for deletion. The board restores the event panel on
+        // tree_exiting, before AnimateIn can capture the next buttons' layout positions.
+        var exited = overlay.ToSignal(overlay, Node.SignalName.TreeExited);
         stack.Remove(overlay);
+        await exited;
+      }
     }
   }
 
