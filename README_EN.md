@@ -48,7 +48,7 @@
 
 ## Balance & Content Adjustments
 
-v0.5.8 restores missing animation assets in event battles such as Masked Bandits and Mind Bloom, and fixes missing textures in the Wheel of Change interface.
+[v0.6.0](CHANGELOG.md#v060) adds Do Not Tap in the Underdocks, the Question Card relic and ghost effects for Witch Form. It also updates event animations and multiplayer rewards.
 
 > [!note]
 > The following list contains all implemented balance tweaks, reworks, and classic content returns in this Mod.

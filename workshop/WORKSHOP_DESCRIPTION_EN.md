@@ -17,7 +17,10 @@ Aims to improve the balance and gameplay experience of Slay the Spire 2, featuri
 [hr][/hr]
 [h2]Full Documentation & Changes[/h2]
 
-In v0.5.8, upgraded Encore for the Fool costs 1 energy and lets you play 2 more cards this turn. It still draws 2 cards. You can toggle this change in Mod Settings.
+[b]v0.6.0[/b]
+• In Do Not Tap, take 60 Gold or dive for pearls in the Underdocks. Clear the board to choose 200 Gold or 145 Gold, one card removal and 4 extra Poison. In multiplayer, everyone must clear their board to unlock the rewards and all event votes must be unanimous.
+• The new Question Card relic adds one more choice to each card reward.
+• Witch Form gains ghost effects in combat. Several events have new animations, and Match and Keep now awards cards correctly in multiplayer.
 
 Due to the extensive number of changes and ongoing balance updates, please visit our GitHub repository for complete numerical comparisons, card/relic catalogs, and detailed changelogs:
 [url=https://github.com/MT-SUPER-POWER/STS2-Balance-MOD]https://github.com/MT-SUPER-POWER/STS2-Balance-MOD[/url]
