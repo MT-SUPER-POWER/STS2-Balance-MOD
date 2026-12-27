@@ -6,6 +6,12 @@
 
 已完成的所有改动见 [README.md](README.md#调整内容)；未完成的待办项见 [docs/balance-changes.md](docs/balance-changes.md)。
 
+## [Unreleased]
+
+### Fixed
+
+- 修复 v0.6.1 启动时误注册「随机数预测」适配方法，导致平衡模组初始化中断的问题。仅安装 RitsuLib 即可加载本模组。
+
 ## v0.6.1
 
 ### Added

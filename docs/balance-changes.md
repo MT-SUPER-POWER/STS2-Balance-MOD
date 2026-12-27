@@ -7,6 +7,8 @@
 
 ## 最近完成
 
+- [x] **FORESEER-STARTUP** — 启动时只安装显式声明的 Harmony 补丁。可选预测适配等模组加载完成后再按接口注册。[启动回归](tests/foreseer/README.md#启动回归)覆盖仅启用 RitsuLib 与本模组、额外启用预测模组两种配置。
+
 - [x] **RELIC-FORESEER** — 潘多拉魔盒沿用原版变牌随机流并保留确认。修复[遗物预测与动态变量](tests/foreseer/README.md#遗物)，包括自选遗物、消耗连锁、额外奖励及单人宝箱预览。
 
 - [x] **EVENT-FORESEER** — [三个小游戏与六个事件](events.md#随机数预测)接入可选预测。显示开关仅影响本机，重复预览不推进真实随机数，不从真实遗物池取出奖励。

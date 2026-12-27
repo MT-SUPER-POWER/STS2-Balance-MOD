@@ -77,7 +77,7 @@ This Mod is integrated into RitsuLib's Mod Settings UI. Settings are persisted a
 
 ### Card Adjustments
 
-[Random Foreseer](https://steamcommunity.com/sharedfiles/filedetails/?id=3747531952) is optional. The mod detects compatible features at startup for Glow, Fuel, Drain Power, Grand Finale, Fission and Coolant. Enable **Auto-infer card effects** and turn off **Predict base-game cards only** to include new cards such as Fission.
+RitsuLib is the only required mod. If you also enable [Random Foreseer](https://steamcommunity.com/sharedfiles/filedetails/?id=3747531952), the mod checks for compatible features after all mods have loaded. It supports Glow, Fuel, Drain Power, Grand Finale, Fission and Coolant. Enable **Auto-infer card effects** and turn off **Predict base-game cards only** to include new cards such as Fission.
 
 Animated frames for Wither, Normality and Beckon are available separately in [STS2 Dynamic Cards](https://github.com/MT-SUPER-POWER/STS2-Dynamic-Cards).
 

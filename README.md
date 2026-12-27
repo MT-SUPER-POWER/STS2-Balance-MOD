@@ -86,7 +86,7 @@
 
 ### 卡牌调整
 
-可选搭配[随机数预测](https://steamcommunity.com/sharedfiles/filedetails/?id=3747531952)，自动识别可用接口，无需指定版本。支持「辉光」「燃料」「能量汲取」「华丽收场」「裂变」与「冷却剂」的调整效果。请开启「自动推断卡牌效果」，预测「裂变」等新增牌还需关闭「仅预测原版卡牌」。[适配范围](docs/tests/foreseer/README.md)
+本模组只需 RitsuLib 作为前置。若同时启用[随机数预测](https://steamcommunity.com/sharedfiles/filedetails/?id=3747531952)，本模组会在加载完成后自动识别可用接口，无需指定版本。支持「辉光」「燃料」「能量汲取」「华丽收场」「裂变」与「冷却剂」的调整效果。请开启「自动推断卡牌效果」，预测「裂变」等新增牌还需关闭「仅预测原版卡牌」。[适配范围](docs/tests/foreseer/README.md)
 
 「凋萎」「凡庸」「呼唤」的动态卡框已迁至独立视觉 Mod [STS2 Dynamic Cards](https://github.com/MT-SUPER-POWER/STS2-Dynamic-Cards)，可单独安装。
 

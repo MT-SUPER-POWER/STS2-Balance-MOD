@@ -22,6 +22,36 @@ namespace RandomForeseer.Tests.Combat;
 [Collection(GameTestCollection.Name)]
 public sealed class BalanceForeseerTests() : GameTestBase(allowInference: true)
 {
+  [Fact]
+  public void StartupPatchPlanExcludesOptionalAdapters()
+  {
+    var assembly = typeof(GlowDrawCardPatch).Assembly;
+    var registry = assembly.GetType("Sts2BalanceMod.Sts2BalanceModCode.Settings.BalanceRegistry", true)!;
+    var plan = ((Type Type, string? Id)[])AccessTools.Method(registry, "Validate").Invoke(null, [assembly])!;
+
+    // Use the startup plan, not the per-card test helper, which bypasses discovery.
+    var startup = plan.Where(p => p.Type == typeof(GlowDrawCardPatch) ||
+        p.Type.DeclaringType?.Name == "RandomForeseerCardPatch").ToArray();
+    var harmony = new Harmony($"BalanceStartup.{Guid.NewGuid():N}");
+    try
+    {
+      var installer = assembly.GetType("Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch", true)!;
+      AccessTools.Method(installer, "Install").Invoke(null, [harmony, startup]);
+      Assert.Contains(AccessTools.Method(typeof(Glow), "OnPlay"), harmony.GetPatchedMethods());
+    }
+    finally
+    {
+      harmony.UnpatchAll(harmony.Id);
+    }
+
+    Assert.Contains(plan, p => p.Type == typeof(GlowDrawCardPatch) && p.Id == "C30");
+    Assert.Contains(plan, p => p.Type.DeclaringType == typeof(WraithFormReworkPatch) && p.Id == "C10");
+    Assert.DoesNotContain(plan, p => p.Type.ContainsGenericParameters);
+    Assert.All(plan, p => Assert.True(p.Type.IsDefined(typeof(HarmonyPatch), false), p.Type.FullName));
+    foreach (var type in assembly.GetTypes().Where(t => t.IsDefined(typeof(HarmonyPatch), false)))
+      Assert.Contains(plan, p => p.Type == type);
+  }
+
   [Theory]
   [InlineData(false, false, 1)]
   [InlineData(false, true, 1)]

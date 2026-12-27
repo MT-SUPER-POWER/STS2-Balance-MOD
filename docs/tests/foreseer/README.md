@@ -57,6 +57,14 @@
 
 沙堡确认页和宝箱预览遵循预测器的先古遗物开关与公平模式。选牌或领取遗物触发其他模组改变卡池、牌组或随机流时，实际结果可能随之改变。英雄宝典和历史课在玩家回合开始后执行，上游的回合结束预测只推演到敌方行动，不提前猜测下一回合的开局。
 
+## 启动回归
+
+`StartupPatchPlanExcludesOptionalAdapters` 通过 [BalanceRegistry.Validate](../../../Sts2BalanceModCode/Settings/BalanceRegistry.cs) 生成启动列表，再用实际安装逻辑检查「辉光」补丁。启动列表只包含显式标注 `[HarmonyPatch]` 且没有未绑定泛型参数的类型。手动注册的 `Prefix`、`Postfix` 方法等到 `ModsLoadedEvent` 后再绑定预测器接口。
+
+1. 仅启用 RitsuLib 和本模组，重启游戏。检查本次日志有 `Sts2BalanceMod 加载完成`，没有 `Undefined target method` 或模组初始化异常。单独看到主菜单或模组数量不足以判定加载成功。
+2. 用临时存档打开单人模式，选择铁甲战士，进入第一幕并开始战斗。
+3. 额外启用「随机数预测」后重启，检查两个模组均完成初始化，再验证下方的预测用例。
+
 ## 本地回归
 
 在本机安装游戏，按[上游测试指南](https://github.com/hotwords123/StS2.RandomForeseer/blob/v0.21.0/docs/testing.md) 为待测的上游检出目录配置 `local.props`。从本仓库根目录执行以下命令，示例假设两个仓库同级。
