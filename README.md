@@ -50,7 +50,7 @@
 
 ## 调整内容
 
-[v0.6.1](CHANGELOG.md#v061) 修复「辉光」抽牌预测，扩展卡牌、遗物、事件和小游戏的[随机数预测适配](docs/tests/foreseer/README.md)。潘多拉魔盒恢复原版变牌结果，保留确认流程。
+[v0.6.2](CHANGELOG.md#v062) 修复了 v0.6.1 的模组启动错误。只需安装 RitsuLib 即可游玩，[随机数预测](docs/tests/foreseer/README.md)仍为可选功能。
 
 > [!note]
 > 以下是本 Mod 已经实装的所有平衡与内容调整。

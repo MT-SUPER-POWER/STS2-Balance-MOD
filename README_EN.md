@@ -48,7 +48,7 @@
 
 ## Balance & Content Adjustments
 
-[v0.6.1](CHANGELOG.md#v061) fixes Glow's draw prediction and expands [Random Foreseer support](docs/tests/foreseer/README.md) for cards, relics, events and minigames. Pandora's Box uses the vanilla transformation sequence and still waits for confirmation.
+[v0.6.2](CHANGELOG.md#v062) fixes a startup error introduced in v0.6.1. RitsuLib is the only required mod. [Random Foreseer](docs/tests/foreseer/README.md) remains optional.
 
 > [!note]
 > The following list contains all implemented balance tweaks, reworks, and classic content returns in this Mod.
