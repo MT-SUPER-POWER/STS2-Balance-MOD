@@ -48,7 +48,7 @@
 
 ## Balance & Content Adjustments
 
-[v0.6.0](CHANGELOG.md#v060) adds Do Not Tap in the Underdocks, the Question Card relic and ghost effects for Witch Form. It also updates event animations and multiplayer rewards.
+[v0.6.1](CHANGELOG.md#v061) fixes Glow's draw prediction and expands [Random Foreseer support](docs/tests/foreseer/README.md) for cards, relics, events and minigames. Pandora's Box uses the vanilla transformation sequence and still waits for confirmation.
 
 > [!note]
 > The following list contains all implemented balance tweaks, reworks, and classic content returns in this Mod.

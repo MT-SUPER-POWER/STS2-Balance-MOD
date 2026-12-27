@@ -17,6 +17,11 @@ Aims to improve the balance and gameplay experience of Slay the Spire 2, featuri
 [hr][/hr]
 [h2]Full Documentation & Changes[/h2]
 
+[b]v0.6.1[/b]
+• Fixed Glow's preview so it shows both cards drawn this turn. Thanks to ainsky for the report!
+• Optional [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747531952]Random Foreseer[/url] support covers cards, relics, events and minigames. Preview hidden cards in Match and Keep, live clams in Do Not Tap and the winning sector in Wheel of Change.
+• Pandora's Box uses the vanilla transformation sequence and still waits for confirmation. Signet Ring and other relics now use the same values for their effects and descriptions.
+
 [b]v0.6.0[/b]
 • In Do Not Tap, take 60 Gold or dive for pearls in the Underdocks. Clear the board to choose 200 Gold or 145 Gold, one card removal and 4 extra Poison. In multiplayer, everyone must clear their board to unlock the rewards and all event votes must be unanimous.
 • The new Question Card relic adds one more choice to each card reward.
