@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.RelicPools;
@@ -38,27 +39,24 @@ public sealed class DeadBranch : BalanceRelicTemplate
     return [Owner.Character.CardPool];
   }
 
-  private CardModel GenerateRandomCard()
-  {
-    IEnumerable<CardPoolModel> pools = GetCardPools();
-    IEnumerable<CardModel> allCards = pools.SelectMany(p =>
-        p.GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint));
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
 
-    return CardFactory.GetForCombat(Owner, allCards, 1, Owner.RunState.Rng.CombatCardGeneration).First();
-  }
+  internal IEnumerable<CardModel> Candidates() => GetCardPools().SelectMany(pool =>
+      pool.GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint));
 
   public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
   {
-    if (card.Owner != Owner)
+    if (card.Owner != Owner || DynamicVars.Cards.IntValue <= 0)
       return;
-    CardModel newGeneratedCard = GenerateRandomCard();
 
-    // NOTE: 如何让卡片有短时效的保留效果
-    if (causedByEthereal)
-      newGeneratedCard.GiveSingleTurnRetain();
-
-    Flash();    // NOTE: 让遗物闪烁一下
-
-    await CardPileCmd.AddGeneratedCardToCombat(newGeneratedCard, PileType.Hand, Owner);
+    var cards = CardFactory.GetForCombat(Owner, Candidates(), DynamicVars.Cards.IntValue,
+        Owner.RunState.Rng.CombatCardGeneration).ToList();
+    Flash();
+    foreach (var generated in cards)
+    {
+      if (causedByEthereal)
+        generated.GiveSingleTurnRetain();
+      await CardPileCmd.AddGeneratedCardToCombat(generated, PileType.Hand, Owner);
+    }
   }
 }

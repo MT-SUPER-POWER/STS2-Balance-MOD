@@ -28,7 +28,6 @@ public sealed class Omamori : BalanceRelicTemplate
   // NOTE: _cursesKey 与 relics.json 中的 {Curses} 占位符对应，用于本地化文本的动态数值替换
   private const string _cursesKey = "Curses";
   private bool _isActivating;
-  private int _cursesRemaining = 2;
 
   public override string FlashSfx => "event:/sfx/ui/relic_activate_general";
   public override RelicRarity Rarity => RelicRarity.Event;
@@ -68,11 +67,11 @@ public sealed class Omamori : BalanceRelicTemplate
   [SavedProperty]
   public int CursesRemaining
   {
-    get => _cursesRemaining;
+    get => DynamicVars[_cursesKey].IntValue;
     set
     {
       AssertMutable();
-      _cursesRemaining = value;
+      DynamicVars[_cursesKey].BaseValue = value;
       InvokeDisplayAmountChanged();
     }
   }

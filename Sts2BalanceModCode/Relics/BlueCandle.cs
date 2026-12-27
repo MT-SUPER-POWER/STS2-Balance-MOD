@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -22,6 +23,8 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Relics;
 public sealed class BlueCandle : BalanceRelicTemplate
 {
   public override string FlashSfx => "event:/sfx/ui/relic_activate_general";
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(1m)];
+
   public override RelicRarity Rarity => RelicRarity.Uncommon;
 
   protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
@@ -96,7 +99,7 @@ public sealed class BlueCandle : BalanceRelicTemplate
       await CreatureCmd.Damage(
         choiceContext,
         Owner.Creature,
-        1m,
+        DynamicVars.HpLoss.BaseValue,
         ValueProp.Unblockable | ValueProp.Unpowered,
         null,
         cardPlay

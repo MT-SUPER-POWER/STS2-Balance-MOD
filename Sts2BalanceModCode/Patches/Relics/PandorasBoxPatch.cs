@@ -44,7 +44,7 @@ public static class PandorasBoxPatch
         .Where(c => c != null && c.IsBasicStrikeOrDefend && c.IsRemovable).ToList();
 
     IEnumerable<CardTransformation> transformations = source.Select(c =>
-        new CardTransformation(c, CardFactory.CreateRandomCardForTransform(c, isInCombat: false, pandorasBox.Owner.RunState.Rng.Niche)));
+        new CardTransformation(c, CardFactory.CreateRandomCardForTransform(c, isInCombat: false, pandorasBox.Owner.PlayerRng.Transformations)));
 
     var list = (await CardCmd.Transform(transformations, null, CardPreviewStyle.None)).ToList();
 

@@ -204,6 +204,14 @@ Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/wi
 
 ### Relics
 
+[Random Foreseer](https://steamcommunity.com/sharedfiles/filedetails/?id=3747531952) can preview extra Question Card rewards, Strange Spoon and Dead Branch interactions, other combat triggers and the upgraded choices from Nilry’s Codex. Enable modded hook listeners for combat effects. Single-player fair mode hides the Sand Castle and Curse Key previews.
+
+| Relic | Behavior |
+| --- | --- |
+| Pandora's Box | Uses the vanilla transformation sequence and waits for confirmation before finishing the pickup. |
+| Sand Castle | Shows the random upgrades on the confirmation screen after you finish selecting your cards. |
+| Curse Key | Hover over an unopened chest in single-player to preview curses and how many Omamori will block. |
+
 #### New Relics
 
 | Relic | Type | Description |

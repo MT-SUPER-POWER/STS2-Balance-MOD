@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Models.RelicPools;
@@ -22,6 +23,8 @@ public sealed class SoulContract : BalanceRelicTemplate
   public override string FlashSfx => "event:/sfx/ui/relic_activate_general";
   public override RelicRarity Rarity => RelicRarity.Shop;
 
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
+
   public override bool HasUponPickupEffect => true;
 
   protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
@@ -35,7 +38,7 @@ public sealed class SoulContract : BalanceRelicTemplate
     // 给一张有消耗的牌去除消耗
     SoulsPower soulsPowerEnch = ModelDb.Enchantment<SoulsPower>();
     var prefs = new CardSelectorPrefs(
-      new LocString("card_selection", "TO_ENCHANT"), 1)
+      new LocString("card_selection", "TO_ENCHANT"), DynamicVars.Cards.IntValue)
     {
       Cancelable = false,
       RequireManualConfirmation = true,

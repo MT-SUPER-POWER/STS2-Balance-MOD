@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
@@ -26,7 +27,8 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Relics;
 [RegisterRelic(typeof(DefectRelicPool), FullPublicEntry = "STS2_BALANCEMOD_INSERTER")]
 public sealed class Inserter : BalanceRelicTemplate
 {
-  private const int _turnsRequired = 2;
+  protected override IEnumerable<DynamicVar> CanonicalVars =>
+      [new IntVar("Turns", 2), new IntVar("Slots", 1)];
 
   public override RelicRarity Rarity => RelicRarity.Rare;
 
@@ -53,11 +55,11 @@ public sealed class Inserter : BalanceRelicTemplate
     if (participants.Contains(Owner.Creature))
     {
       TurnsSeen++;
-      if (TurnsSeen >= _turnsRequired)
+      if (TurnsSeen >= DynamicVars["Turns"].IntValue)
       {
         TurnsSeen = 0;
         Flash();
-        await OrbCmd.AddSlots(Owner, 1);
+        await OrbCmd.AddSlots(Owner, DynamicVars["Slots"].IntValue);
       }
       else
       {

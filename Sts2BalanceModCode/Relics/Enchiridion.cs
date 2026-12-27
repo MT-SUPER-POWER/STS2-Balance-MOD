@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -19,6 +20,8 @@ public sealed class Enchiridion : BalanceRelicTemplate
 {
   public override RelicRarity Rarity => RelicRarity.Event;
 
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
+
   public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
   {
     if (player != Owner || Owner.Creature?.CombatState?.RoundNumber != 1)
@@ -31,13 +34,12 @@ public sealed class Enchiridion : BalanceRelicTemplate
       .Where(c => c.Type == CardType.Power)
       .ToList();
 
-    CardModel card = CardFactory.GetDistinctForCombat(
-      Owner,
-      powerCards,
-      1,
-      Owner.RunState.Rng.CombatCardGeneration).First();
-
-    card.SetToFreeThisTurn();
-    await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner);
+    var cards = CardFactory.GetDistinctForCombat(
+      Owner, powerCards, DynamicVars.Cards.IntValue, Owner.RunState.Rng.CombatCardGeneration).ToList();
+    foreach (var card in cards)
+    {
+      card.SetToFreeThisTurn();
+      await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner);
+    }
   }
 }

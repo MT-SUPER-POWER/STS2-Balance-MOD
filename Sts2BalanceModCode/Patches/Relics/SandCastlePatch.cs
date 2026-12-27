@@ -1,29 +1,48 @@
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Extensions;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Random;
+using Sts2BalanceMod.Sts2BalanceModCode.Settings;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Relics;
 
 /// <summary>
-/// RELIC-SANDCASTLE-01 — 先古遗物「沙堡」调整：选择升级3张牌，随机升级3张牌。
-/// Target: MegaCrit.Sts2.Core.Models.Relics.SandCastle.AfterObtained
-/// Reason: 原版拾起时直接随机升级 6 张牌；重做为先由玩家自选 3 张牌升级，随后在剩余可升级牌中随机升级 3 张。
-/// WARNING: Verified against D:\Game\Sts2Code\src\MegaCrit.Sts2.Core.Models.Relics\SandCastle.cs; game updates may change this decompiled implementation.
+/// SandCastle.get_CanonicalVars / AfterObtained — split the upgrades into a choice and a random draw.
+/// WARNING: SandCastle.cs supplies six upgrades in Cards. Only the second group consumes Niche.
 /// </summary>
-[HarmonyPatch(typeof(SandCastle), "AfterObtained")]
-[Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("R01")]
+[HarmonyPatch(typeof(SandCastle))]
+[BalancePatch("R01")]
 public static class SandCastlePatch
 {
+  internal const string RandomCards = "RandomCards";
+  internal static readonly ConditionalWeakTable<LocString, SandCastle> Prompts = new();
+
+  [HarmonyPatch("get_CanonicalVars")]
+  [HarmonyPostfix]
+  public static void SplitUpgrades(ref IEnumerable<DynamicVar> __result)
+  {
+    var vars = __result.ToList();
+    int index = vars.FindIndex(v => v.Name == CardsVar.defaultName);
+    if (index < 0 || vars.Any(v => v.Name == RandomCards))
+      return;
+    var choice = vars[index].Clone();
+    int random = choice.IntValue / 2;
+    choice.BaseValue -= random;
+    vars[index] = choice;
+    vars.Add(new CardsVar(RandomCards, random));
+    __result = vars;
+  }
+
+  [HarmonyPatch(nameof(SandCastle.AfterObtained))]
   [HarmonyPrefix]
   public static bool Prefix(SandCastle __instance, ref Task __result)
   {
@@ -31,35 +50,41 @@ public static class SandCastlePatch
     return false;
   }
 
-  private static async Task AfterObtainedImpl(SandCastle instance)
+  internal static List<CardModel> Draw(SandCastle relic, Rng rng, IReadOnlySet<CardModel>? pending = null)
   {
-    Player player = instance.Owner;
+    // A card with several upgrade levels can remain eligible after the manual upgrade.
+    return relic.Owner.Deck.Cards
+        .Where(card => card.IsUpgradable &&
+            (pending?.Contains(card) != true || card.CurrentUpgradeLevel + 1 < card.MaxUpgradeLevel))
+        .ToList().StableShuffle(rng)
+        .Take(relic.DynamicVars[RandomCards].IntValue).ToList();
+  }
+
+  private static async Task AfterObtainedImpl(SandCastle relic)
+  {
+    var player = relic.Owner;
     if (player == null)
       return;
 
-    // 1. 玩家自选 3 张可升级牌进行升级
-    var chosenCards = (await CardSelectCmd.FromDeckForUpgrade(
-        player: player,
-        prefs: new CardSelectorPrefs(CardSelectorPrefs.UpgradeSelectionPrompt, 3)
-    )).ToList();
-
-    foreach (CardModel? card in chosenCards)
+    var prefs = new CardSelectorPrefs(CardSelectorPrefs.UpgradeSelectionPrompt, relic.DynamicVars.Cards.IntValue);
+    Prompts.Add(prefs.Prompt, relic);
+    List<CardModel> chosen;
+    try
     {
+      chosen = (await CardSelectCmd.FromDeckForUpgrade(player, prefs)).ToList();
+    }
+    finally
+    {
+      Prompts.Remove(prefs.Prompt);
+    }
+
+    foreach (var card in chosen)
       CardCmd.Upgrade(card);
-    }
 
-    // 2. 从牌组中剩余的可升级牌中随机挑选 3 张升级
-    var remainingUpgradable = PileType.Deck.GetPile(player).Cards
-        .Where(c => c?.IsUpgradable ?? false)
-        .ToList()
-        .StableShuffle(player.RunState.Rng.Niche)
-        .Take(3)
-        .ToList();
-
-    NRun.Instance?.GlobalUi.GridCardPreviewContainer.ForceMaxColumnsUntilEmpty(3);
-    foreach (CardModel? card in remainingUpgradable)
-    {
+    var remaining = Draw(relic, player.RunState.Rng.Niche);
+    if (remaining.Count > 0)
+      NRun.Instance?.GlobalUi.GridCardPreviewContainer.ForceMaxColumnsUntilEmpty(remaining.Count);
+    foreach (var card in remaining)
       CardCmd.Upgrade(card, CardPreviewStyle.GridLayout);
-    }
   }
 }

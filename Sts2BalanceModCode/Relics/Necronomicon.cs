@@ -22,6 +22,10 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Relics;
 public sealed class Necronomicon : BalanceRelicTemplate
 {
   private bool _activated = true;
+  internal bool ReadyToRepeat => _activated;
+
+  internal bool CanRepeat(CardModel card) => card.Owner == Owner && card.Type == CardType.Attack &&
+      DynamicVars.Repeat.IntValue > 0;
 
   public override RelicRarity Rarity => RelicRarity.Event;
 
@@ -30,6 +34,7 @@ public sealed class Necronomicon : BalanceRelicTemplate
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
     new EnergyVar(2),
+    new RepeatVar(1),
   ];
 
   public override async Task AfterObtained()
@@ -51,33 +56,13 @@ public sealed class Necronomicon : BalanceRelicTemplate
 
   public override int ModifyCardPlayCount(CardModel card, Creature? target, int playCount)
   {
-    if (card.Owner != Owner)
-      return playCount;
-
-    if (!_activated)
-      return playCount;
-
-    if (card.Type != CardType.Attack)
-      return playCount;
-
-    if (card.EnergyCost.GetResolved() < DynamicVars.Energy.IntValue)
-      return playCount;
-
-    return playCount + 1;
+    return _activated && CanRepeat(card) && card.EnergyCost.GetResolved() >= DynamicVars.Energy.IntValue
+        ? playCount + DynamicVars.Repeat.IntValue : playCount;
   }
 
   public override Task AfterModifyingCardPlayCount(CardModel card)
   {
-    if (card.Owner != Owner)
-      return Task.CompletedTask;
-
-    if (card.Type != CardType.Attack)
-      return Task.CompletedTask;
-
-    if (card.EnergyCost.GetResolved() < DynamicVars.Energy.IntValue)
-      return Task.CompletedTask;
-
-    if (!_activated)
+    if (!_activated || !CanRepeat(card) || card.EnergyCost.GetResolved() < DynamicVars.Energy.IntValue)
       return Task.CompletedTask;
 
     _activated = false;

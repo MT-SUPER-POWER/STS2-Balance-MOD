@@ -13,5 +13,5 @@ public sealed class ForgeEnchantment : BalanceEnchantmentTemplate
 {
   public override bool CanEnchantCardType(CardType cardType) => true;
 
-  protected override void OnEnchant() => Card.EnergyCost.UpgradeBy(-1);
+  protected override void OnEnchant() => Card.EnergyCost.UpgradeBy(-Amount);
 }

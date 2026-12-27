@@ -4,7 +4,9 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.RelicPools;
+using MegaCrit.Sts2.Core.Random;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
 using STS2RitsuLib.Interop.AutoRegistration;
 
@@ -19,6 +21,16 @@ public sealed class StrangeSpoon : BalanceRelicTemplate
 {
   public override string FlashSfx => "event:/sfx/ui/relic_activate_general";
   public override RelicRarity Rarity => RelicRarity.Shop;
+
+  private const int DefaultChance = 50;
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Chance", DefaultChance)];
+
+  internal bool Roll(Rng rng)
+  {
+    int chance = DynamicVars["Chance"].IntValue;
+    // Preserve the exact NextBool sequence for the original coin flip.
+    return chance == DefaultChance ? rng.NextBool() : rng.NextInt(100) < chance;
+  }
 
   public override bool HasUponPickupEffect => true;
 

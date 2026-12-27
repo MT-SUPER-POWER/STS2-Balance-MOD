@@ -1,21 +1,20 @@
-using System.Threading.Tasks;
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Relics;
+using Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
+using Sts2BalanceMod.Sts2BalanceModCode.Settings;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Relics;
 
 /// <summary>
-/// RELIC-03 — 图章戒指 (Signet Ring) 获得金币回调为 999
+/// SignetRing.get_CanonicalVars — 图章戒指的金币增加 111，保留其他模组对金币的调整。
+/// WARNING: 原版 SignetRing.cs 定义 Gold 为 888，AfterObtained 直接读取 Gold.BaseValue。
 /// </summary>
-[HarmonyPatch(typeof(SignetRing), nameof(SignetRing.AfterObtained))]
-[Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("R08")]
+[HarmonyPatch(typeof(SignetRing), "get_CanonicalVars")]
+[BalancePatch("R08")]
 public static class SignetRingRollbackPatch
 {
-  [HarmonyPrefix]
-  public static bool Prefix(SignetRing __instance, ref Task __result)
-  {
-    __result = PlayerCmd.GainGold(999, __instance.Owner);
-    return false;
-  }
+  [HarmonyPostfix]
+  public static void Postfix(ref IEnumerable<DynamicVar> __result) =>
+      __result = __result.AdjustBase("Gold", 111m);
 }

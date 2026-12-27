@@ -3,6 +3,11 @@
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'RandomForeseer.Tests'">
     <Compile Include="$(MSBuildThisFileDirectory)BalanceForeseerTests.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)BalanceForeseerEventTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BalanceForeseerRelicTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BalanceForeseerRunRelicTests.cs"
+             Condition="Exists('$(MSBuildProjectDirectory)/../../RandomForeseerCode/Runtime/Run/Mirrors/AfterObtainedMirrors.cs')" />
     <Reference Include="Sts2BalanceMod" HintPath="$(MSBuildThisFileDirectory)../../../.godot/mono/temp/bin/$(Configuration)/Sts2BalanceMod.dll" />
+    <None Include="$(MSBuildThisFileDirectory)../../../Sts2BalanceMod/localization/*/relics.json"
+          Link="balance/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

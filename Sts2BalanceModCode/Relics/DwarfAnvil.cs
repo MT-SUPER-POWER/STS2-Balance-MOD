@@ -38,19 +38,20 @@ public sealed class DwarfAnvil : BalanceRelicTemplate
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
     new EnergyVar(1),
+    new CardsVar(3),
   ];
 
   public override async Task AfterObtained()
   {
     EnchantmentModel forge = ModelDb.Enchantment<ForgeEnchantment>();
     CardSelectorPrefs prefs = new(
-      new LocString("card_selection", "TO_ENCHANT"), 3)
+      new LocString("card_selection", "TO_ENCHANT"), DynamicVars.Cards.IntValue)
     {
       Cancelable = false,
       RequireManualConfirmation = true,
     };
 
-    foreach (CardModel card in await CardSelectCmd.FromDeckForEnchantment(Owner, forge, 1, prefs))
+    foreach (CardModel card in await CardSelectCmd.FromDeckForEnchantment(Owner, forge, DynamicVars.Energy.IntValue, prefs))
     {
       card.ApplyEnchantmentAndPreview<ForgeEnchantment>(base.DynamicVars[_energyKey].IntValue);
     }

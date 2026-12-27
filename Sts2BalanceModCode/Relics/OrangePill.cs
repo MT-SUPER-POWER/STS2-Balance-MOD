@@ -23,9 +23,21 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Relics;
 public sealed class OrangePill : BalanceRelicTemplate
 {
   private bool _isActivating;
-  private bool _isAttackPlayed;
-  private bool _isSkillPlayed;
-  private bool _isPowerPlayed;
+  [Flags]
+  internal enum Played { None = 0, Attack = 1, Skill = 2, Power = 4, All = Attack | Skill | Power }
+
+  internal Played PlayedThisTurn { get; private set; }
+
+  internal static Played ForType(CardType type) => type switch
+  {
+    CardType.Attack => Played.Attack,
+    CardType.Skill => Played.Skill,
+    CardType.Power => Played.Power,
+    _ => Played.None
+  };
+
+  internal static bool CanCleanse(PowerModel power) =>
+      power.Type == PowerType.Debuff && power.Id != ModelDb.GetId<ChainsOfBindingPower>();
 
   public override string FlashSfx => "event:/sfx/ui/relic_activate_general";
 
@@ -40,101 +52,30 @@ public sealed class OrangePill : BalanceRelicTemplate
     }
   }
 
-  private bool IsAttackPlayed
-  {
-    get => _isAttackPlayed;
-    set
-    {
-      AssertMutable();
-      _isAttackPlayed = value;
-    }
-  }
-
-  private bool IsSkillPlayed
-  {
-    get => _isSkillPlayed;
-    set
-    {
-      AssertMutable();
-      _isSkillPlayed = value;
-    }
-  }
-
-  private bool IsPowerPlayed
-  {
-    get => _isPowerPlayed;
-    set
-    {
-      AssertMutable();
-      _isPowerPlayed = value;
-    }
-  }
-
-  /// <summary>
-  /// 玩家打出一张牌后触发。
-  /// </summary>
   public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
   {
-    // 只响应持有者本人打出的牌
-    if (cardPlay.Card.Owner != Owner)
+    var flag = ForType(cardPlay.Card.Type);
+    if (cardPlay.Card.Owner != Owner || flag == Played.None)
       return;
 
-    switch (cardPlay.Card.Type)
-    {
-      case CardType.Attack:
-        IsAttackPlayed = true;
-        break;
-
-      case CardType.Skill:
-        IsSkillPlayed = true;
-        break;
-
-      case CardType.Power:
-        IsPowerPlayed = true;
-        break;
-
-      default:
-        return;
-    }
-
-    UpdateRelicStatus();
-
-    if (!HasAllThreeTypesPlayed())
-      return;
-
-    await TaskHelper.RunSafely(ActivateAndCleanDebuffs());
+    AssertMutable();
+    PlayedThisTurn |= flag;
+    Status = RelicStatus.Active;
+    if (PlayedThisTurn == Played.All)
+      await TaskHelper.RunSafely(ActivateAndCleanDebuffs());
   }
 
-  /// <summary>
-  /// 回合结束时清空本回合记录。
-  /// </summary>
   public override Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
   {
-    // 玩家回合结束
     if (side == CombatSide.Player)
       ResetPlayedFlags();
-
     return Task.CompletedTask;
-  }
-
-  private bool HasAllThreeTypesPlayed() => IsAttackPlayed && IsSkillPlayed && IsPowerPlayed;
-
-  private bool HasAnyTypePlayed() => IsAttackPlayed || IsSkillPlayed || IsPowerPlayed;
-
-  private void UpdateRelicStatus()
-  {
-    // 这里用 Active 表示本回合已经开始凑三种牌了
-    Status = HasAnyTypePlayed()
-      ? RelicStatus.Active
-      : RelicStatus.Normal;
   }
 
   private void ResetPlayedFlags()
   {
-    IsAttackPlayed = false;
-    IsSkillPlayed = false;
-    IsPowerPlayed = false;
-
+    AssertMutable();
+    PlayedThisTurn = Played.None;
     Status = RelicStatus.Normal;
   }
 
@@ -166,7 +107,7 @@ public sealed class OrangePill : BalanceRelicTemplate
   {
     // 不准清除女王的 魂缚锁链 负面效果
     var debuffs = Owner.Creature.Powers
-      .Where(power => power.Type == PowerType.Debuff && power.Id != ModelDb.GetId<ChainsOfBindingPower>())
+      .Where(CanCleanse)
       .ToList();
 
     foreach (PowerModel debuff in debuffs)

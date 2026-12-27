@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
+using Sts2BalanceMod.Sts2BalanceModCode.Relics;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.RestSite;
 
@@ -20,11 +21,11 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.RestSite;
 /// </summary>
 public sealed class PeacePipeRestSiteOption(Player owner) : BalanceRestSiteOption(owner)
 {
-  private const int CardsToRemove = 1;
+  private int CardsToRemove => Owner.GetRelic<PeacePipe>()?.DynamicVars.Cards.IntValue ?? 0;
 
   public override string OptionId => "SMOKE";
 
-  public override bool IsEnabled => GetRemovableCardCount(Owner) >= CardsToRemove;
+  public override bool IsEnabled => CardsToRemove > 0 && GetRemovableCardCount(Owner) >= CardsToRemove;
 
   public override LocString Description
   {

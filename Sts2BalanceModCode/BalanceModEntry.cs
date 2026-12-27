@@ -32,6 +32,7 @@ public partial class BalanceModEntry : Node
 
     BalancePatch.Install(new Harmony(ModId), patches);
     RitsuLibFramework.SubscribeLifecycleOnce<ModsLoadedEvent>(_ => RandomForeseerCardPatch.Install());
+    RitsuLibFramework.SubscribeLifecycleOnce<ModsLoadedEvent>(_ => RandomForeseerRelics.Install());
     RitsuLibFramework.SubscribeLifecycleOnce<ModsLoadedEvent>(_ => RandomForeseerEvents.Install());
     BalanceRegistry.LogStartupSummary(Logger);
     Logger.Info("Sts2BalanceMod 加载完成");

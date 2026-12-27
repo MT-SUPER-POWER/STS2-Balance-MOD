@@ -20,6 +20,7 @@ public sealed class CurseKey : BalanceRelicTemplate
 
   protected override IEnumerable<DynamicVar> CanonicalVars => [
     new EnergyVar(1),
+    new CardsVar(1),
   ];
 
   // ======================== 能量加成 ========================

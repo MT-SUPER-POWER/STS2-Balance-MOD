@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -21,9 +22,14 @@ public sealed class NilrysCodex : BalanceRelicTemplate
 {
   public override RelicRarity Rarity => RelicRarity.Event;
 
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
+
+  internal IEnumerable<CardModel> Candidates() =>
+      Owner.Character.CardPool.GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint);
+
   public override async Task BeforeFlushLate(PlayerChoiceContext choiceContext, Player player)
   {
-    if (player != Owner)
+    if (player != Owner || DynamicVars.Cards.IntValue <= 0)
       return;
 
     if (CombatManager.Instance?.IsInProgress != true)
@@ -33,8 +39,8 @@ public sealed class NilrysCodex : BalanceRelicTemplate
 
     var cardChoices = CardFactory.GetDistinctForCombat(
       Owner,
-      Owner.Character.CardPool.GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint),
-      3,
+      Candidates(),
+      DynamicVars.Cards.IntValue,
       Owner.RunState.Rng.CombatCardGeneration).ToList();
 
     // RELIC-04: 升级所有候选卡牌，使玩家获得升级版本

@@ -16,7 +16,7 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Relics;
 [HarmonyPatch]
 public static class TreasureRoomSkipPatch
 {
-  // NOTE: Chest bookkeeping must remain installed when G02 is off: CurseKeyPatch uses it.
+  // NOTE: Keep open/skip state available to Curse Key and its preview even with G02 disabled.
   internal static bool SkipChestForCurseKey { get; private set; }
   private static bool _chestOpened;
   private static TextureRect? _skipIcon;

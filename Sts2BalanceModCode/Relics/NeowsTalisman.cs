@@ -22,7 +22,6 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Relics;
 public sealed class NeowsTalisman : BalanceRelicTemplate
 {
   private const string _combatsKey = "Combats";
-  private int _combatsLeft = 3;
 
   public override string FlashSfx => "event:/sfx/ui/relic_activate_general";
   public override RelicRarity Rarity => RelicRarity.Ancient;
@@ -34,17 +33,17 @@ public sealed class NeowsTalisman : BalanceRelicTemplate
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
     new DynamicVar(_combatsKey, 3m),
+    new IntVar("EnemyHp", 1),
   ];
 
   [SavedProperty]
   public int CombatsLeft
   {
-    get => _combatsLeft;
+    get => DynamicVars[_combatsKey].IntValue;
     set
     {
       AssertMutable();
-      _combatsLeft = value;
-      DynamicVars[_combatsKey].BaseValue = _combatsLeft;
+      DynamicVars[_combatsKey].BaseValue = value;
       InvokeDisplayAmountChanged();
       if (IsUsedUp)
       {
@@ -61,10 +60,11 @@ public sealed class NeowsTalisman : BalanceRelicTemplate
     {
       Flash();
       CombatsLeft--;
+      int hp = Math.Max(1, DynamicVars["EnemyHp"].IntValue);
       foreach (Creature enemy in combatRoom.CombatState.Enemies)
       {
-        enemy.SetMaxHpInternal(1m);
-        enemy.SetCurrentHpInternal(1m);
+        enemy.SetMaxHpInternal(hp);
+        enemy.SetCurrentHpInternal(hp);
       }
     }
 

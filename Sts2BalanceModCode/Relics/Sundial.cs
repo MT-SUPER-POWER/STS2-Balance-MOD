@@ -109,6 +109,8 @@ public sealed class Sundial : BalanceRelicTemplate
   ///   - 当计数从 2 变回 0 时触发回能
   ///   - 从 0→1 和 1→2 时仅更新 UI 状态（显示黄色发光边框）
   /// </summary>
+  internal int NextCount(int shuffles) => (shuffles + 1) % Math.Max(1, DynamicVars[_shufflesKey].IntValue);
+
   public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler)
   {
     // 只响应持有者本人的洗牌，不响应敌人或队友的
@@ -118,7 +120,7 @@ public sealed class Sundial : BalanceRelicTemplate
     int requiredShuffles = base.DynamicVars[_shufflesKey].IntValue;
 
     // 步进计数器（模运算实现循环计数）
-    ShufflesSeen = (ShufflesSeen + 1) % requiredShuffles;
+    ShufflesSeen = NextCount(ShufflesSeen);
 
     // 当 ShufflesSeen == 2 时（= 下一次归零）显示 Active 状态（发光边框）
     // 否则显示普通状态

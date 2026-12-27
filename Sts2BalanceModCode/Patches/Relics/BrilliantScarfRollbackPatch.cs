@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Relics;
+using Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Relics;
 
@@ -15,14 +16,7 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Relics;
 [Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("R29")]
 public static class BrilliantScarfRollbackPatch
 {
-  private const int RollbackTriggerThreshold = 5;
-
   [HarmonyPostfix]
-  public static void Postfix(ref IEnumerable<DynamicVar> __result)
-  {
-    __result = new DynamicVar[]
-    {
-      new CardsVar(RollbackTriggerThreshold)
-    };
-  }
+  public static void Postfix(ref IEnumerable<DynamicVar> __result) =>
+      __result = __result.AdjustBase(CardsVar.defaultName, -1m);
 }

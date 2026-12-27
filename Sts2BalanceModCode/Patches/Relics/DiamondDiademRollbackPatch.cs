@@ -46,7 +46,7 @@ public static class DiamondDiademRollbackPatch
   [HarmonyPrefix]
   public static bool CanonicalVarsPrefix(ref IEnumerable<DynamicVar> __result)
   {
-    __result = Array.Empty<DynamicVar>();
+    __result = [new CardsVar(2), new IntVar("Reduction", 50m)];
     return false;
   }
 
@@ -74,7 +74,7 @@ public static class DiamondDiademRollbackPatch
       _turnStates.GetOrCreateValue(relic).HalveEnemyDamage =
           CombatManager.Instance.History.CardPlaysFinished.Count(entry =>
               entry.CardPlay.Player == relic.Owner &&
-              entry.HappenedThisTurn(relic.Owner.Creature.CombatState)) <= 2;
+              entry.HappenedThisTurn(relic.Owner.Creature.CombatState)) <= relic.DynamicVars.Cards.IntValue;
     }
 
     __result = Task.CompletedTask;
@@ -92,9 +92,12 @@ public static class DiamondDiademRollbackPatch
     if (__instance is not DiamondDiadem relic)
       return true;
 
-    __result = ShouldHalveEnemyDamage(relic, target, dealer) ? 0.5m : 1m;
+    __result = ShouldHalveEnemyDamage(relic, target, dealer) ? Multiplier(relic) : 1m;
     return false;
   }
+
+  internal static decimal Multiplier(DiamondDiadem relic) =>
+      1m - Math.Clamp(relic.DynamicVars["Reduction"].BaseValue, 0m, 100m) / 100m;
 
   private static bool ShouldHalveEnemyDamage(DiamondDiadem relic, Creature target, Creature dealer)
   {

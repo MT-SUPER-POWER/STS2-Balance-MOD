@@ -1,83 +1,66 @@
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
-using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
 using Sts2BalanceMod.Sts2BalanceModCode.Relics;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Relics;
 
-// ======================== RELIC-07 诅咒钥匙 ========================
-
 /// <summary>
-/// 在原版流程中，玩家在宝箱房选择了遗物之后（<c>NProceedButton.UpdateText(ProceedLoc)</c> 被调用时），
-/// 若持有诅咒钥匙，则获得一张随机诅咒牌。
-///
-/// 不再拦截 <c>RewardsCmd.GenerateForRoomEnd</c>（开箱即生诅咒），
-/// 改为选完遗物后生成，让诅咒成为"取遗物的代价"，体验更合理。
+/// NTreasureRoom.OpenChest — settle the single-player Curse Key roll only after the relic choice.
+/// WARNING: NTreasureRoom.cs awaits RelicPickingFinished inside OpenChest. UpdateText also runs
+/// during setup and UI refreshes, so it cannot safely identify a unique chest opening.
 /// </summary>
-[HarmonyPatch(typeof(NProceedButton), "UpdateText")]
+[HarmonyPatch(typeof(NTreasureRoom), "OpenChest")]
 public static class CurseKeyPatch
 {
   [HarmonyPostfix]
-  private static void Postfix(LocString loc)
+  private static void Postfix(IRunState ____runState, ref Task __result)
   {
-    // 仅当文字被设为 ProceedLoc（= OpenChest 结尾，遗物已选）
-    if (loc.LocEntryKey != NProceedButton.ProceedLoc.LocEntryKey)
-      return;
+    if (____runState.Players is [var player])
+      __result = AfterOpening(__result, player);
+  }
 
-    // 不是在开箱流程中 → 过滤掉 _Ready 中的 UpdateText(ProceedLoc)
-    if (!TreasureRoomSkipPatch.IsAfterChestOpen())
-      return;
-
-    // 如果是 mod 跳过宝箱 → 不生成诅咒
+  private static async Task AfterOpening(Task opening, Player player)
+  {
+    await opening;
     if (TreasureRoomSkipPatch.SkipChestForCurseKey)
       return;
 
-    if (typeof(RunManager)
-        .GetProperty("State", BindingFlags.NonPublic | BindingFlags.Instance)
-        ?.GetValue(RunManager.Instance) is not IRunState runState || runState.Players.Count != 1)
-      return;
-
-    Player player = runState.Players[0];
-    if (player.GetRelic<CurseKey>() == null)
-      return;
-
-    TaskHelper.RunSafely(AddRandomCurse(player));
-  }
-
-  private static async Task AddRandomCurse(Player player)
-  {
     CurseKey? curseKey = player.GetRelic<CurseKey>();
     if (curseKey == null)
       return;
 
+    var curses = RollCurses(player, curseKey.DynamicVars.Cards.IntValue, player.RunState.Rng.Niche);
+    if (curses.Count == 0)
+      return;
+
+    curseKey.Flash();
+    foreach (var curse in curses)
+    {
+      var card = player.RunState.CreateCard(curse, player);
+      await Cmd.Wait(0.5f);
+      var result = await CardPileCmd.Add(card, PileType.Deck);
+      CardCmd.PreviewCardPileAdd(result, 2f);
+    }
+  }
+
+  internal static IReadOnlyList<CardModel> RollCurses(Player player, int count, Rng rng)
+  {
     var availableCurses = ModelDb.CardPool<CurseCardPool>()
         .GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint)
         .Where(c => c.CanBeGeneratedByModifiers)
         .ToList();
 
-    if (availableCurses.Count == 0)
-      return;
-
-    CardModel? canonicalCurse = player.RunState.Rng.Niche.NextItem(availableCurses);
-    if (canonicalCurse == null)
-      return;
-
-    CardModel curseCard = player.RunState.CreateCard(canonicalCurse, player);
-
-    curseKey.Flash();
-    await Cmd.Wait(0.5f);
-
-    CardPileAddResult result = await CardPileCmd.Add(curseCard, PileType.Deck);
-    CardCmd.PreviewCardPileAdd(result, 2f);
+    if (availableCurses.Count == 0 || count <= 0)
+      return [];
+    return Enumerable.Range(0, count).Select(_ => rng.NextItem(availableCurses)!).ToList();
   }
 }

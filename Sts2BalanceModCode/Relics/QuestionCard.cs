@@ -32,9 +32,20 @@ public sealed class QuestionCard : BalanceRelicTemplate
   public override bool TryModifyCardRewardOptions(
     Player player,
     List<CardCreationResult> rewardOptions,
-    CardCreationOptions creationOptions)
+    CardCreationOptions creationOptions) =>
+      AddChoices(player, rewardOptions, creationOptions,
+          options => Hook.ModifyCardRewardCreationOptions(player.RunState, player, options),
+          options => CardFactory.CreateForReward(player, 1, options).FirstOrDefault()?.Card);
+
+  // The two prediction engines provide their own hook pass, odds, RNG and detached card factory.
+  internal bool AddChoices(
+    Player player,
+    List<CardCreationResult> rewardOptions,
+    CardCreationOptions creationOptions,
+    Func<CardCreationOptions, CardCreationOptions> modifyPool,
+    Func<CardCreationOptions, CardModel?> createCard)
   {
-    if (Owner != player)
+    if (Owner != player || creationOptions.Flags.HasFlag(CardCreationFlags.NoModifyHooks))
       return false;
     // 仅作用于常规选牌奖励；固定卡牌（教程等）不允许改动。
     if (!creationOptions.Flags.HasFlag(CardCreationFlags.IsCardReward))
@@ -52,9 +63,9 @@ public sealed class QuestionCard : BalanceRelicTemplate
         creationOptions.CardPoolFilter)
       .WithFlags(creationOptions.Flags);
     // 让棱彩宝石 / 肮脏地毯等扩展卡池的遗物先生效，使额外卡牌与其余奖励来自同一卡池。
-    probeOptions = Hook.ModifyCardRewardCreationOptions(player.RunState, player, probeOptions);
+    probeOptions = modifyPool(probeOptions);
 
-    int extraCards = Math.Max(1, DynamicVars.Cards.IntValue);
+    int extraCards = DynamicVars.Cards.IntValue;
     bool added = false;
 
     for (int i = 0; i < extraCards; i++)
@@ -85,7 +96,7 @@ public sealed class QuestionCard : BalanceRelicTemplate
       if (creationOptions.RngOverride != null)
         extraOptions.WithRngOverride(creationOptions.RngOverride);
 
-      CardModel? cardModel = CardFactory.CreateForReward(Owner, 1, extraOptions).FirstOrDefault()?.Card;
+      CardModel? cardModel = createCard(extraOptions);
       if (cardModel == null)
         break;
 

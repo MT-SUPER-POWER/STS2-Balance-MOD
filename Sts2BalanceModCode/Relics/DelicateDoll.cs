@@ -35,6 +35,7 @@ public sealed class DelicateDoll : BalanceRelicTemplate
 
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
+      new IntVar("MaxHpLossPercent", 25),
       new PowerVar<VulnerablePower>(2m),
       new PowerVar<WeakPower>(2m),
   ];
@@ -52,7 +53,7 @@ public sealed class DelicateDoll : BalanceRelicTemplate
       return;
 
     Flash();
-    int hpLoss = Owner.Creature.MaxHp / 4;
+    int hpLoss = (int)(Owner.Creature.MaxHp * DynamicVars["MaxHpLossPercent"].BaseValue / 100m);
     if (hpLoss > 0)
     {
       await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner.Creature, hpLoss, null);

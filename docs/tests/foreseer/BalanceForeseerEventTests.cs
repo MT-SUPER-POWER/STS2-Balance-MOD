@@ -313,7 +313,7 @@ public sealed class BalanceForeseerEventTests() : GameTestBase(isolateGraphSourc
   private static IReadOnlyList<IHoverTip> Preview(string method, EventModel source, EventOption option) =>
       (IReadOnlyList<IHoverTip>)AccessTools.Method(Adapter, method).Invoke(CreateAdapter(), [source, option])!;
 
-  private static Player CardPlayer()
+  internal static Player CardPlayer()
   {
     var player = CreatePlayer();
     ModelDb.Inject(typeof(IroncladCardPool));
