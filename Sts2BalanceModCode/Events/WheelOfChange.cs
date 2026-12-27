@@ -8,11 +8,13 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.ValueProps;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
 using Sts2BalanceMod.Sts2BalanceModCode.Minigames;
+using Sts2BalanceMod.Sts2BalanceModCode.Runtime;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
@@ -57,10 +59,7 @@ public sealed class WheelOfChange : BalanceEventTemplate
     if (owner == null)
       return;
 
-    for (int i = 0; i < owner.RunState.CurrentActIndex; i++)
-      Rng.NextInt(1);
-
-    int result = Rng.NextInt(6);
+    int result = Roll(Rng, owner.RunState.CurrentActIndex);
     if (LocalContext.IsMe(owner))
     {
       var settings = SaveManager.Instance.SettingsSave;
@@ -68,6 +67,7 @@ public sealed class WheelOfChange : BalanceEventTemplate
       await NMinigameOverlay.Play("wheel_of_change", Node, board =>
       {
         board.Call("configure", result, volume * volume);
+        RandomForeseerEvents.WatchBoard(board, Id.Entry);
       });
     }
     ShowResult(result);
@@ -83,17 +83,19 @@ public sealed class WheelOfChange : BalanceEventTemplate
     };
   }
 
+  internal static int Roll(Rng rng, int act)
+  {
+    for (int i = 0; i < act; i++)
+      rng.NextInt(1);
+    return rng.NextInt(Prizes.Length);
+  }
+
+  private static readonly string[] Prizes = ["GOLD", "RELIC", "HEAL", "CURSE", "REMOVE", "DAMAGE"];
+
+  internal string PrizeKey(int result) => $"{Id.Entry}.pages.RESULT.options.PRIZE_{Prizes[result]}";
+
   private void ShowResult(int result)
   {
-    (string? pageKey, string? optionKey) = result switch
-    {
-      0 => ("GOLD", "PRIZE_GOLD"),
-      1 => ("RELIC", "PRIZE_RELIC"),
-      2 => ("HEAL", "PRIZE_HEAL"),
-      3 => ("CURSE", "PRIZE_CURSE"),
-      4 => ("REMOVE", "PRIZE_REMOVE"),
-      _ => ("DAMAGE", "PRIZE_DAMAGE"),
-    };
 
     RelicReward? reward = result == 1 ? new RelicReward(Owner!) : null;
     reward?.Populate();
@@ -104,10 +106,10 @@ public sealed class WheelOfChange : BalanceEventTemplate
       _ => []
     };
     var option = new EventOption(this, () => ApplyResult(result, reward),
-      $"{Id.Entry}.pages.RESULT.options.{optionKey}", tips);
+      PrizeKey(result), tips);
     if (result == 5)
       option.ThatDoesDamage(DynamicVars["HpLoss"].BaseValue);
-    SetEventState(PageDescription(pageKey), [option]);
+    SetEventState(PageDescription(Prizes[result]), [option]);
   }
 
   private async Task ApplyResult(int result, RelicReward? reward)

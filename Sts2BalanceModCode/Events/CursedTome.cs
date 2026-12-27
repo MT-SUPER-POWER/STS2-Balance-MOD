@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
+using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
@@ -104,7 +105,7 @@ public sealed class CursedTome : BalanceEventTemplate
     await DamageOwner(_dmgPage3);
     ShowPage("LAST_PAGE");
     // Use a single draw for the hover preview, animated cover and reward.
-    var book = GetRandomBook();
+    var book = GetRandomBook(Rng);
     SetEventState(PageDescription("LAST_PAGE"),
     [
       new EventOption(this, () => Obtain(book), $"{Id.Entry}.pages.LAST_PAGE.options.OBTAIN",
@@ -157,7 +158,7 @@ public sealed class CursedTome : BalanceEventTemplate
       null);
   }
 
-  private RelicModel GetRandomBook()
+  internal RelicModel GetRandomBook(Rng rng)
   {
     Player? owner = Owner;
     if (owner == null)
@@ -173,6 +174,6 @@ public sealed class CursedTome : BalanceEventTemplate
 
     return possibleBooks.Count == 0
       ? ModelDb.Relic<Necronomicon>()
-      : Rng.NextItem(possibleBooks)!;
+      : rng.NextItem(possibleBooks)!;
   }
 }

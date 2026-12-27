@@ -46,8 +46,8 @@ public sealed class MatchAndKeep : BalanceEventTemplate
     if (owner == null || Rng == null)
       return;
 
-    MatchAndKeepMinigame minigame = new(owner, Rng, Attempts, owner.RunState.CurrentActIndex);
-    await minigame.PlayMinigame(Node);
+    MatchAndKeepMinigame minigame = new(owner, Rng, DynamicVars["Attempts"].IntValue, owner.RunState.CurrentActIndex);
+    await minigame.PlayMinigame(Node, Id.Entry);
     SetEventFinished(PageDescription("COMPLETE"));
   }
 }

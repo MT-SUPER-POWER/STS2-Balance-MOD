@@ -9,6 +9,14 @@ var spinning := false
 var background: Sprite2D
 var last_angle := 0.0
 var chase := 0.0
+var prediction := false
+var marker: Line2D
+const SECTORS := 6
+
+func set_prediction(enabled: bool) -> void:
+	prediction = enabled
+	if marker:
+		marker.visible = enabled and not spinning and sector >= 0
 
 func configure(result: int, volume: float) -> void:
 	sector = result
@@ -19,6 +27,23 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred("res://Sts2BalanceMod/scenes/events/custom/wheel_of_change/wheel_of_change.tscn")
 		return
 	spin.pressed.connect(_spin)
+	# Show the selected wedge on the artwork without changing its angle or the spin.
+	marker = Line2D.new()
+	marker.name = "Prediction"
+	marker.default_color = Color("fff5a6")
+	marker.width = 8.0
+	marker.antialiased = true
+	marker.closed = true
+	marker.joint_mode = Line2D.LINE_JOINT_ROUND
+	var radius := wheel.texture.get_width() * 0.43
+	var half_arc := PI / SECTORS * 0.92
+	for step in 25:
+		marker.add_point(Vector2.from_angle(lerpf(-half_arc, half_arc, step / 24.0)) * radius)
+	for step in 25:
+		marker.add_point(Vector2.from_angle(lerpf(half_arc, -half_arc, step / 24.0)) * radius * 0.52)
+	marker.rotation = sector * TAU / SECTORS
+	wheel.add_child(marker)
+	set_prediction(prediction)
 	spin.disabled = true
 	var enter := create_tween().set_parallel()
 	enter.tween_property(self, "modulate:a", 1.0, 0.4).from(0.0)
@@ -49,12 +74,13 @@ func _spin() -> void:
 	if spinning or spin.disabled or sector < 0:
 		return
 	spinning = true
+	marker.hide()
 	spin.disabled = true
 	$Sound.play()
 	create_tween().tween_property(spin, "position:y", 710.0, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	# The pointer is on the right. Increasing sector indices run clockwise on
 	# the artwork, so rotate counterclockwise with a small visual-only jitter.
-	var target := -(360.0 * 12.0 + sector * 60.0 + randf_range(-10.0, 10.0))
+	var target := -(360.0 * 12.0 + sector * 360.0 / SECTORS + randf_range(-10.0, 10.0))
 	var tween := create_tween()
 	tween.tween_property(wheel, "rotation_degrees", target * 2.0 / 3.0, 2.0)
 	tween.tween_property(wheel, "rotation_degrees", target, 3.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

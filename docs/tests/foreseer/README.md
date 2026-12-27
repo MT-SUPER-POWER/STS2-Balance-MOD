@@ -1,4 +1,4 @@
-# 卡牌动态变量与随机数预测
+# 卡牌、事件与随机数预测
 
 卡牌的数值和文本独立生效，无需安装预测模组。适配使用已有开关，在游戏 v0.115.0 上以 Random Foreseer [v0.20.1](https://github.com/hotwords123/StS2.RandomForeseer/tree/v0.20.1) 和 [v0.21.0](https://github.com/hotwords123/StS2.RandomForeseer/tree/v0.21.0) 做回归。版本号只用于记录测试环境和诊断。
 
@@ -32,6 +32,14 @@
 
 未安装时跳过适配。若某个接口缺失，日志中搜索 `Random Foreseer` 和 `Skipped` 查看受影响的功能。共用推断入口变化会影响依赖它的牌，独立的冷却剂触发和能量汲取选牌仍可安装。上游保留旧签名但改变行为时，仍需重跑测试。
 
+## 事件与小游戏
+
+[事件适配](../../../Sts2BalanceModCode/Runtime/RandomForeseerEvents.cs)通过预测器的事件注册表接入选项悬浮窗和事件设置页。加载后才解析接口，未安装预测器时保留原流程。[各事件的预测方法](../../../Sts2BalanceModCode/Runtime/RandomForeseerEvents.Predictions.cs)只在对应选项触发。
+
+- 事件自身的随机选择使用当前 `Rng.ToSerializable()` 创建副本。实际结算与预览共用转盘落点、搜查判定、书本选择及 Boss 强化抽取逻辑。预览不能调用 `Populate`、设置遭遇强化或创建真实局内卡牌。
+- 奖励、变牌和遗物借助上游的模拟器读取副本。增益研究者使用 `Niche` 随机流，按可用的选牌接口绑定预览。竞技场与心灵绽放的战后遗物只在关闭公平模式时显示。
+- 棋盘只读取已发好的牌、当前蚌群和既定落点。联机同步仍只传递玩家实际选择。预测开关不参与存档、投票或联机配置校验。
+
 ## 本地回归
 
 在本机安装游戏，按[上游测试指南](https://github.com/hotwords123/StS2.RandomForeseer/blob/v0.21.0/docs/testing.md) 为待测的上游检出目录配置 `local.props`。从本仓库根目录执行以下命令，示例假设两个仓库同级。
@@ -39,7 +47,9 @@
 ```powershell
 dotnet build -c Release -p:SkipGodotExport=true
 $targets = (Resolve-Path docs/tests/foreseer/BalanceForeseer.targets).Path
-dotnet test ../StS2.RandomForeseer/tests/RandomForeseer.Tests/RandomForeseer.Tests.csproj -c Release "-p:CustomAfterMicrosoftCommonTargets=$targets" --filter FullyQualifiedName~BalanceForeseerTests
+dotnet test ../StS2.RandomForeseer/tests/RandomForeseer.Tests/RandomForeseer.Tests.csproj -c Release "-p:CustomAfterMicrosoftCommonTargets=$targets" --filter FullyQualifiedName~BalanceForeseer
 ```
 
-测试只在本次构建中把 [BalanceForeseerTests.cs](BalanceForeseerTests.cs) 加入上游测试工程。用例调用预测器的出牌分发入口，另用 Harmony 拦截实际抽牌请求，核对动态改值、升级、还原和模拟随机数。游戏内仍需验证工坊加载、悬停显示、手牌已满和跨洗牌的实际体验。
+测试只在本次构建中把[卡牌测试](BalanceForeseerTests.cs)和[事件测试](BalanceForeseerEventTests.cs)加入上游测试工程。用例覆盖出牌分发、实际抽牌请求、事件开关、候选牌、随机数与遗物池隔离。游戏内仍需验证工坊加载、悬停显示与双端体验。
+
+在 Godot 4.5.1 中执行 `godot --headless --script res://docs/tests/events/foreseer.gd` 验证翻牌、危险标记与落点，再执行 `godot --headless --script res://docs/tests/events/pearl_dive.gd` 验证采珠结算与联机选择。

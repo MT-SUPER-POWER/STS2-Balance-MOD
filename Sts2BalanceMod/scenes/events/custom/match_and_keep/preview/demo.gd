@@ -3,6 +3,7 @@ extends "res://Sts2BalanceMod/scenes/events/preview/minigame_event.gd"
 
 const Board := preload("res://Sts2BalanceMod/scenes/events/custom/match_and_keep/minigame.tscn")
 const Samples := preload("res://Sts2BalanceMod/scenes/events/preview/sample_cards.gd")
+const ATTEMPTS := 5
 var ids := PackedInt32Array([0, 1, 2, 3, 4, 5, 1, 3, 5, 2, 0, 4])
 var template: PackedScene
 var text: Dictionary
@@ -12,6 +13,8 @@ func extra_scripts() -> Array:
 	return Samples.SCRIPTS
 
 func setup_event() -> void:
+	var rules_key := prefix + "pages.RULES.description"
+	entries[rules_key] = entries[rules_key].format({"Attempts": ATTEMPTS})
 	deal = AudioStreamPlayer.new()
 	deal.stream = load("res://debug_audio/card_deal.mp3")
 	deal.max_polyphony = 2
@@ -31,7 +34,7 @@ func start_game() -> void:
 	if busy:
 		return
 	var labels := PackedStringArray()
-	for count in 6:
+	for count in ATTEMPTS + 1:
 		labels.append(entries[prefix + "minigame.attempts"].format({"Count": count}))
 	var board := Board.instantiate()
 	board.configure(ids, labels, make_face)

@@ -166,6 +166,14 @@ Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/wi
 
 ### Events & Encounters
 
+[Random Foreseer](https://steamcommunity.com/sharedfiles/filedetails/?id=3747531952) can preview event outcomes locally. Enable event option predictions and choose which events to show in its settings.
+
+| Minigame | With predictions enabled |
+| --- | --- |
+| Match and Keep | Preview the possible rewards before play and see translucent faces on hidden cards |
+| Do Not Tap | Poison icons mark unopened live clams independently of your flags |
+| Wheel of Change | Hover to see the outcome and look for the highlighted sector before spinning |
+
 | New event | How to play |
 | --- | --- |
 | [Do Not Tap](docs/events.md#请勿敲击暗港) | Take 60 Gold or dive for pearls. Each bite adds 2 Poison next combat. Clear every board to choose 200 Gold or 145 Gold, one card removal and 4 extra Poison on the event page. Multiplayer votes must be unanimous. |

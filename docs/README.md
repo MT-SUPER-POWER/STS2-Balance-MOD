@@ -39,7 +39,7 @@
 ## 🛠️ 开发者与 Mod 制作指南
 
 - 🛠️ **[贡献指南 (CONTRIBUTING.md)](../CONTRIBUTING.md)** — 本机路径、DLL / Stub、构建调试与目录分层速览。
-- **[卡牌动态变量与随机数预测](tests/foreseer/README.md)** — 数值与结算的对应关系、可选接口检测和跨版本无界面回归测试。
+- **[卡牌、事件与随机数预测](tests/foreseer/README.md)** — 数值与结算的对应关系、[小游戏和事件预测](events.md#随机数预测)、可选接口检测和跨版本无界面回归测试。
 - 📖 **[STS2 Mod 制作指南 (sts2-modding-guide.md)](sts2-modding-guide.md)** — 从零开始制作 STS2 Mod 的完整开发教程。
 - 💡 **[ActsFromThePast 参考代码 (references/ActsFromThePast/)](references/ActsFromThePast/)** — STS1 内容移植参考 Mod（原上游仓库已停止维护，现作为本地只读归档保留，原提交 `8201dfe`）。
 

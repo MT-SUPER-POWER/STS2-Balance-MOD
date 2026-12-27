@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
@@ -13,6 +14,7 @@ using MegaCrit.Sts2.Core.Settings;
 using Sts2BalanceMod.Sts2BalanceModCode.Abstract;
 using Sts2BalanceMod.Sts2BalanceModCode.Cards;
 using Sts2BalanceMod.Sts2BalanceModCode.Relics;
+using Sts2BalanceMod.Sts2BalanceModCode.Runtime;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
@@ -24,6 +26,8 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Events;
 [RegisterActEvent(typeof(Hive))]
 public sealed class Augmenter : BalanceEventTemplate
 {
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+
   public override bool IsShared => false;
 
   public override EventAssetProfile AssetProfile => base.AssetProfile with
@@ -38,7 +42,7 @@ public sealed class Augmenter : BalanceEventTemplate
     if (Laboratory is not { } lab)
       return;
 
-    lab.Set("can_transform", Owner?.Deck.Cards.Count(c => c.IsRemovable) >= 2);
+    lab.Set("can_transform", Owner?.Deck.Cards.Count(c => c.IsRemovable) >= DynamicVars.Cards.IntValue);
     void SyncVolume()
     {
       var settings = SaveManager.Instance.SettingsSave;
@@ -69,7 +73,7 @@ public sealed class Augmenter : BalanceEventTemplate
   {
     if (runState.CurrentActIndex != 1)
       return false;
-    return runState.Players.All(p => p.Deck.Cards.Count(c => c.IsRemovable) >= 2);
+    return runState.Players.All(p => p.Deck.Cards.Count(c => c.IsRemovable) >= DynamicVars.Cards.IntValue);
   }
 
   protected override IReadOnlyList<EventOption> GenerateInitialOptions()
@@ -83,7 +87,7 @@ public sealed class Augmenter : BalanceEventTemplate
       Option(Jax, "INITIAL", HoverTipFactory.FromCardWithCardHoverTips<Jax>()),
     };
 
-    if (owner.Deck.Cards.Count(c => c.IsRemovable) >= 2)
+    if (owner.Deck.Cards.Count(c => c.IsRemovable) >= DynamicVars.Cards.IntValue)
       options.Add(Option(Transform));
     else
       options.Add(new EventOption(this, null,
@@ -117,8 +121,9 @@ public sealed class Augmenter : BalanceEventTemplate
 
     await BeginExperiment("TRANSFORM");
     var prefs = new CardSelectorPrefs(
-      L10NLookup($"{Id.Entry}.pages.TRANSFORM.selectionScreenPrompt"), 2);
-    IEnumerable<CardModel> selectedCards = await CardSelectCmd.FromDeckForTransformation(owner, prefs);
+      L10NLookup($"{Id.Entry}.pages.TRANSFORM.selectionScreenPrompt"), DynamicVars.Cards.IntValue);
+    var preview = RandomForeseerEvents.TransformPreview(Id.Entry, owner.RunState.Rng.Niche, prefs.MaxSelect);
+    IEnumerable<CardModel> selectedCards = await CardSelectCmd.FromDeckForTransformation(owner, prefs, preview);
     Laboratory?.Call("finish_transform");
     foreach (CardModel? card in selectedCards.ToList())
       await CardCmd.TransformToRandom(card, owner.RunState.Rng.Niche, CardPreviewStyle.HorizontalLayout);

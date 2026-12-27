@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Nodes.Events;
+using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
@@ -84,21 +85,20 @@ public sealed class DeadAdventurer : BalanceEventTemplate
   public override bool IsAllowed(IRunState runState) =>
     runState.CurrentActIndex == 0 && runState.TotalFloor >= 7;
 
-  private int _encounterChance;
   private int _numSearches;
   private int _enemyType;
   private List<RewardType> _rewards = [];
 
-  private enum RewardType { Gold, Relic, Nothing }
+  internal enum RewardType { Gold, Relic, Nothing, Combat }
 
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
-    new IntVar("EncounterChance", EncounterChanceStart)
+    new IntVar("EncounterChance", EncounterChanceStart),
+    new IntVar("SearchGold", GoldRewardAmount)
   ];
 
   public override void CalculateVars()
   {
-    _encounterChance = EncounterChanceStart;
     _numSearches = 0;
     _enemyType = Rng?.NextInt(3) ?? 0;
 
@@ -112,7 +112,7 @@ public sealed class DeadAdventurer : BalanceEventTemplate
       }
     }
 
-    DynamicVars["EncounterChance"].BaseValue = _encounterChance;
+    DynamicVars["EncounterChance"].BaseValue = EncounterChanceStart;
   }
 
   public override LocString InitialDescription
@@ -135,9 +135,13 @@ public sealed class DeadAdventurer : BalanceEventTemplate
     Option(Leave)
   ];
 
+  internal RewardType RollSearch(Rng? rng) =>
+      rng != null && rng.NextInt(100) < DynamicVars["EncounterChance"].IntValue
+          ? RewardType.Combat : _rewards[0];
+
   private async Task Search()
   {
-    if (Rng != null && Rng.NextInt(100) < _encounterChance)
+    if (RollSearch(Rng) == RewardType.Combat)
     {
       await TriggerCombat();
     }
@@ -175,7 +179,7 @@ public sealed class DeadAdventurer : BalanceEventTemplate
       switch (rewardType)
       {
         case RewardType.Gold:
-          rewards.Add(new GoldReward(GoldRewardAmount, owner));
+          rewards.Add(new GoldReward(DynamicVars["SearchGold"].IntValue, owner));
           break;
         case RewardType.Relic:
           RelicModel? relic = RelicFactory.PullNextRelicForRewardFromFront(owner)?.ToMutable();
@@ -197,8 +201,7 @@ public sealed class DeadAdventurer : BalanceEventTemplate
   private async Task GrantReward()
   {
     _numSearches++;
-    _encounterChance += EncounterChanceRamp;
-    DynamicVars["EncounterChance"].BaseValue = _encounterChance;
+    DynamicVars["EncounterChance"].BaseValue += EncounterChanceRamp;
 
     RewardType reward = _rewards[0];
     _rewards.RemoveAt(0);
@@ -211,7 +214,7 @@ public sealed class DeadAdventurer : BalanceEventTemplate
       switch (reward)
       {
         case RewardType.Gold:
-          await PlayerCmd.GainGold(GoldRewardAmount, owner);
+          await PlayerCmd.GainGold(DynamicVars["SearchGold"].IntValue, owner);
           break;
         case RewardType.Nothing:
           break;

@@ -49,7 +49,7 @@ func initial() -> void:
 	for i in effects.CHOICES.size():
 		var locked: bool = i == 1 and not effects.can_transform
 		var key: String = prefix + "pages.INITIAL.options." + effects.CHOICES[i] + ("_LOCKED" if locked else "")
-		add_option(entries[key + ".title"], entries[key + ".description"], choose.bind(i))
+		add_option(entries[key + ".title"], entries[key + ".description"].format({"Cards": 2}), choose.bind(i))
 		if locked:
 			var option := %OptionsContainer.get_child(-1) as Control
 			option.mouse_filter = Control.MOUSE_FILTER_IGNORE

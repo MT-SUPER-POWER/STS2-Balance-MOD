@@ -7,6 +7,8 @@
 
 ## 最近完成
 
+- [x] **EVENT-FORESEER** — [三个小游戏与六个事件](events.md#随机数预测)接入可选预测。显示开关仅影响本机，重复预览不推进真实随机数，不从真实遗物池取出奖励。
+
 - [x] **CARD-DYNAMIC-VARS** — 「辉光」立即抽 2 张，升级只增加 1 星尘。抽牌、攻击次数、伤口数量与减费改用卡牌变量。随机数预测按接口启用适配，覆盖「华丽收场」可打出判断与扣费、「裂变」逐球结算和「冷却剂」叠层抽牌。[排查结果与回归方法](tests/foreseer/README.md)
 
 - [x] **CARD-VFX-SPLIT**（CARD-BORDER-01 / CARD-BORDER-02）— 「凋萎」「凡庸」「呼唤」动态卡框与独立预览已迁至 [STS2 Dynamic Cards](https://github.com/MT-SUPER-POWER/STS2-Dynamic-Cards)。保留 M01 数值调整和「女巫形态」战斗特效与预览。

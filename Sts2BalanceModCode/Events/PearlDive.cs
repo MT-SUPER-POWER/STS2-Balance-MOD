@@ -106,6 +106,7 @@ public sealed class PearlDive : BalanceEventTemplate
       var regular = Node!.GetNode<RichTextLabel>("%EventDescription").GetThemeFont("normal_font");
       var bold = Node.GetNode<Label>("%Title").GetThemeFont("font");
       board.Call("configure", field, labels, regular, bold);
+      RandomForeseerEvents.WatchBoard(board, Id.Entry);
       board.Connect("harvested", Callable.From<int[]>(indices.AddRange));
       board.Connect("sound", Callable.From<string>(PlayCue));
       PlayCue("splash");

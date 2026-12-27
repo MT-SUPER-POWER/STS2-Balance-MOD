@@ -31,6 +31,15 @@ var splashes: Dictionary = {}
 var message := ""
 var message_until := 0.0
 var message_color := GOLD
+var prediction := false
+
+func set_prediction(enabled: bool) -> void:
+	prediction = enabled
+	queue_redraw()
+
+func _predict_bite(i: int) -> bool:
+	var bit := 1 << i
+	return prediction and (field.opened & bit) == 0 and (field.clams & bit) != 0
 
 func configure(model: Shoal, text: Dictionary, regular: Font, bold: Font) -> void:
 	field = model
@@ -277,6 +286,11 @@ func _draw_shell(i: int) -> void:
 		draw_set_transform(Vector2.ZERO)
 		if marked:
 			_sprite(FLAG, center + Vector2(5,-8), 85)
+		if _predict_bite(i):
+			var badge := center + Vector2(37, -36)
+			draw_circle(badge, 23.0, Color("111c27"))
+			draw_arc(badge, 22.0, 0.0, TAU, 32, LIME, 2.0, true)
+			_sprite(venom, badge, 39)
 	elif danger:
 		_sprite(venom, center, 93 + 25 * maxf(0,1-age*3.0))
 	elif field.clues[i]:

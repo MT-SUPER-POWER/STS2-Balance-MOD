@@ -7,12 +7,13 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.UI;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Nodes.Cards;
-using MegaCrit.Sts2.Core.Nodes.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.Nodes.HoverTips;
 using MegaCrit.Sts2.Core.Random;
+using Sts2BalanceMod.Sts2BalanceModCode.Runtime;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Minigames;
 
@@ -42,39 +43,44 @@ public sealed class MatchAndKeepMinigame
     MaxAttempts = attempts;
     ActIndex = actIndex;
 
-    Cards = new CardModel[12];
-    PairIndices = new int[12];
-    Canonicals = new CardModel[6];
-
-    GenerateCards(rng);
+    Canonicals = DrawPairs(owner, rng, actIndex);
+    Cards = new CardModel[Canonicals.Length * 2];
+    PairIndices = new int[Cards.Length];
+    for (int i = 0; i < Cards.Length; i++)
+    {
+      PairIndices[i] = i / 2;
+      Cards[i] = Owner.RunState.CreateCard(Canonicals[PairIndices[i]], Owner);
+    }
     ShuffleCards(rng);
   }
 
-  private void GenerateCards(Rng rng)
+  // The event preview only needs the pool picks. Creating run cards is reserved for actual play.
+  internal static CardModel[] DrawPairs(Player owner, Rng rng, int actIndex)
   {
-    for (int i = 0; i < ActIndex; i++)
+    for (int i = 0; i < actIndex; i++)
     {
       rng.NextInt(1);
     }
 
-    var characterPool = Owner.Character.CardPool
-      .GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
+    var characterPool = owner.Character.CardPool
+      .GetUnlockedCards(owner.UnlockState, owner.RunState.CardMultiplayerConstraint)
       .ToList();
 
     var cursePool = ModelDb.CardPool<CurseCardPool>()
-      .GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
+      .GetUnlockedCards(owner.UnlockState, owner.RunState.CardMultiplayerConstraint)
       .Where(c => c.CanBeGeneratedByModifiers)
       .ToList();
 
-    Canonicals[0] = rng.NextItem(characterPool.Where(c => c.Rarity == CardRarity.Rare))
+    var pairs = new CardModel[6];
+    pairs[0] = rng.NextItem(characterPool.Where(c => c.Rarity == CardRarity.Rare))
       ?? rng.NextItem(characterPool)!;
-    Canonicals[1] = rng.NextItem(characterPool.Where(c => c.Rarity == CardRarity.Uncommon))
+    pairs[1] = rng.NextItem(characterPool.Where(c => c.Rarity == CardRarity.Uncommon))
       ?? rng.NextItem(characterPool)!;
-    Canonicals[2] = rng.NextItem(characterPool.Where(c => c.Rarity == CardRarity.Common))
+    pairs[2] = rng.NextItem(characterPool.Where(c => c.Rarity == CardRarity.Common))
       ?? rng.NextItem(characterPool)!;
 
-    Canonicals[3] = cursePool.Count > 0 ? rng.NextItem(cursePool)! : ModelDb.Card<Guilty>();
-    Canonicals[4] = cursePool.Count > 0 ? rng.NextItem(cursePool)! : ModelDb.Card<Guilty>();
+    pairs[3] = cursePool.Count > 0 ? rng.NextItem(cursePool)! : ModelDb.Card<Guilty>();
+    pairs[4] = cursePool.Count > 0 ? rng.NextItem(cursePool)! : ModelDb.Card<Guilty>();
 
     var basics = characterPool.Where(c =>
       c.Rarity == CardRarity.Basic &&
@@ -83,30 +89,23 @@ public sealed class MatchAndKeepMinigame
 
     if (basics.Count == 0)
     {
-      basics = Owner.Character.StartingDeck
+      basics = owner.Character.StartingDeck
         .Where(c => c.Rarity == CardRarity.Basic &&
                     !c.Tags.Contains(CardTag.Strike) &&
                     !c.Tags.Contains(CardTag.Defend))
         .ToList();
     }
 
-    Canonicals[5] = basics.Count > 0
+    pairs[5] = basics.Count > 0
       ? rng.NextItem(basics)!
       : (rng.NextItem(characterPool.Where(c => c.Rarity == CardRarity.Common)) ?? rng.NextItem(characterPool)!);
 
-    // 每种模型生成 2 张卡牌实例
-    for (int i = 0; i < 6; i++)
-    {
-      Cards[i * 2] = Owner.RunState.CreateCard(Canonicals[i], Owner);
-      Cards[i * 2 + 1] = Owner.RunState.CreateCard(Canonicals[i], Owner);
-      PairIndices[i * 2] = i;
-      PairIndices[i * 2 + 1] = i;
-    }
+    return pairs;
   }
 
   private void ShuffleCards(Rng rng)
   {
-    for (int i = 11; i > 0; i--)
+    for (int i = Cards.Length - 1; i > 0; i--)
     {
       int j = rng.NextInt(i + 1);
       (Cards[i], Cards[j]) = (Cards[j], Cards[i]);
@@ -114,7 +113,7 @@ public sealed class MatchAndKeepMinigame
     }
   }
 
-  public async Task PlayMinigame(Control? layout)
+  public async Task PlayMinigame(Control? layout, string eventId)
   {
     var pairs = await NMinigameOverlay.PlayForPlayer(Owner, "match_and_keep", layout, (board, indices) =>
     {
@@ -157,6 +156,7 @@ public sealed class MatchAndKeepMinigame
         tip.SetFollowOwner();
       }));
       board.Call("configure", identities, labels, Callable.From<int, Control>(CreateFace));
+      RandomForeseerEvents.WatchBoard(board, eventId);
     });
 
     if (pairs.Count % 2 != 0 || pairs.Count > MaxAttempts * 2 ||

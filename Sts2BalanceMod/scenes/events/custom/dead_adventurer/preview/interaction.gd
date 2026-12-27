@@ -85,7 +85,7 @@ func _page(next: String) -> void:
 	var key := PREFIX + page + ".description"
 	if page == "INITIAL":
 		key += "." + TYPES[enemy]
-	text.text = GameAssets.format_text(entries[key])
+	text.text = GameAssets.format_text(entries[key].format({"SearchGold": 30}))
 	for old in options.get_children():
 		old.queue_free()
 	if page == "FIGHT":

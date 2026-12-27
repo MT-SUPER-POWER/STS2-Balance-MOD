@@ -188,7 +188,7 @@ public sealed class MindBloom : BalanceEventTemplate
   /// <summary>
   /// 从本局第一层（密林 Overgrowth 或暗港 Underdocks）全量 Boss 池中真随机选取。
   /// </summary>
-  private static List<EncounterModel> GetFightBosses(Player owner)
+  internal static List<EncounterModel> GetFightBosses(Player owner)
   {
     ActModel? firstAct = owner.RunState.Acts.Count > 0 ? owner.RunState.Acts[0] : null;
     if (firstAct is not (Overgrowth or Underdocks))

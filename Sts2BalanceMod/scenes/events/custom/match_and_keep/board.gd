@@ -14,6 +14,27 @@ var remaining := 0
 var first := -1
 var locked := true
 var matches := 0
+var prediction := false
+
+func set_prediction(enabled: bool) -> void:
+	if prediction == enabled:
+		return
+	prediction = enabled
+	if is_node_ready():
+		for i in identities.size():
+			_sync_face(i)
+
+# The back is the actual state. A translucent preview never counts as a flip.
+func _sync_face(i: int) -> void:
+	var slot := _slot(i)
+	var face := slot.get_node("Flip/Face") as Control
+	var down := slot.get_node("Flip/Back").visible as bool
+	face.visible = not down or (prediction and not slot.disabled)
+	face.modulate.a = 0.68 if down else 1.0
+	if face.visible and face.get_child_count() == 0:
+		var card: Control = create_face.call(i)
+		card.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+		face.add_child(card)
 
 func configure(ids: PackedInt32Array, attempts: PackedStringArray, factory: Callable) -> void:
 	identities = ids
@@ -38,6 +59,7 @@ func _ready() -> void:
 		slot.focus_exited.connect(_highlight.bind(i, false))
 		slot.mouse_entered.connect(slot.grab_focus)
 		slot.mouse_exited.connect(slot.release_focus)
+		_sync_face(i)
 	_update_neighbors()
 	await get_tree().process_frame
 	$Grid.modulate.a = 1.0
@@ -81,7 +103,7 @@ func _highlight(i: int, active: bool) -> void:
 	slot.scale = Vector2.ONE * (1.05 if active else 1.0)
 	slot.z_index = int(active)
 	slot.get_node("Flip/Back").modulate = Color(1.13, 1.1, 1.0) if active else Color.WHITE
-	if active and slot.get_node("Flip/Face").visible and not slot.disabled:
+	if active and not slot.get_node("Flip/Back").visible and not slot.disabled:
 		hover_card.emit(slot, i)
 	else:
 		hover_card.emit(slot, -1)
@@ -89,7 +111,6 @@ func _highlight(i: int, active: bool) -> void:
 func _flip(i: int, up: bool) -> void:
 	var slot := _slot(i)
 	var flip := slot.get_node("Flip") as Node2D
-	var face := flip.get_node("Face") as Control
 	if not up:
 		hover_card.emit(slot, -1)
 	var tween := create_tween()
@@ -97,14 +118,9 @@ func _flip(i: int, up: bool) -> void:
 	tween.tween_callback(func():
 		flip.get_node("Back").visible = not up
 		flip.get_node("Frame").visible = not up
-		face.visible = up
+		_sync_face(i)
 		if not up:
 			hover_card.emit(slot, -1)
-		# Hidden cards have no native card holder, hitbox or hover content.
-		if up and face.get_child_count() == 0:
-			var card: Control = create_face.call(i)
-			card.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
-			face.add_child(card)
 		if up and slot.has_focus():
 			hover_card.emit(slot, i))
 	tween.tween_property(flip, "scale:x", 1.0, FLIP_TIME * 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

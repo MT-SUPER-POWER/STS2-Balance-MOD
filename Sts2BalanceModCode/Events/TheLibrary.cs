@@ -64,6 +64,10 @@ public sealed class TheLibrary : BalanceEventTemplate
     ];
   }
 
+  internal static CardCreationOptions ReadingOptions() =>
+      CardCreationOptions.ForNonCombatWithDefaultOdds(ModelDb.AllCardPools
+          .Where(p => p is not ColorlessCardPool and not CurseCardPool));
+
   private async Task Read()
   {
     Player? owner = Owner;
@@ -73,14 +77,7 @@ public sealed class TheLibrary : BalanceEventTemplate
       return;
     }
 
-    IEnumerable<CardPoolModel> charPools = ModelDb.AllCardPools
-      .Where(p => p is not ColorlessCardPool and not CurseCardPool);
-
-    var cardResults = CardFactory.CreateForReward(
-        owner,
-        CardChoiceCount,
-        CardCreationOptions.ForNonCombatWithDefaultOdds(charPools))
-      .ToList();
+    var cardResults = CardFactory.CreateForReward(owner, DynamicVars["CardChoiceCount"].IntValue, ReadingOptions()).ToList();
 
     var prefs = new CardSelectorPrefs(
       L10NLookup($"{Id.Entry}.pages.READ.selectionScreenPrompt"), 1)

@@ -13,7 +13,7 @@
 | [对对碰](../Sts2BalanceMod/scenes/events/custom/match_and_keep/match_and_keep.tscn) | 点击「继续」查看规则，再点「开始小游戏」。4×3 暗牌，5 次机会。预览用固定的 6 对样例牌，游戏中使用事件实际抽取的卡牌。 |
 | [大转盘](../Sts2BalanceMod/scenes/events/custom/wheel_of_change/wheel_of_change.tscn) | 点击「转动」进入小游戏，点弯箭头或按回车旋转。预览随机展示六种落点，游戏中由事件先确定结果，场景只控制旋转和停靠。 |
 
-对对碰、大转盘与请勿敲击共用 `NMinigameOverlay` 接入游戏弹层。对对碰首次翻开时才创建原版卡牌，翻回或移除时清理悬浮提示。联机时同步配对位置，每位玩家每配成一对获得一张牌。
+对对碰、大转盘与请勿敲击共用 `NMinigameOverlay` 接入游戏弹层。未开启预测时，对对碰首次翻开才创建原版卡牌，翻回或移除时清理悬浮提示。联机时同步配对位置，每位玩家每配成一对获得一张牌。
 
 弹层从原版栈移除后会延迟释放。`NMinigameOverlay.Play` 等待弹层的 `TreeExited`，让棋盘先在 `tree_exiting` 时恢复事件栏。若在事件栏隐藏时创建按钮，原版 `NEventOptionButton.AnimateIn` 可能把所有按钮的目标纵坐标都记为 0，动画结束时就会重叠。
 
@@ -126,6 +126,24 @@ Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本
 
 两场事件共用[牧师场景](../Sts2BalanceMod/scenes/events/custom/cleric/vfx.tscn)。悬停治疗时金球聚光，悬停净化时蓝焰升高。老乞丐收下金币后甩开外套，露出牧师身份，再提供净化。游戏内仍然独立抽取事件。治疗花费 35 金币，净化或施舍花费 75 金币，施舍后净化不再收费。删牌沿用原版选牌界面，瞬时模式跳过等待。
 
+## 随机数预测
+
+安装[随机数预测](https://steamcommunity.com/sharedfiles/filedetails/?id=3747531952)后，在相应的单人或多人模式中开启「预测事件选项结果」，再到「事件预测管理」选择要显示的事件。小游戏中的提示跟随本机设置。关闭预测后，未翻开的牌和未打开的蚌恢复隐藏，已做的选择保留。
+
+| 事件 | 预览位置与内容 |
+| --- | --- |
+| 对对碰 | 悬停「开始小游戏」预览六对牌的种类。发牌后暗牌显示半透明牌面，仍需翻开才能配对 |
+| 请勿敲击 | 采珠时用毒液图标标明尚未打开的活蚌，不会替玩家插旗或开蚌 |
+| 大转盘 | 悬停「转动」查看奖惩，转盘上高亮将要停靠的区域，开始旋转后隐藏高亮 |
+| 冒险者尸体 | 每次悬停「搜查」预览下一次结果，可能遇敌、获得金币、获得遗物或一无所获 |
+| 诅咒书本 | 阅读或翻页时预览最终可获得的书，排除已持有的候选 |
+| 大图书馆 | 悬停「阅读」预览可选卡牌 |
+| 增益研究者 | 悬停「当实验对象」预览变化候选，选牌时按选择顺序预览。需开启变牌预测 |
+| 心灵绽放 | 预览首战 Boss 和继续深入时的 Boss、耐久强化与威胁强化 |
+| 竞技场 | 预览第二场战斗的稀有与罕见遗物 |
+
+公平模式下隐藏竞技场与心灵绽放的战后遗物。预测不触发实际战斗、不领取奖励，也不推进真实随机数。队友操作或其他模组改变局面后，重新悬停可以查看当前结果。[无界面回归](tests/foreseer/README.md)
+
 ## 事件配图
 
 增益研究者（J.A.X.）的母版、预览和游戏资源共用同一张 1828×860 原图。批量生成时保留原图，运行时用暗部和烟雾填补画面边缘。
@@ -184,4 +202,4 @@ Windows 独立预览从 `STS2_GAME_PCK` 或 `Directory.Build.props` 指定的本
 | <img src="../Assets/events/tomb_of_lord_red_mask.png" width="120"> | **红面具大人之墓 [Tomb of Lord Red Mask]**<br>`TombOfLordRedMask` | Act 3，队伍中至少一人持有红面具 | • **【缅怀罗密欧】**：获得 222 金币。<br>• **【缅怀点点】**：获得 <img src="../Assets/relics/pointys_twin_blades.png" width="18" height="18" valign="middle"> **点点的双刺**（第 1 回合将 2 张具备保留且能施加虚弱的小刀+加入手牌）。<br>• **【缅怀熊】**：获得 <img src="../Assets/relics/bears_pelt.png" width="18" height="18" valign="middle"> **熊的皮甲**（拾起时获得 8 点最大生命；第 1 回合获得 10 点格挡，并对所有敌人施加 1 层虚弱）。<br>• **【离开】**：不打扰昔日同伴的安息。未持有红面具的玩家只能离开。 |
 | <img src="../Assets/events/the_library.png" width="120"> | **大图书馆 [The Library]**<br>`TheLibrary` | Act 3 | • **【阅读】**：从 20 张跨职业卡牌中选择 1 张加入牌组。<br>• **【睡觉】**：回复 33% 最大生命值。 |
 | <img src="../Sts2BalanceMod/images/events/Colosseum.png" width="120"> | **竞技场 [Colosseum]**<br>`Colosseum` | Act 3（荣耀境） | 跌入地下角斗场，面临两阶段残酷决斗：<br>• **第一阶段**：迎击**蓝奴隶贩子 + 红奴隶贩子**，获胜无战利品。<br>• **中场抉择**：<br>　- **【胜利】**：挑战二阶段（**奴隶贩子头目 + 地精大块头**），获胜斩获 100 金币 + 1 稀有遗物 + 1 罕见遗物 + 卡牌奖励。<br>　- **【懦弱】**：趁乱逃离竞技场（无奖励直接离开）。 |
-| <img src="../Sts2BalanceMod/images/events/MatchAndKeep.png" width="120"> | **对对碰 [Match and Keep]**<br>`MatchAndKeep` | 全局共享神龛事件 | 经典 1 代 4×3 翻牌配对小游戏（共 5 次尝试机会）：<br>• 每次翻开两张牌，若相同，将其中一张加入自己的牌组。<br>• **暗牌防偷窥与提示隔离**：未翻开的盖牌及已配对卡牌绝对禁止显示悬浮提示（HoverTips），防止通过词条介绍偷看暗牌作弊；界面退出或翻回背面时自动清理悬浮窗。 |
+| <img src="../Sts2BalanceMod/images/events/MatchAndKeep.png" width="120"> | **对对碰 [Match and Keep]**<br>`MatchAndKeep` | 全局共享神龛事件 | 4×3 翻牌配对，共 5 次机会。每配成一对可获得一张牌。未翻开和已配对的卡牌不会显示词条悬浮窗。可选的[随机数预测](#随机数预测)只显示牌面。 |

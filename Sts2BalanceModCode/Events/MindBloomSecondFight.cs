@@ -40,6 +40,13 @@ internal static class MindBloomSecondFight
       return false;
     }
 
+    var (encounter, enhancementPlan) = Roll(rng);
+    return CreateEncounter(owner, encounter, enhancementPlan, out plan);
+  }
+
+  // Rolling on a copy must not install a plan on a canonical encounter or draw from a relic bag.
+  internal static (EncounterModel, MindBloomBossEnhancementPlan) Roll(Rng rng)
+  {
     EncounterModel[] encounterPool =
     [
       ModelDb.Encounter<MindBloomGuardian>(),
@@ -63,6 +70,12 @@ internal static class MindBloomSecondFight
       durabilityPool[rng.NextInt(0, durabilityPool.Length)],
       threatPool[rng.NextInt(0, threatPool.Length)]);
 
+    return (encounter, enhancementPlan);
+  }
+
+  private static bool CreateEncounter(Player owner, EncounterModel encounter,
+      MindBloomBossEnhancementPlan enhancementPlan, out MindBloomSecondFightPlan? plan)
+  {
     switch (encounter)
     {
       case MindBloomGuardian guardian:
