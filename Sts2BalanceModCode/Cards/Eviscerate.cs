@@ -21,7 +21,7 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Cards;
 [RegisterCard(typeof(SilentCardPool), FullPublicEntry = "STS2_BALANCEMOD_EVISCERATE")]
 public sealed class Eviscerate : BalanceCardTemplate
 {
-  protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7M, ValueProp.Move)];
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7M, ValueProp.Move), new HitCountVar(3)];
 
   public Eviscerate() : base(3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy) { }
 
@@ -30,7 +30,7 @@ public sealed class Eviscerate : BalanceCardTemplate
     ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
 
     await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-        .WithHitCount(3)
+        .WithHitCount(DynamicVars.HitCount.IntValue)
         .FromCard(this, cardPlay)
         .Targeting(cardPlay.Target)
         .WithHitFx("vfx/vfx_attack_slash")

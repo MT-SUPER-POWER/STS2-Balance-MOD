@@ -49,15 +49,15 @@ public static class CoolantPowerPatch
     if (prevTask != null)
       await prevTask;
 
-    if (power.Owner?.Player == null)
-      return;
-
-    if (cardPlay.Player == power.Owner.Player && cardPlay.Card.Type == CardType.Power)
+    if (ShouldDraw(power, cardPlay))
     {
       FlashPower?.Invoke(power);
-      await CardPileCmd.Draw(choiceContext, power.Amount, power.Owner.Player);
+      await CardPileCmd.Draw(choiceContext, power.Amount, cardPlay.Player);
     }
   }
+
+  internal static bool ShouldDraw(CoolantPower power, CardPlay play) =>
+      play.Card.Type == CardType.Power && power.Owner?.Player is { } owner && play.Player == owner;
 
   [HarmonyPatch(typeof(PowerModel), "get_ExtraHoverTips")]
   [HarmonyPrefix]

@@ -1,0 +1,7 @@
+<Project>
+  <!-- Run inside the upstream headless fixture so the game and simulator use the same model instances. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'RandomForeseer.Tests'">
+    <Compile Include="$(MSBuildThisFileDirectory)BalanceForeseerTests.cs" />
+    <Reference Include="Sts2BalanceMod" HintPath="$(MSBuildThisFileDirectory)../../../.godot/mono/temp/bin/$(Configuration)/Sts2BalanceMod.dll" />
+  </ItemGroup>
+</Project>

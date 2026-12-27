@@ -1,58 +1,44 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Cards;
+using Sts2BalanceMod.Sts2BalanceModCode.Settings;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
 
 /// <summary>
-/// 改回抽2加1费
+/// Fuel.get_CanonicalVars / OnPlay / OnUpgrade — 获得原版能量后抽 1 张，升级改为多抽 1 张。
+/// WARNING: 原版 Fuel.cs 只提供 Energy，OnPlay 只回能，OnUpgrade 提升能量。
 /// </summary>
-[HarmonyPatch(typeof(Fuel), "OnPlay")]
-[Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("C20")]
+[HarmonyPatch(typeof(Fuel))]
+[BalancePatch("C20")]
 public static class FuelDrawPatch
 {
-
-  [HarmonyPrefix]
-  public static bool Prefix(Fuel __instance, PlayerChoiceContext choiceContext, ref Task __result)
+  [HarmonyPatch("get_CanonicalVars")]
+  [HarmonyPostfix]
+  public static void AddDrawCount(ref IEnumerable<DynamicVar> __result)
   {
-    __result = OnPlay(__instance, choiceContext);
-
-    return false;
+    var variables = __result.ToList();
+    if (!variables.Any(v => v.Name == CardsVar.defaultName))
+      variables.Add(new CardsVar(1));
+    __result = variables;
   }
 
-  private static async Task OnPlay(Fuel __instance, PlayerChoiceContext choiceContext)
+  [HarmonyPatch("OnPlay")]
+  [HarmonyPostfix]
+  public static void AfterPlay(Fuel __instance, PlayerChoiceContext choiceContext, ref Task __result)
+    => __result = DrawAfterEnergy(__result, __instance, choiceContext);
+
+  private static async Task DrawAfterEnergy(Task original, Fuel card, PlayerChoiceContext choiceContext)
   {
-    await PlayerCmd.GainEnergy(__instance.DynamicVars.Energy.BaseValue, __instance.Owner);
-    await CardPileCmd.Draw(choiceContext, __instance.DynamicVars.Cards.BaseValue, __instance.Owner);
+    await original;
+    await CardPileCmd.Draw(choiceContext, card.DynamicVars.Cards.BaseValue, card.Owner);
   }
-}
 
-
-[HarmonyPatch(typeof(Fuel), "get_CanonicalVars")]
-[Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("C20")]
-public static class FuelGetVarPatch
-{
+  [HarmonyPatch("OnUpgrade")]
   [HarmonyPrefix]
-  public static bool Prefix(ref IEnumerable<DynamicVar> __result)
-  {
-    __result = new DynamicVar[]
-    {
-      new EnergyVar(1),
-      new CardsVar(1)
-    };
-    return false;
-  }
-}
-
-[HarmonyPatch(typeof(Fuel), "OnUpgrade")]
-[Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("C20")]
-public static class FuelUpgradePatch
-{
-  [HarmonyPrefix]
-  public static bool Prefix(Fuel __instance)
+  public static bool Upgrade(Fuel __instance)
   {
     __instance.DynamicVars.Cards.UpgradeValueBy(1m);
     return false;

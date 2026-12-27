@@ -73,7 +73,11 @@ public sealed class Fission : BalanceCardTemplate
       }
     }
 
-    await PlayerCmd.GainEnergy(orbCount * DynamicVars.Energy.IntValue, Owner);
-    await CardPileCmd.Draw(choiceContext, orbCount * DynamicVars.Cards.IntValue, Owner);
+    await PlayerCmd.GainEnergy(EnergyFor(orbCount), Owner);
+    await CardPileCmd.Draw(choiceContext, DrawFor(orbCount), Owner);
   }
+
+  internal int EnergyFor(int orbCount) => orbCount * DynamicVars.Energy.IntValue;
+
+  internal int DrawFor(int orbCount) => orbCount * DynamicVars.Cards.IntValue;
 }

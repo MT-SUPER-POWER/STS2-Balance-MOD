@@ -20,7 +20,7 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Cards;
 [RegisterCard(typeof(IroncladCardPool), FullPublicEntry = "STS2_BALANCEMOD_POWER_THOUGHT")]
 public sealed class PowerThought : BalanceCardTemplate
 {
-  protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(15M, ValueProp.Move)];
+  protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(15M, ValueProp.Move), new CardsVar(2)];
 
   protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Wound>()];
 
@@ -29,7 +29,7 @@ public sealed class PowerThought : BalanceCardTemplate
   protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
   {
     await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-    await CardPileCmd.AddToCombatAndPreview<Wound>(Owner.Creature, PileType.Hand, 2, Owner);
+    await CardPileCmd.AddToCombatAndPreview<Wound>(Owner.Creature, PileType.Hand, DynamicVars.Cards.IntValue, Owner);
   }
 
   protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(5M);

@@ -2,6 +2,7 @@ using System.Reflection;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
+using Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
 using Sts2BalanceMod.Sts2BalanceModCode.Runtime;
 using Sts2BalanceMod.Sts2BalanceModCode.Settings;
 using STS2RitsuLib;
@@ -30,6 +31,7 @@ public partial class BalanceModEntry : Node
     BalanceModSettings.Register();
 
     BalancePatch.Install(new Harmony(ModId), patches);
+    RitsuLibFramework.SubscribeLifecycleOnce<ModsLoadedEvent>(_ => RandomForeseerCardPatch.Install());
     BalanceRegistry.LogStartupSummary(Logger);
     Logger.Info("Sts2BalanceMod 加载完成");
   }

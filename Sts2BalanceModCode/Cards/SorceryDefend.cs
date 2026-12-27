@@ -22,9 +22,10 @@ public sealed class SorceryDefend : BalanceCardTemplate
 
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
-      new BlockVar(8M, ValueProp.Move),
-        new PowerVar<SorceryWeak>(1M),
-    ];
+    new BlockVar(8M, ValueProp.Move),
+    new CardsVar(1),
+    new PowerVar<SorceryWeak>(1M),
+  ];
 
   public SorceryDefend() : base(1, CardType.Skill, CardRarity.Ancient, TargetType.AnyEnemy) { }
 
@@ -32,7 +33,7 @@ public sealed class SorceryDefend : BalanceCardTemplate
   {
     await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
 
-    await CardPileCmd.Draw(choiceContext, 1, Owner);
+    await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
 
     if (cardPlay.Target != null)
     {

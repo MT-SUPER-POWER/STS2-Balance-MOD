@@ -1,0 +1,45 @@
+# 卡牌动态变量与随机数预测
+
+卡牌的数值和文本独立生效，无需安装预测模组。适配使用已有开关，在游戏 v0.115.0 上以 Random Foreseer [v0.20.1](https://github.com/hotwords123/StS2.RandomForeseer/tree/v0.20.1) 和 [v0.21.0](https://github.com/hotwords123/StS2.RandomForeseer/tree/v0.21.0) 做回归。版本号只用于记录测试环境和诊断。
+
+## 哪些改动能直接被预测器读取
+
+原版卡的 `CanonicalVars` 生成初始变量，`DynamicVars` 保存每张牌当前的值。升级、出牌和本地化应使用同一个变量。调整单项数值时用 [AdjustBase](../../../Sts2BalanceModCode/Patches/Cards/CardVariableAdjustments.cs) 复制目标变量，保留其具体类型和其余字段。
+
+| 卡牌 | 数值来源 | 验收重点 |
+| --- | --- | --- |
+| 辉光 C30 | `Cards` 增加 1，沿用原版 `Stars` 升级 | 两个等级立即抽 2 张，下回合不额外抽。关闭后两回合各抽 1 张 |
+| 燃料 C20 | 保留 `Energy`，补充 `Cards` | 回能后抽 1 / 2 张。关闭后只回能 |
+| 巫术打击、巫术防御 E14 | `Cards` 和各自的 `PowerVar` | 默认抽 1 张，修改抽牌变量后预测跟随变化 |
+| 内脏切除 C16 | `Damage`、`HitCount` | 预测 3 段攻击，无修正时合计 21 / 27 |
+| 能量汲取 C25 | `Damage` 减少 4，保留 `Cards` | 基础随机选 2 张，升级后按弃牌堆顺序选全部可升级牌 |
+| 魔球 C32 | `Increase` 增加 5 | 成长值 15 / 20，降级后还原 |
+| 冷却剂 C21 | `CoolantPower` 减少 1，触发时读取模拟层数 | 打出自己的能力牌后抽牌，含冷却剂自身，叠层后按总层数抽取 |
+| 华丽收场 C11 | `EnergySaved`、模拟抽牌堆与 X 费加成 | 可打出判断与扣费共用公式，最低 0。X 不改变攻击段数 |
+| 裂变 C37 | 模拟球数乘以 `Energy` 和 `Cards` | 基础移除、升级逐个激发，再回能抽牌。保留球槽 |
+| 硬撑、女巫形态 | `Cards`、`WitchFormPower` | 伤口数量和回合开始额外抽牌数跟随卡牌变量 |
+
+安可、吸引仇恨、巨镰已在升级或成长时更新原生变量。裂变按充能球个数乘以单球收益。全神贯注和计划妥当的 `Cards` 分别表示弃牌和保留数量，不能将所有含 `Cards` 的卡牌视为直接抽牌。
+
+## 需要单独适配的结算
+
+[上游推断器](https://github.com/hotwords123/StS2.RandomForeseer/blob/v0.21.0/RandomForeseerCode/InCombat/Mirrors/Cards/OnPlay/Inference/CardOnPlayInferrer.cs) 读取原始 `OnPlay`，无法看到 Harmony 增删的步骤。[可选适配](../../../Sts2BalanceModCode/Patches/Cards/RandomForeseerCardPatch.cs) 在模组加载完成后按开关检查实际类型、方法签名和所需字段，只操作预测副本。
+
+- 辉光和燃料先模拟资源收益，再按 `Cards` 抽牌。巫术牌复用预测器的攻击或格挡与抽牌逻辑。关闭模组牌预测时保留预测器的选择。
+- [上游能量汲取](https://github.com/hotwords123/StS2.RandomForeseer/blob/v0.21.0/RandomForeseerCode/InCombat/Mirrors/Cards/OnPlay/CardSelectionCardMirrors.cs) 固定执行随机选择。只替换该调用，与真实出牌共用选牌逻辑。升级后跳过洗牌，避免推进后续模拟随机数。
+- [华丽收场与冷却剂](../../../Sts2BalanceModCode/Patches/Cards/RandomForeseerCardPatch.Combat.cs) 从预测器的战斗状态读取能量、抽牌堆和能力层数。冷却剂只在常规出牌后阶段触发一次。抽牌上限、洗牌和禁止抽牌由预测器处理。
+- [裂变](../../../Sts2BalanceModCode/Patches/Cards/RandomForeseerCardPatch.OnPlay.cs) 在处理前记录球数。升级后逐个激发队首的球，避免把同一个球重复激发多次。基础版逐个移除模拟副本，不能清空球槽容量。
+
+未安装时跳过适配。若某个接口缺失，日志中搜索 `Random Foreseer` 和 `Skipped` 查看受影响的功能。共用推断入口变化会影响依赖它的牌，独立的冷却剂触发和能量汲取选牌仍可安装。上游保留旧签名但改变行为时，仍需重跑测试。
+
+## 本地回归
+
+在本机安装游戏，按[上游测试指南](https://github.com/hotwords123/StS2.RandomForeseer/blob/v0.21.0/docs/testing.md) 为待测的上游检出目录配置 `local.props`。从本仓库根目录执行以下命令，示例假设两个仓库同级。
+
+```powershell
+dotnet build -c Release -p:SkipGodotExport=true
+$targets = (Resolve-Path docs/tests/foreseer/BalanceForeseer.targets).Path
+dotnet test ../StS2.RandomForeseer/tests/RandomForeseer.Tests/RandomForeseer.Tests.csproj -c Release "-p:CustomAfterMicrosoftCommonTargets=$targets" --filter FullyQualifiedName~BalanceForeseerTests
+```
+
+测试只在本次构建中把 [BalanceForeseerTests.cs](BalanceForeseerTests.cs) 加入上游测试工程。用例调用预测器的出牌分发入口，另用 Harmony 拦截实际抽牌请求，核对动态改值、升级、还原和模拟随机数。游戏内仍需验证工坊加载、悬停显示、手牌已满和跨洗牌的实际体验。

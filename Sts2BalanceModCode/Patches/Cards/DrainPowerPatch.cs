@@ -7,32 +7,23 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
-using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Random;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
 
 /// <summary>
-/// CARD-01 — 能量汲取 (DRAIN_POWER)
-/// - 伤害调整到 6/8
-/// - 改为升级后，升级所有弃牌堆的所有手牌（所有卡牌）
+/// DrainPower.get_CanonicalVars / OnUpgrade / OnPlay — 伤害 6/8，升级后强化弃牌堆中所有可升级牌。
+/// WARNING: 原版 DrainPower.cs 同时提升 Damage 和 Cards，且始终随机选牌。升级后必须跳过洗牌。
 /// </summary>
 [HarmonyPatch(typeof(DrainPower))]
 [Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("C25")]
 public static class DrainPowerPatch
 {
   [HarmonyPatch("get_CanonicalVars")]
-  [HarmonyPrefix]
-  public static bool GetCanonicalVarsPrefix(ref IEnumerable<DynamicVar> __result)
-  {
-    __result = new DynamicVar[2]
-    {
-            new DamageVar(6m, ValueProp.Move),
-            new CardsVar(2)
-    };
-    return false;
-  }
+  [HarmonyPostfix]
+  public static void AdjustDamage(ref IEnumerable<DynamicVar> __result)
+    => __result = __result.AdjustBase("Damage", -4m);
 
   [HarmonyPatch("OnUpgrade")]
   [HarmonyPrefix]
@@ -63,26 +54,17 @@ public static class DrainPowerPatch
         .Execute(choiceContext);
 
     // 2. 升级弃牌堆中的卡牌
-    CardPile discardPile = PileType.Discard.GetPile(__instance.Owner);
-    List<CardModel> upgradableCards;
+    var candidates = PileType.Discard.GetPile(__instance.Owner).Cards.Where(c => c.IsUpgradable);
+    var upgradableCards = SelectUpgrades(candidates, __instance.DynamicVars.Cards.IntValue,
+        __instance.Owner.RunState.Rng.CombatCardSelection, __instance).ToList();
 
-    if (__instance.IsUpgraded)
-    {
-      // 升级弃牌堆中的所有可升级卡牌
-      upgradableCards = [.. discardPile.Cards.Where(c => c.IsUpgradable)];
-    }
-    else
-    {
-      // 随机升级弃牌堆中指定数量（2张）的可升级卡牌
-      upgradableCards = [.. discardPile.Cards
-          .Where(c => c.IsUpgradable)
-          .TakeRandom(__instance.DynamicVars.Cards.IntValue, __instance.Owner.RunState.Rng.CombatCardSelection)];
-    }
-
-    foreach (CardModel card in upgradableCards)
+    foreach (var card in upgradableCards)
     {
       CardCmd.Upgrade(card);
       CardCmd.Preview(card);
     }
   }
+
+  internal static IEnumerable<T> SelectUpgrades<T>(IEnumerable<T> candidates, int count, Rng rng, DrainPower card) =>
+      card.IsUpgraded ? candidates : candidates.TakeRandom(count, rng);
 }

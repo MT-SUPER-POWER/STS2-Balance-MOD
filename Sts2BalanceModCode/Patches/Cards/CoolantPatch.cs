@@ -12,9 +12,9 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
 
 /// <summary>
 /// CARD-COOLANT-01 — 故障机器人金卡能力牌「冷却剂」重做并降级为蓝卡
-/// Target: CardModel.get_Rarity, CardModel.get_CanonicalVars, CardModel.get_ExtraHoverTips, Coolant.OnUpgrade
+/// Target: CardModel.get_Rarity, Coolant.get_CanonicalVars, Coolant.get_ExtraHoverTips
 /// Reason: 稀有度从 Rare 降为 Uncommon，重做为能力抽牌引擎（打出能力牌时抽 1/2 张牌）。
-/// WARNING: Verified against D:\Game\Sts2Code\src\MegaCrit.Sts2.Core.Models.Cards\Coolant.cs.
+/// WARNING: 原版 Coolant.cs 的 CoolantPower 为 2 层，OnUpgrade 已增加 1 层。
 /// </summary>
 [HarmonyPatch]
 [Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("C21")]
@@ -32,26 +32,15 @@ public static class CoolantPatch
   }
 
   [HarmonyPatch(typeof(Coolant), "get_CanonicalVars")]
-  [HarmonyPrefix]
-  public static bool CanonicalVarsPrefix(ref IEnumerable<DynamicVar> __result)
-  {
-    __result = new DynamicVar[] { new PowerVar<CoolantPower>(1m) };
-    return false;
-  }
+  [HarmonyPostfix]
+  public static void CanonicalVarsPostfix(ref IEnumerable<DynamicVar> __result)
+    => __result = __result.AdjustBase(nameof(CoolantPower), -1m);
 
   [HarmonyPatch(typeof(Coolant), "get_ExtraHoverTips")]
   [HarmonyPrefix]
   public static bool ExtraHoverTipsPrefix(ref IEnumerable<IHoverTip> __result)
   {
     __result = Array.Empty<IHoverTip>();
-    return false;
-  }
-
-  [HarmonyPatch(typeof(Coolant), "OnUpgrade")]
-  [HarmonyPrefix]
-  public static bool OnUpgradePrefix(Coolant __instance)
-  {
-    __instance.DynamicVars["CoolantPower"].UpgradeValueBy(1m);
     return false;
   }
 }

@@ -4,7 +4,6 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -12,8 +11,27 @@ using MegaCrit.Sts2.Core.Models.Cards;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
 
+internal static class GrandFinaleCost
+{
+  internal const string EnergySaved = "EnergySaved";
+
+  internal static int GetSpend(CardModel card)
+  {
+    if (card.Owner?.PlayerCombatState == null)
+      return 0;
+
+    int drawPileCount = PileType.Draw.GetPile(card.Owner).Cards.Count;
+    int xBonus = card.CombatState == null ? 0 : Hook.ModifyXValue(card.CombatState, card, 0);
+    return Calculate(card, drawPileCount, xBonus);
+  }
+
+  internal static int Calculate(CardModel card, int drawPileCount, int xBonus) =>
+      Math.Max(0, drawPileCount - card.DynamicVars[EnergySaved].IntValue - xBonus);
+}
+
 /// <summary>
 /// <para>CARD-04 & CARD-10 — 华丽收场 (Grand Finale) X 费机制调整。</para>
+/// WARNING: GrandFinale.cs 的 IsPlayable 只检查抽牌堆是否为空，需和 CardEnergyCost.GetAmountToSpend 共用减费计算。
 /// <para>
 /// 打出条件与能量扣除均按“抽牌堆卡牌数”计算：
 /// - 基础能量需求 = 抽牌堆卡牌数；
@@ -35,14 +53,7 @@ public static class GrandFinaleIsPlayablePatch
       return true;
     }
 
-    int drawPileCount = PileType.Draw.GetPile(__instance.Owner).Cards.Count;
-    int energy = __instance.Owner.PlayerCombatState.Energy;
-    int upgradeSavings = __instance.IsUpgraded ? 2 : 0;
-    int xModifierBonus = __instance.CombatState != null ? Hook.ModifyXValue(__instance.CombatState, __instance, 0) : 0;
-    int totalSavings = upgradeSavings + xModifierBonus;
-
-    int requiredEnergy = Math.Max(0, drawPileCount - totalSavings);
-    __result = energy >= requiredEnergy;
+    __result = __instance.Owner.PlayerCombatState.Energy >= GrandFinaleCost.GetSpend(__instance);
 
     return false;
   }
@@ -71,6 +82,7 @@ public static class GrandFinaleHasEnergyCostXPatch
 
 /// <summary>
 /// GrandFinale 打出时扣除能量计算：按抽牌堆卡牌数扣除，结合升级减费与 Hook.ModifyXValue (如化学 X)。
+/// WARNING: 原版 CardEnergyCost.GetAmountToSpend 对 X 费牌消耗全部能量，依赖私有字段 _card 来识别华丽收场。
 /// </summary>
 [HarmonyPatch(typeof(CardEnergyCost), nameof(CardEnergyCost.GetAmountToSpend))]
 [Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("C11")]
@@ -83,12 +95,7 @@ public static class GrandFinaleEnergyToSpendPatch
   {
     if (_cardField?.GetValue(__instance) is GrandFinale grandFinale && grandFinale.Owner?.PlayerCombatState != null)
     {
-      int drawPileCount = PileType.Draw.GetPile(grandFinale.Owner).Cards.Count;
-      int upgradeSavings = grandFinale.IsUpgraded ? 2 : 0;
-      int xModifierBonus = grandFinale.CombatState != null ? Hook.ModifyXValue(grandFinale.CombatState, grandFinale, 0) : 0;
-      int totalSavings = upgradeSavings + xModifierBonus;
-
-      __result = Math.Max(0, drawPileCount - totalSavings);
+      __result = GrandFinaleCost.GetSpend(grandFinale);
       return false;
     }
     return true;
@@ -96,7 +103,8 @@ public static class GrandFinaleEnergyToSpendPatch
 }
 
 /// <summary>
-/// 动态注册 DynamicVar（CalculationBase, CalculationExtra, EnergySaved 与 CalculatedSpend）：
+/// GrandFinale.get_CanonicalVars — 暴露减费数值和本次实际消耗。
+/// WARNING: 原版 GrandFinale.cs 仅提供 Damage，CalculatedVar 初始化时还需要两个计算变量。
 /// - CalculationBase/CalculationExtra: 防止 CalculatedVar 在 SetOwner/UpdateValues 初始化时抛出 KeyNotFoundException('CalculationBase') 报错；
 /// - EnergySaved: 用于非战斗/图鉴界面展示 {EnergySaved:diff()} 动态高亮数值；
 /// - CalculatedSpend: 用于战斗中手牌实时计算并渲染具体的扣除能量（按抽牌堆卡牌数扣除）。
@@ -111,23 +119,15 @@ public static class GrandFinaleCanonicalVarsPatch
     var list = __result.ToList();
     list.Add(new CalculationBaseVar(0m));
     list.Add(new CalculationExtraVar(1m));
-    list.Add(new EnergyVar("EnergySaved", 0));
-    list.Add(new CalculatedVar("CalculatedSpend").WithMultiplier((card, _) =>
-    {
-      if (card.Owner?.PlayerCombatState == null)
-        return 0;
-      int drawPileCount = PileType.Draw.GetPile(card.Owner).Cards.Count;
-      int upgradeSavings = card.IsUpgraded ? 2 : 0;
-      int xModifierBonus = card.CombatState != null ? Hook.ModifyXValue(card.CombatState, card, 0) : 0;
-      int totalSavings = upgradeSavings + xModifierBonus;
-      return Math.Max(0, drawPileCount - totalSavings);
-    }));
+    list.Add(new EnergyVar(GrandFinaleCost.EnergySaved, 0));
+    list.Add(new CalculatedVar("CalculatedSpend").WithMultiplier(static (card, _) => GrandFinaleCost.GetSpend(card)));
     __result = list;
   }
 }
 
 /// <summary>
 /// CARD-10 — 华丽收场 (Grand Finale) 升级逻辑重写：对 EnergySaved 变量执行 UpgradeValueBy(2m)。
+/// WARNING: GrandFinale.OnUpgrade 原本增加 15 点伤害，改为只提升减费。
 /// </summary>
 [HarmonyPatch(typeof(GrandFinale), "OnUpgrade")]
 [Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("C11")]
@@ -136,10 +136,7 @@ public static class GrandFinaleCanonicalUpgradePatch
   [HarmonyPrefix]
   public static bool Prefix(GrandFinale __instance)
   {
-    if (__instance.DynamicVars.ContainsKey("EnergySaved"))
-    {
-      __instance.DynamicVars["EnergySaved"].UpgradeValueBy(2m);
-    }
+    __instance.DynamicVars[GrandFinaleCost.EnergySaved].UpgradeValueBy(2m);
     return false;
   }
 }

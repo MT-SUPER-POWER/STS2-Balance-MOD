@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Cards;
-using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
 
@@ -15,14 +14,7 @@ namespace Sts2BalanceMod.Sts2BalanceModCode.Patches.Cards;
 [Sts2BalanceMod.Sts2BalanceModCode.Settings.BalancePatch("C32")]
 public static class TheBallRollbackPatch
 {
-  [HarmonyPrefix]
-  public static bool Prefix(ref IEnumerable<DynamicVar> __result)
-  {
-    __result =
-    [
-        new DamageVar(10m, ValueProp.Move),
-            new DynamicVar("Increase", 15m)
-    ];
-    return false;
-  }
+  [HarmonyPostfix]
+  public static void Postfix(ref IEnumerable<DynamicVar> __result)
+    => __result = __result.AdjustBase("Increase", 5m);
 }

@@ -22,9 +22,10 @@ public sealed class SorceryStrike : BalanceCardTemplate
 
   protected override IEnumerable<DynamicVar> CanonicalVars =>
   [
-      new DamageVar(9M, ValueProp.Move),
-        new PowerVar<SorceryVulnerable>(1M),
-    ];
+    new DamageVar(9M, ValueProp.Move),
+    new CardsVar(1),
+    new PowerVar<SorceryVulnerable>(1M),
+  ];
 
   public SorceryStrike() : base(1, CardType.Attack, CardRarity.Ancient, TargetType.AnyEnemy) { }
 
@@ -37,7 +38,7 @@ public sealed class SorceryStrike : BalanceCardTemplate
         .WithHitFx("vfx/vfx_attack_slash")
         .Execute(choiceContext);
 
-    await CardPileCmd.Draw(choiceContext, 1, Owner);
+    await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
 
     if (cardPlay.Target != null)
     {
