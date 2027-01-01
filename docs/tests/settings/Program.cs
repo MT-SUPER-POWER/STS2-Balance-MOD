@@ -36,7 +36,7 @@ RejectCatalog(() => BalanceCatalog.RequireKnownId(catalog, "C31", "Localization 
   "Localization key 'EXAMPLE' references unknown balance setting ID 'C31'.", "unknown binding identifies its source and ID");
 Check(catalogIds.SequenceEqual(catalogIds.OrderBy(id => BalanceCatalog.IdPrefixes.IndexOf(id[0]))
   .ThenBy(id => id, StringComparer.Ordinal)), "catalog IDs must be grouped by C/R/E/M/G and ascend within each group");
-Check(!catalogIds.Contains("C28") && !catalogIds.Contains("C31"), "retired IDs C28 and C31 must stay reserved");
+Check(!catalogIds.Contains("C28") && !catalogIds.Contains("C31") && !catalogIds.Contains("C43"), "retired IDs C28, C31, and C43 must stay reserved");
 Check(BalanceCatalog.All.GroupBy(change => (change.Group, change.Subgroup, change.Label))
   .All(group => group.Count() == 1), "no duplicate (Group, Subgroup, Label) entries");
 

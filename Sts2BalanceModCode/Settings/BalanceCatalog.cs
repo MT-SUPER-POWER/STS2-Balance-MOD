@@ -12,7 +12,7 @@ internal static class BalanceCatalog
 {
   internal const string IdPrefixes = "CREMG";
 
-  // Keep each category in numeric order. Retired IDs C28 and C31 remain reserved.
+  // Keep each category in numeric order. Retired IDs C28, C31, and C43 remain reserved.
   public static readonly IReadOnlyList<BalanceChange> All =
   [
     new("C01", "原版卡牌调整", "铁甲战士", "放血调整", "稀有度改为普通"),
@@ -55,7 +55,6 @@ internal static class BalanceCatalog
     new("C40", "原版卡牌调整", "铁甲战士", "被遗忘的仪式", "升级取消消耗（不再增加能量）"),
     new("C41", "原版卡牌调整", "愚者", "哇 啾 叽", "费用回调为 1，其余数值与效果保持原版"),
     new("C42", "原版卡牌调整", "愚者", "哇 交响乐", "伤害加成重新计入含“哇”的卡牌，并恢复对应提示"),
-    new("C43", "原版卡牌调整", "愚者", "安可", "升级改为费用 +1 且本回合可再打出牌数 +1（取消抽牌 +1）"),
 
     new("R01", "先古之民调整", "奥罗波斯", "沙堡", "自选升级 3 张，再随机升级 3 张"),
     new("R02", "原版普通遗物调整", "", "坚固钳子", "保留格挡改为 15"),

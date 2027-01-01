@@ -7,6 +7,8 @@
 
 ## 最近完成
 
+- [x] **CARD-ENCORE-REVERT** — 撤销愚者「安可」[Encore] 升级改动补丁，恢复原版 0 费与抽牌 `2 → 3` 升级效果，退役并保留设置 ID `C43`。
+
 - [x] **FORESEER-STARTUP** — 启动时只安装显式声明的 Harmony 补丁。可选预测适配等模组加载完成后再按接口注册。[启动回归](tests/foreseer/README.md#启动回归)覆盖仅启用 RitsuLib 与本模组、额外启用预测模组两种配置。
 
 - [x] **RELIC-FORESEER** — 潘多拉魔盒沿用原版变牌随机流并保留确认。修复[遗物预测与动态变量](tests/foreseer/README.md#遗物)，包括自选遗物、消耗连锁、额外奖励及单人宝箱预览。
@@ -61,7 +63,6 @@
 - [x] 对齐 Mod 清单、中英文安装说明与 RitsuLib 0.6.19 的最低游戏版本（v0.114.0），更新 v0.115.0 API 存根。
 
 - [x] 修复发布包缺失的怪物 Spine 文件和大转盘贴图路径，并增加 GitHub / Steam 工坊 PCK 校验。
-- [x] **CARD-ENCORE-01** — 愚者「安可」[Encore] 升级改为费用 +1（`0 → 1`）、本回合可再打出牌数 +1（`1 → 2`），取消抽牌 +1（`C43`）。
 - [x] **CARD-CONSUME-01** — 故障机器人「耗尽」[Consume] 集中数值回调为 2 / 3（基础与升级均 +1，`C34`）。
 - [x] **RELIC-ASTROLABE-01** — 先古遗物「星盘」[Astrolabe] 变牌升级后增加异步确认流程（`R30`）。
 
