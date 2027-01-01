@@ -152,6 +152,7 @@ uv run events                                 # 事件背景图（3440×1616）
 - 能用原版动态变量表达的玩法数值，禁止在结算、预览、预测或本地化中写死。先查原版 `CanonicalVars`、`OnUpgrade` 和 `OnPlay`，复用含义相同的变量。新增数值只在变量定义或对应调整处指定初值和升级增量。
 - 调整单项原版数值时优先在 `get_CanonicalVars` 的 Postfix 中用 `AdjustBase` 修改目标变量，保留其具体类型、其他变量与第三方附加字段。升级用 `UpgradeValueBy`，不要用 `IsUpgraded ? 数字 : 数字` 重算已有变量。
 - 结算读取 `DynamicVars` 的 `BaseValue` 或 `IntValue`，显示使用对应本地化占位符并同步四语。抽牌用 `Cards`，攻击段数用 `HitCount`。区分抽牌、弃牌、生成牌等不同语义，不能只凭变量名推断效果。
+- 卡牌自带关键词（`CardKeyword`：`Exhaust` 消耗、`Ethereal` 虚无、`Innate` 固有、`Retain` 保留、`Unplayable` 无法打出、`Sly` 狡黠、`Eternal` 永恒）只要通过 `CanonicalKeywords` 或 `AddKeyword` 赋予，游戏 `CardModel.GetDescriptionForPile` 会自动按 `CardKeywordOrder` 在卡面描述前后追加对应文本与 HoverTip；**禁止**在 `Sts2BalanceMod/localization/*/cards.json` 的 `.description` 中重复手写这些自身关键词（如 `消耗。`、`虚无。`、`固有。`、`保留。`），避免卡面词条重复显示。
 - 随战斗变化的结果按当前状态计算，预览、可打出判断和实际结算共用公式。预测只读模拟状态，在模拟器内执行效果，不修改真实牌堆、能力、充能球或随机数。修改触发时机、选牌范围或增删结算步骤时，同时检查预测逻辑。
 - 可选模组按实际接口与方法签名判断兼容性，禁止锁死单个版本号。缺少接口时只跳过依赖它的功能。至少检查基础、升级、临时改值与关闭调整的行为，相关变更按[随机数预测回归指南](docs/tests/foreseer/README.md)验证。
 - 事件与小游戏同样遵守上述约定。悬停预览只在随机数与奖励池的副本上计算，复用实际抽取规则。棋盘提示读取已生成的布局，不能重发牌、替玩家操作或改变联机同步内容。新增或修改随机选项时验证反复悬停、开关切换及真实结算的一致性。

@@ -48,7 +48,7 @@
 
 ## Balance & Content Adjustments
 
-[v0.6.3](CHANGELOG.md#v063) reverts the Fool's Encore upgrade cost change and restores Optimism to its v0.114.0 design with base Exhaust removed on upgrade.
+[v0.6.3](CHANGELOG.md#v063) updates the Fool's Encore upgrade to keep 0 Energy and Draw 2 while increasing playable cards this turn to 2, and restores Optimism to its v0.114.0 design with base Exhaust removed on upgrade.
 
 > [!note]
 > The following list contains all implemented balance tweaks, reworks, and classic content returns in this Mod.
@@ -110,6 +110,7 @@ Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/wi
 | **Wah Cho Ki** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Attack | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | **2 Energy**. Deal 8/10 damage, gain 8/10 Block, and draw 1/2 cards. | Cost restored to **1 Energy**. Damage, Block, and card draw are unchanged. |
 | **Wah Symphony** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Attack | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | Gains bonus damage for each of your cards containing “Cho” or “Ki”. | Bonus damage again counts all your cards containing **“Wah”, “Cho”, or “Ki”**. The Wah Melody hover tip is restored. |
 | **Optimism** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Skill | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | 1 Energy, no Exhaust; draw **1 / 2** card(s) per Sadness Exhausted. | Reverted to v0.114.0: restores base **Exhaust**; upgrade **removes Exhaust** instead of increasing draw (stays 1 per Sadness). |
+| **Encore** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Skill | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | 0 Energy. Upgrade increases Draw (`2 → 3`), playable cards this turn stays `1`. | Keeps **0 Energy**, Gain 1 Energy, and Draw **2**; upgrade increases playable cards this turn (`1 → 2`) instead of Draw. |
 
 ### STS1 Classic Returned Cards
 

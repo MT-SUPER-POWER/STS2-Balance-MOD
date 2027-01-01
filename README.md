@@ -50,7 +50,7 @@
 
 ## 调整内容
 
-[v0.6.3](CHANGELOG.md#v063) 撤销愚者「安可」的升级改费补丁，并将愚者「乐观」回调为基础带消耗、升级移除消耗（不再提升抽牌）。
+[v0.6.3](CHANGELOG.md#v063) 调整愚者「安可」升级为保持 0 费、抽 2 张且本回合可再打出 2 张牌，并将愚者「乐观」回调为基础带消耗、升级移除消耗（不再提升抽牌）。
 
 > [!note]
 > 以下是本 Mod 已经实装的所有平衡与内容调整。
@@ -122,6 +122,7 @@
 | **哇 啾 叽 [Wah Cho Ki]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 攻击 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | **2 费**，造成 8/10 伤害、8/10 格挡、抽 1/2 张牌 | 费用回调为 **1 费**，其余数值与效果保持原版 |
 | **哇 交响乐 [Wah Symphony]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 攻击 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 仅统计含“啾”或“叽”的牌增加伤害 | 回调为统计含**“哇”“啾”“叽”**的所有牌，并恢复对应旋律提示 |
 | **乐观 [Optimism]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 技能 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 1 费，无消耗；每消耗 1 张悲伤抽 **1 / 2** 张牌 | 回调为 v0.114.0 设计：基础恢复**消耗**，升级改为**移除消耗**（每消耗 1 张悲伤保持抽 1 张） |
+| **安可 [Encore]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 技能 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 0 费，升级后抽牌 `2 → 3`，本回合可再打出牌数仍为 `1` | 保持 **0 费**、回 1 费、抽 **2** 张牌，升级改为本回合可再打出牌数 **`1 → 2`**（取消抽牌 +1） |
 
 ### 一代卡牌回归
 

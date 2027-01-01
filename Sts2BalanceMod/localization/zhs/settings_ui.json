@@ -133,6 +133,8 @@
   "STS2BALANCEMOD.settings.change.C42.desc": "伤害加成重新计入含“哇”的卡牌，并恢复对应提示",
   "STS2BALANCEMOD.settings.change.C44.label": "乐观",
   "STS2BALANCEMOD.settings.change.C44.desc": "基础恢复消耗，升级改为移除消耗（取消抽牌 1 -> 2）",
+  "STS2BALANCEMOD.settings.change.C45.label": "安可",
+  "STS2BALANCEMOD.settings.change.C45.desc": "升级改为本回合可再打出牌数 +1（保持 0 费与抽 2 张，取消抽牌 +1）",
   "STS2BALANCEMOD.settings.change.R01.label": "沙堡",
   "STS2BALANCEMOD.settings.change.R01.desc": "自选升级 3 张，再随机升级 3 张",
   "STS2BALANCEMOD.settings.change.R02.label": "坚固钳子",
