@@ -131,6 +131,8 @@
   "STS2BALANCEMOD.settings.change.C41.desc": "Стоимость возвращена к 1; остальные параметры и эффекты без изменений",
   "STS2BALANCEMOD.settings.change.C42.label": "Ва. Симфония",
   "STS2BALANCEMOD.settings.change.C42.desc": "Снова учитывает карты с «Ва» и возвращает подсказку мелодии «Ва»",
+  "STS2BALANCEMOD.settings.change.C44.label": "Оптимизм",
+  "STS2BALANCEMOD.settings.change.C44.desc": "Возвращает базовое «Сжигание»; улучшение убирает «Сжигание» вместо роста добора (1 -> 2)",
   "STS2BALANCEMOD.settings.change.R01.label": "Песочный замок",
   "STS2BALANCEMOD.settings.change.R01.desc": "Выберите 3 карты для улучшения, затем случайно улучшите ещё 3",
   "STS2BALANCEMOD.settings.change.R02.label": "Прочная заклепка",

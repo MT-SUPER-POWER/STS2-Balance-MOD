@@ -121,6 +121,7 @@
 | **旋律图标 [Melody Icons]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 全部 | — | 牌名和描述用文字显示「哇」「啾」「叽」 | 三种旋律只显示对应图标，仍可按原名搜索 |
 | **哇 啾 叽 [Wah Cho Ki]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 攻击 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | **2 费**，造成 8/10 伤害、8/10 格挡、抽 1/2 张牌 | 费用回调为 **1 费**，其余数值与效果保持原版 |
 | **哇 交响乐 [Wah Symphony]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 攻击 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 仅统计含“啾”或“叽”的牌增加伤害 | 回调为统计含**“哇”“啾”“叽”**的所有牌，并恢复对应旋律提示 |
+| **乐观 [Optimism]** | <img src="Assets/profile/fool.png" width="22" height="22" alt="愚者 (Fool)" title="愚者 (Fool)"> | 技能 | <img src="Assets/rarity/rare.png" width="22" height="22" title="稀有 (Rare)"> | 1 费，无消耗；每消耗 1 张悲伤抽 **1 / 2** 张牌 | 回调为 v0.114.0 设计：基础恢复**消耗**，升级改为**移除消耗**（每消耗 1 张悲伤保持抽 1 张） |
 
 ### 一代卡牌回归
 

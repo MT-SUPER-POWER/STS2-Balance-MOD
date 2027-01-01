@@ -109,6 +109,7 @@ Press F6 in Godot to [preview Witch Form](Sts2BalanceMod/scenes/cards/preview/wi
 | **Melody Icons** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | All | — | Card names and descriptions spell out Wah, Cho, and Ki. | Each melody appears as its icon alone. You can still search by the original name. |
 | **Wah Cho Ki** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Attack | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | **2 Energy**. Deal 8/10 damage, gain 8/10 Block, and draw 1/2 cards. | Cost restored to **1 Energy**. Damage, Block, and card draw are unchanged. |
 | **Wah Symphony** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Attack | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | Gains bonus damage for each of your cards containing “Cho” or “Ki”. | Bonus damage again counts all your cards containing **“Wah”, “Cho”, or “Ki”**. The Wah Melody hover tip is restored. |
+| **Optimism** | <img src="Assets/profile/fool.png" width="22" height="22" alt="Fool" title="Fool"> | Skill | <img src="Assets/rarity/rare.png" width="22" height="22" title="Rare"> | 1 Energy, no Exhaust; draw **1 / 2** card(s) per Sadness Exhausted. | Reverted to v0.114.0: restores base **Exhaust**; upgrade **removes Exhaust** instead of increasing draw (stays 1 per Sadness). |
 
 ### STS1 Classic Returned Cards
 
